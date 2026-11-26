@@ -955,13 +955,24 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   display: flex;
   flex-direction: column;
   width: min(340px, 100%);
-  max-height: min(70dvh, 540px);
+  max-height: min(80dvh, 620px);
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--surface);
   box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .6);
   overflow: hidden;
   animation: ppPickerIn .24s cubic-bezier(.2, .8, .2, 1) both;
+}
+/* 桌面端分组较多时排成两列，一屏看全，不用滚轮 */
+@media (min-width: 960px) {
+  .pp-root .picker-sheet.is-multi { width: min(400px, 100%); }
+  .pp-root .picker-options.is-multi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 2px 6px;
+  }
+  .pp-root .picker-options.is-multi .picker-option { padding: 9px 10px; }
 }
 .pp-root .picker-head {
   display: flex;

@@ -60,23 +60,25 @@ function FilterPicker({
   onChange: (value: string) => void
 }) {
   const current = options.find((option) => option.value === value) ?? options[0]
-  /** 面板挂到 .pp-root 下：避开页面入场动画的 transform，fixed 才能真正铺满视口 */
-  const [host, setHost] = useState<HTMLElement | null>(null)
-  useEffect(() => {
-    setHost(document.querySelector<HTMLElement>('.pp-root'))
-  }, [])
+  /** 选项多时桌面端改成两列，保证不用滚动就能看全所有分组 */
+  const multi = options.length > 6
 
   const layer = (
     <div className="picker-layer">
       <button type="button" className="picker-scrim" aria-label="关闭选择" onClick={onClose} />
-      <div className="picker-sheet" role="dialog" aria-modal="true" aria-label={title}>
+      <div
+        className={`picker-sheet${multi ? ' is-multi' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
         <div className="picker-head">
           <b>{title}</b>
           <button type="button" className="picker-close" aria-label="关闭" onClick={onClose}>
             ×
           </button>
         </div>
-        <div className="picker-options">
+        <div className={`picker-options${multi ? ' is-multi' : ''}`}>
           {options.map((option) => {
             const active = option.value === value
             return (
@@ -114,7 +116,9 @@ function FilterPicker({
         <span>{current?.label ?? '全部'}</span>
         <Icon name="chevronDown" size={12} />
       </button>
-      {open && host && createPortal(layer, host)}
+      {/* portal 到 body：桌面全功能模式的 ScaleToFit 会给内容加 transform，
+          挂在页面里会让 fixed 面板跟着整页高度居中，必须滚动才能看到 */}
+      {open && createPortal(<div className="pp-root pp-layer">{layer}</div>, document.body)}
     </div>
   )
 }
