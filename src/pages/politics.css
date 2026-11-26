@@ -9,9 +9,10 @@
  */
 
 .pp-root {
-  --font-serif: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --font-num: "Georgia", "Times New Roman", "Songti SC", serif;
+  /* 标题与强调文字统一走无衬线，去掉衬线大字的书卷感，界面更接近现代 App */
+  --font-display: var(--font-sans);
+  --font-num: var(--font-sans);
   --read-scale: 1;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -151,7 +152,7 @@ html.dark .pp-root {
   border-radius: 9px;
   background: var(--accent);
   color: #fff8ef;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 12px;
   line-height: 1;
   letter-spacing: .08em;
@@ -159,10 +160,10 @@ html.dark .pp-root {
 }
 .pp-brand-text b {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 17px;
-  line-height: 1.15;
-  letter-spacing: .08em;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: .02em;
 }
 .pp-brand-text small { display: block; margin-top: 1px; color: var(--muted); font-size: 9.5px; letter-spacing: .14em; }
 .pp-head-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -311,37 +312,37 @@ html.dark .pp-root {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--muted);
   font-size: 10.5px;
-  letter-spacing: .2em;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
 .pp-root .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); }
 .pp-root .page-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(30px, 4.2vw, 46px);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 26px);
   font-weight: 600;
-  letter-spacing: .02em;
-  line-height: 1.14;
+  letter-spacing: -.01em;
+  line-height: 1.32;
 }
 .pp-root .page-desc {
   max-width: 42em;
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   color: var(--ink-soft);
   font-size: 13.5px;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 .pp-root .page-head {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
-.pp-root .section { margin-top: 34px; }
+.pp-root .section { margin-top: 30px; }
 .pp-root .section-head {
   display: flex;
   align-items: flex-end;
@@ -351,11 +352,11 @@ html.dark .pp-root {
 }
 .pp-root .section-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 23px;
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: .03em;
-  line-height: 1.2;
+  letter-spacing: .01em;
+  line-height: 1.3;
 }
 .pp-root .section-note { color: var(--muted); font-size: 11.5px; }
 .pp-root .link-btn {
@@ -428,8 +429,8 @@ html.dark .pp-root {
   display: block;
   margin-bottom: 6px;
   color: var(--ink);
-  font-family: var(--font-serif);
-  font-size: 19px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
 }
 .pp-root .empty-state small { display: block; margin-top: 12px; }
@@ -488,7 +489,7 @@ html.dark .pp-root {
 }
 .pp-root .hero-title {
   margin: 16px 0 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(43px, 6.6vw, 82px);
   font-weight: 600;
   line-height: 1.02;
@@ -626,7 +627,7 @@ html.dark .pp-root {
   border-radius: 9px;
   background: var(--ma-soft);
   color: var(--ma);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 18px;
   font-weight: 600;
 }
@@ -643,10 +644,10 @@ html.dark .pp-root {
 .pp-root .cat-card .cat-foot { display: flex; }
 .pp-root .cat-name {
   margin: 12px 0 2px;
-  font-family: var(--font-serif);
-  font-size: 21px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: .04em;
+  letter-spacing: .01em;
 }
 .pp-root .cat-sub { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.6; }
 .pp-root .cat-bar { height: 4px; margin-top: 13px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -687,10 +688,10 @@ html.dark .pp-root {
 }
 .pp-root .panel-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 19px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: .03em;
+  letter-spacing: .01em;
 }
 .pp-root .panel-sub { margin: 2px 0 0; color: var(--muted); font-size: 10.5px; }
 
@@ -722,7 +723,7 @@ html.dark .pp-root {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 15.5px;
   font-weight: 600;
   transition: color .18s ease;
@@ -797,7 +798,7 @@ html.dark .pp-root .meeting-teaser { background: var(--surface-2); color: var(--
   position: absolute;
   right: 14px;
   bottom: -28px;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 120px;
   color: var(--surface);
   opacity: .045;
@@ -805,10 +806,10 @@ html.dark .pp-root .meeting-teaser { background: var(--surface-2); color: var(--
 }
 .pp-root .meeting-teaser h3 {
   margin: 0 0 6px;
-  font-family: var(--font-serif);
-  font-size: clamp(24px, 3vw, 34px);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 24px);
   font-weight: 600;
-  letter-spacing: .05em;
+  letter-spacing: .01em;
 }
 .pp-root .meeting-teaser p { margin: 0; max-width: 34em; opacity: .72; font-size: 12px; line-height: 1.8; }
 .pp-root .meeting-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
@@ -896,28 +897,142 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .chip.active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .pp-root .chip .n { opacity: .6; margin-left: 5px; font-family: var(--font-num); font-size: 10px; }
 .pp-root .filter-spacer { flex: 1 1 auto; }
-.pp-root .select-wrap { position: relative; }
-.pp-root .select-wrap select {
+
+/* 筛选选择器：自绘触发按钮 + 底部选择面板（替代原生的老式下拉） */
+.pp-root .picker { position: relative; }
+.pp-root .picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 33px;
-  padding: 0 30px 0 12px;
+  max-width: 190px;
+  padding: 0 11px 0 13px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink-soft);
   font-size: 12px;
-  appearance: none;
-  outline: none;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
 }
-.pp-root .select-wrap::after {
-  content: "⌄";
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-55%);
+.pp-root .picker-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-root .picker-trigger:hover { border-color: var(--line-strong); color: var(--ink); }
+.pp-root .picker.is-open .picker-trigger {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  color: var(--accent);
+}
+.pp-root .picker-trigger svg {
+  flex: 0 0 auto;
   color: var(--muted);
-  font-size: 12px;
-  pointer-events: none;
+  transition: transform .18s ease;
 }
+.pp-root .picker.is-open .picker-trigger svg { transform: rotate(180deg); color: var(--accent); }
+
+.pp-root .picker-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 78;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.pp-root .picker-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: var(--scrim);
+  backdrop-filter: blur(2px);
+  animation: ppFadeIn .18s ease both;
+}
+.pp-root .picker-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 100%);
+  max-height: min(70dvh, 540px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .6);
+  overflow: hidden;
+  animation: ppPickerIn .24s cubic-bezier(.2, .8, .2, 1) both;
+}
+.pp-root .picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 9px;
+}
+.pp-root .picker-head b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.pp-root .picker-close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+}
+.pp-root .picker-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 8px 10px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pp-root .picker-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: left;
+  transition: background .15s ease, color .15s ease;
+}
+.pp-root .picker-option:hover { background: var(--surface-2); }
+.pp-root .picker-option.is-active {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.pp-root .picker-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-root .picker-option-hint {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-family: var(--font-num);
+  font-size: 10.5px;
+}
+.pp-root .picker-option.is-active .picker-option-hint {
+  color: color-mix(in srgb, var(--accent) 62%, var(--muted));
+}
+.pp-root .picker-option svg { flex: 0 0 auto; color: var(--accent); }
 .pp-root .library-meta {
   display: flex;
   align-items: center;
@@ -937,7 +1052,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 232px;
+  min-height: 210px;
   padding: 17px 17px 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -995,11 +1110,11 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .kp-card-top .save-btn svg { width: 15px; height: 15px; }
 .pp-root .kp-title {
   margin: 9px 0 0;
-  font-family: var(--font-serif);
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: .02em;
+  line-height: 1.45;
+  letter-spacing: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1067,7 +1182,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   border: 1px solid color-mix(in srgb, var(--qi) 45%, transparent);
   border-radius: 50%;
   color: var(--qi);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 12px;
   letter-spacing: .1em;
   opacity: .55;
@@ -1108,11 +1223,11 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .drawer-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pp-root .drawer-head h2 {
   margin: 10px 40px 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(24px, 3vw, 33px);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.4vw, 22px);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: .02em;
+  line-height: 1.35;
+  letter-spacing: -.01em;
 }
 .pp-root .drawer-close {
   position: absolute;
@@ -1264,7 +1379,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   border-top: 1px solid var(--line);
 }
 .pp-root .tl-detail-year { font-family: var(--font-num); font-size: 13px; color: var(--muted); }
-.pp-root .tl-detail-row b { display: block; font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--ink); }
+.pp-root .tl-detail-row b { display: block; font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--ink); }
 .pp-root .tl-detail-row small { color: var(--muted); font-size: 10.5px; }
 
 /* ---------- Recite ---------- */
@@ -1302,7 +1417,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   color: #fff8ef;
   font-size: 10px;
 }
-.pp-root .scope-card b { display: block; font-family: var(--font-serif); font-size: 17px; font-weight: 600; }
+.pp-root .scope-card b { display: block; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
 .pp-root .scope-card span { display: block; margin-top: 2px; color: var(--muted); font-size: 10.5px; }
 .pp-root .scope-card em {
   display: block;
@@ -1417,11 +1532,11 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .flash-no { font-family: var(--font-num); font-size: 12px; color: var(--muted); }
 .pp-root .flash-title {
   margin: 12px 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(30px, 4.6vw, 48px);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 28px);
   font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: .02em;
+  line-height: 1.35;
+  letter-spacing: -.01em;
 }
 .pp-root .flash-hint { margin: 12px 0 0; color: var(--muted); font-size: 11.5px; }
 .pp-root .flash-cover {
@@ -1531,12 +1646,12 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   border-radius: 50%;
   background: var(--qi-soft);
   color: var(--qi);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 24px;
 }
 .pp-root .session-summary h2 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(27px, 4vw, 36px);
   font-weight: 600;
   letter-spacing: .03em;
@@ -1727,7 +1842,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .tl-mobile-item.active { border-color: var(--accent); background: var(--surface-2); }
 .pp-root .tl-mobile-item.active::before { border-color: var(--accent); background: var(--accent); }
 .pp-root .tl-mobile-year { font-family: var(--font-num); font-size: 11px; color: var(--muted); }
-.pp-root .tl-mobile-name { display: block; margin-top: 2px; font-family: var(--font-serif); font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.pp-root .tl-mobile-name { display: block; margin-top: 2px; font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--ink); }
 .pp-root .tl-mobile-count { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
 
 .pp-root .stage-chip-row {
@@ -1755,8 +1870,8 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 }
 .pp-root .stage-result-head h3 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
 }
 .pp-root .stage-result-head span { color: var(--muted); font-size: 10.5px; }
@@ -1774,7 +1889,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 }
 .pp-root .kp-row:hover { border-color: var(--line-strong); background: var(--surface-2); }
 .pp-root .kp-row-no { font-family: var(--font-num); font-size: 11px; color: var(--muted); }
-.pp-root .kp-row-title { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-serif); font-size: 14px; font-weight: 600; }
+.pp-root .kp-row-title { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-size: 13.5px; font-weight: 600; }
 .pp-root .kp-row-arrow { color: var(--muted); font-size: 12px; }
 .pp-root .group-overview {
   display: grid;
@@ -1805,7 +1920,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   box-shadow: var(--shadow-soft);
 }
 .pp-root .mnemonic-panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.pp-root .mnemonic-panel-head h3 { margin: 0; font-family: var(--font-serif); font-size: 19px; font-weight: 600; white-space: nowrap; }
+.pp-root .mnemonic-panel-head h3 { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 600; white-space: nowrap; }
 .pp-root .mnemonic-panel-head span { color: var(--muted); font-size: 10px; }
 .pp-root .mnemonic-strip {
   display: flex;
@@ -1906,10 +2021,10 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .meeting-name {
   flex: 1;
   min-width: 0;
-  font-family: var(--font-serif);
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 .pp-root .meeting-chevron { color: var(--muted); font-size: 13px; transition: transform .2s ease; }
 .pp-root .meeting-card.open .meeting-chevron { transform: rotate(180deg); }
@@ -1939,10 +2054,11 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 }
 .pp-root .me-hero-main h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(28px, 4vw, 38px);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.6vw, 24px);
   font-weight: 600;
-  letter-spacing: .03em;
+  letter-spacing: -.01em;
+  line-height: 1.35;
 }
 .pp-root .me-hero-main p { margin: 6px 0 0; color: var(--muted); font-size: 11.5px; }
 .pp-root .me-hero-side { display: flex; align-items: center; justify-content: center; }
@@ -1963,7 +2079,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   border-radius: 15px;
   background: var(--surface);
 }
-.pp-root .me-panel h3 { margin: 0 0 10px; font-family: var(--font-serif); font-size: 18px; font-weight: 600; }
+.pp-root .me-panel h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
 .pp-root .me-empty { padding: 18px 10px; color: var(--muted); font-size: 11.5px; text-align: center; }
 .pp-root .me-list { display: flex; flex-direction: column; gap: 6px; }
 .pp-root .me-list-row {
@@ -2031,7 +2147,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   font-size: 11px;
   line-height: 1.85;
 }
-.pp-root .about-card b { display: block; margin-bottom: 4px; color: var(--ink); font-family: var(--font-serif); font-size: 15px; }
+.pp-root .about-card b { display: block; margin-bottom: 4px; color: var(--ink); font-family: var(--font-display); font-size: 14px; }
 
 /* ---------- Search & settings modals ---------- */
 .pp-root .search-modal {
@@ -2097,7 +2213,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .search-result:hover { background: var(--surface-2); }
 .pp-root .sr-no { flex: 0 0 32px; padding-top: 2px; font-family: var(--font-num); font-size: 11px; color: var(--muted); }
 .pp-root .sr-main { min-width: 0; flex: 1; }
-.pp-root .sr-title { display: block; font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--ink); }
+.pp-root .sr-title { display: block; font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--ink); }
 .pp-root .sr-meta { display: block; margin-top: 1px; color: var(--muted); font-size: 9.5px; }
 .pp-root .sr-snippet {
   display: -webkit-box;
@@ -2139,7 +2255,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   box-shadow: 0 40px 90px -40px rgba(0,0,0,.6);
   animation: ppModalIn .25s ease both;
 }
-.pp-root .confirm-modal h2 { margin: 0; font-family: var(--font-serif); font-size: 20px; }
+.pp-root .confirm-modal h2 { margin: 0; font-family: var(--font-display); font-size: 17px; }
 .pp-root .confirm-modal p { margin: 8px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.75; }
 .pp-root .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 
@@ -2154,7 +2270,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .solution-stats b {
   color: var(--accent);
   font-family: var(--font-num);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 600;
   line-height: 1;
 }
@@ -2229,10 +2345,10 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 .pp-root .solution-resume-main { flex: 1; min-width: 0; }
 .pp-root .solution-resume-main b {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 14.5px;
+  font-family: var(--font-display);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: .01em;
+  letter-spacing: 0;
 }
 .pp-root .solution-resume-main small {
   display: block;
@@ -2258,31 +2374,64 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   animation: ppFocusIn .4s ease both;
 }
 
-/* 错题本 */
-.pp-root .solution-wrong-group { margin-top: 24px; }
+/* 错题本：按专题折叠成一组，默认收起 */
+.pp-root .solution-wrong-group {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
 .pp-root .solution-wrong-group:first-of-type { margin-top: 4px; }
 .pp-root .solution-wrong-head {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 9px;
-  padding-bottom: 7px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  transition: background .18s ease;
+}
+.pp-root .solution-wrong-head:hover { background: var(--surface-2); }
+.pp-root .solution-wrong-group.is-open .solution-wrong-head {
   border-bottom: 1px dashed var(--line);
 }
 .pp-root .solution-wrong-chapter {
+  flex: 0 0 auto;
   color: var(--accent);
   font-family: var(--font-num);
   font-size: 11px;
   letter-spacing: .06em;
 }
 .pp-root .solution-wrong-head b {
-  font-family: var(--font-serif);
-  font-size: 17px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: .01em;
+  letter-spacing: 0;
 }
-.pp-root .solution-wrong-count { margin-left: auto; color: var(--muted); font-size: 11px; }
+.pp-root .solution-wrong-count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pp-root .solution-wrong-head svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: transform .2s ease;
+}
+.pp-root .solution-wrong-group.is-open .solution-wrong-head svg { transform: rotate(180deg); }
+.pp-root .solution-wrong-body { padding: 12px 13px 14px; }
 .pp-root .solution-wrong-done {
   display: flex;
   align-items: center;
@@ -2316,13 +2465,13 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 }
 .pp-root .solution-chapter-no {
   flex: 0 0 auto;
-  width: 34px;
+  width: 30px;
   color: var(--accent);
   font-family: var(--font-num);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: .02em;
+  letter-spacing: 0;
 }
 .pp-root .solution-chapter-main {
   display: block;
@@ -2331,10 +2480,10 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 }
 .pp-root .solution-chapter-main b {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: .02em;
+  letter-spacing: 0;
 }
 .pp-root .solution-chapter-main small {
   display: -webkit-box;
@@ -2347,11 +2496,24 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   line-height: 1.6;
 }
 .pp-root .solution-chapter-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
   flex: 0 0 auto;
   color: var(--muted);
   font-size: 10.5px;
+  line-height: 1.35;
+  text-align: right;
 }
-.pp-root .solution-chapter-count.is-done { color: var(--accent); font-weight: 600; }
+.pp-root .solution-chapter-count small { font-size: 10px; white-space: nowrap; }
+.pp-root .solution-chapter-count.is-done b {
+  color: var(--accent);
+  font-family: var(--font-num);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.1;
+}
 .pp-root .solution-chapter-card svg { flex: 0 0 auto; color: var(--muted); }
 .pp-root .solution-footnote {
   margin: 18px 0 0;
@@ -2401,10 +2563,10 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 }
 .pp-root .solution-knowledge-head h2 {
   margin: 5px 0 0;
-  font-family: var(--font-serif);
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: .02em;
+  letter-spacing: 0;
 }
 .pp-root .solution-kp {
   margin-top: 10px;
@@ -2433,8 +2595,8 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   font-size: 10.5px;
 }
 .pp-root .solution-kp-title {
-  font-family: var(--font-serif);
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
   font-weight: 600;
 }
 .pp-root .solution-kp-summary svg {
@@ -2481,10 +2643,10 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 }
 .pp-root .solution-question-head h2 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: .03em;
+  letter-spacing: 0;
 }
 .pp-root .solution-question-head p {
   margin: 4px 0 0;
@@ -2529,6 +2691,16 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   color: var(--muted);
   font-family: var(--font-num);
   font-size: 10.5px;
+}
+.pp-root .solution-question-wrong-times {
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 .pp-root .solution-question-toggle {
   display: inline-flex;
@@ -2679,6 +2851,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
 @keyframes ppModalIn { from { opacity: 0; transform: translate(-50%, -48%) scale(.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @keyframes ppSearchIn { from { opacity: 0; transform: translateX(-50%) translateY(7px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
 @keyframes ppAnswerIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ppPickerIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes ppFocusIn { from { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 4%, transparent), var(--shadow-soft); } }
 @media (prefers-reduced-motion: reduce) {
   .pp-root *, .pp-root *::before, .pp-root *::after {
@@ -2748,7 +2921,7 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   .pp-root .search-modal { top: 0; left: 0; width: 100%; max-height: 100dvh; height: 100dvh; transform: none; border-radius: 0; border: 0; animation: ppFadeIn .2s ease both; }
   .pp-root .confirm-modal { top: auto; bottom: 0; left: 0; width: 100%; transform: none; border-radius: 22px 22px 0 0; animation: ppSheetIn .3s ease both; }
   .pp-root .page-head { align-items: flex-start; }
-  .pp-root .page-title { font-size: clamp(28px, 8.5vw, 38px); }
+  .pp-root .page-title { font-size: clamp(20px, 5.6vw, 22px); }
   .pp-root .kp-list { grid-template-columns: 1fr; }
   .pp-root .history-tabs { width: 100%; }
   .pp-root .history-tab { flex: 1; }
@@ -2777,6 +2950,22 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   .pp-root .solution-question { padding: 12px 13px 13px; }
   .pp-root .solution-question-stem { font-size: 13px; }
   .pp-root .solution-question-toggle { padding: 4px 8px; }
+  /* 手机上选择面板改为底部抽屉，操作更顺手 */
+  .pp-root .picker-layer { align-items: flex-end; padding: 0; }
+  .pp-root .picker-sheet {
+    width: 100%;
+    max-height: 74dvh;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    animation: ppSheetIn .3s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .pp-root .picker-head { padding: 16px 18px 10px; }
+  .pp-root .picker-head b { font-size: 16px; }
+  .pp-root .picker-options { padding: 0 10px calc(12px + var(--safe-bottom)); gap: 2px; }
+  .pp-root .picker-option { padding: 13px 12px; font-size: 14px; border-radius: 12px; }
+  .pp-root .picker-option.is-active { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 }
 
 @media (max-width: 420px) {
@@ -2786,8 +2975,8 @@ html.dark .pp-root .meeting-teaser .btn-ghost { border-color: var(--line-strong)
   .pp-root .chips { gap: 5px; }
   .pp-root .chip { height: 31px; padding: 0 10px; font-size: 11px; }
   .pp-root .filter-spacer { display: none; }
-  .pp-root .select-wrap { flex: 1 1 45%; }
-  .pp-root .select-wrap select { width: 100%; }
+  .pp-root .picker { flex: 1 1 45%; min-width: 0; }
+  .pp-root .picker-trigger { width: 100%; max-width: none; justify-content: space-between; }
   .pp-root .drawer-mastery { padding: 0 11px; font-size: 11px; }
   .pp-root .drawer-nav { gap: 5px; }
   .pp-root .foot-icon { width: 33px; height: 33px; }

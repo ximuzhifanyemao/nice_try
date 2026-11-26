@@ -192,9 +192,16 @@ export default function SolutionPage({
                 <small>{item.desc}</small>
               </span>
               <span className={`solution-chapter-count${chapterSummary.done > 0 ? ' is-done' : ''}`}>
-                {chapterSummary.done > 0
-                  ? `已做 ${chapterSummary.done}/${item.questions.length}`
-                  : `${item.questions.length} 题`}
+                {chapterSummary.done > 0 ? (
+                  <>
+                    <b>{chapterSummary.rate}%</b>
+                    <small>
+                      正确率 · {chapterSummary.done}/{item.questions.length} 题
+                    </small>
+                  </>
+                ) : (
+                  <small>{item.questions.length} 题</small>
+                )}
               </span>
               <Icon name="chevronRight" size={15} />
             </button>
@@ -259,7 +266,8 @@ function ChapterView({
         </button>
         <span className="solution-detail-count">
           共 {chapter.questions.length} 题
-          {summary.done > 0 && ` · 已做 ${summary.done} 题 · 正确 ${summary.correct} 题`}
+          {summary.done > 0 &&
+            ` · 已做 ${summary.done} 题 · 正确 ${summary.correct} 题 · 正确率 ${summary.rate}%`}
         </span>
       </div>
 

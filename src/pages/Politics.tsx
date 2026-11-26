@@ -34,7 +34,9 @@ import {
 } from '../lib/politicsProgress'
 import {
   clearSolutionAnswer,
+  isSolutionCorrect,
   recordSolutionAnswer,
+  recordWrongTimes,
   saveSolutionResume,
 } from '../lib/solutionProgress'
 import { SOLUTION_QUESTION_MAP, countWrongSolutions } from '../lib/politicsSolutions'
@@ -125,6 +127,7 @@ export default function Politics() {
           visits: merged.visits,
           last: merged.last != null && POLITICS_BY_NO.has(merged.last) ? merged.last : null,
           answers: merged.answers,
+          wrongCounts: merged.wrongCounts,
         }
       })
       setCloudReady(true)
@@ -145,6 +148,7 @@ export default function Politics() {
         visits: state.visits,
         last: state.last,
         answers: state.answers,
+        wrongCounts: state.wrongCounts,
       })
     }, CLOUD_SAVE_DEBOUNCE_MS)
     return () => clearTimeout(timer)
@@ -194,12 +198,19 @@ export default function Politics() {
   )
 
   /* 解题作答：记录并入同一份本机状态，登录后随考点进度一起同步；
+     答错时同步累计该题的错误次数（重做不会清空这个计数）；
      同时记住「上一次做到哪一题」，下次进解题可以直接续上 */
   const handleSolutionAnswer = useCallback((no: number, picked: string[], answer: string) => {
-    setState((prev) => ({
-      ...prev,
-      answers: recordSolutionAnswer(prev.answers, no, picked, answer),
-    }))
+    setState((prev) => {
+      if (!picked.length) return prev
+      return {
+        ...prev,
+        answers: recordSolutionAnswer(prev.answers, no, picked, answer),
+        wrongCounts: isSolutionCorrect(picked, answer)
+          ? prev.wrongCounts
+          : recordWrongTimes(prev.wrongCounts, no),
+      }
+    })
     const ref = SOLUTION_QUESTION_MAP.get(no)
     if (ref) saveSolutionResume({ chapterId: ref.chapter.id, no, at: Date.now() })
   }, [])
@@ -402,6 +413,7 @@ export default function Politics() {
         {page === 'wrong' && (
           <WrongPage
             progress={state.answers}
+            wrongCounts={state.wrongCounts}
             onAnswer={handleSolutionAnswer}
             onClear={handleSolutionClear}
           />

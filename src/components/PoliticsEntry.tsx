@@ -15,7 +15,6 @@ export default function PoliticsEntry() {
       />
       <span
         className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#a6342a] text-[15px] font-semibold tracking-widest text-[#fff8ef] shadow-[0_8px_18px_-10px_rgba(127,36,29,0.8)]"
-        style={{ fontFamily: '"Songti SC","STSong","Source Han Serif SC","Noto Serif SC",serif' }}
       >
         政
       </span>

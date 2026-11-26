@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Icon } from '../Icon'
 import {
   POLITICS_CATEGORIES,
@@ -28,6 +30,95 @@ const STATUS_OPTIONS: { value: PoliticsFilters['status']; label: string }[] = [
   { value: 'saved', label: '已收藏' },
 ]
 
+interface PickerOption {
+  value: string
+  label: string
+  hint?: string
+}
+
+/**
+ * 筛选选择器：用自绘的底部面板替代原生 select，
+ * 避免手机上弹出浏览器那套老式单选列表，样式与纸墨主题保持一致。
+ */
+function FilterPicker({
+  label,
+  title,
+  value,
+  options,
+  open,
+  onToggle,
+  onClose,
+  onChange,
+}: {
+  label: string
+  title: string
+  value: string
+  options: PickerOption[]
+  open: boolean
+  onToggle: () => void
+  onClose: () => void
+  onChange: (value: string) => void
+}) {
+  const current = options.find((option) => option.value === value) ?? options[0]
+  /** 面板挂到 .pp-root 下：避开页面入场动画的 transform，fixed 才能真正铺满视口 */
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  useEffect(() => {
+    setHost(document.querySelector<HTMLElement>('.pp-root'))
+  }, [])
+
+  const layer = (
+    <div className="picker-layer">
+      <button type="button" className="picker-scrim" aria-label="关闭选择" onClick={onClose} />
+      <div className="picker-sheet" role="dialog" aria-modal="true" aria-label={title}>
+        <div className="picker-head">
+          <b>{title}</b>
+          <button type="button" className="picker-close" aria-label="关闭" onClick={onClose}>
+            ×
+          </button>
+        </div>
+        <div className="picker-options">
+          {options.map((option) => {
+            const active = option.value === value
+            return (
+              <button
+                key={option.value}
+                type="button"
+                className={`picker-option${active ? ' is-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => {
+                  onChange(option.value)
+                  onClose()
+                }}
+              >
+                <span className="picker-option-label">{option.label}</span>
+                {option.hint && <span className="picker-option-hint">{option.hint}</span>}
+                {active && <Icon name="check" size={14} />}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+
+  return (
+    <div className={`picker${open ? ' is-open' : ''}`}>
+      <button
+        type="button"
+        className="picker-trigger"
+        aria-label={label}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        <span>{current?.label ?? '全部'}</span>
+        <Icon name="chevronDown" size={12} />
+      </button>
+      {open && host && createPortal(layer, host)}
+    </div>
+  )
+}
+
 /** 知识库：搜索 + 科目/分组/状态筛选 + 卡片网格 */
 export default function LibraryPage({
   state,
@@ -42,6 +133,17 @@ export default function LibraryPage({
     filters.cat === '全部'
       ? []
       : (POLITICS_CATEGORIES.find((cat) => cat.name === filters.cat)?.groups ?? [])
+  const [picker, setPicker] = useState<'group' | 'status' | null>(null)
+
+  /* 选择面板打开时支持 Esc 关闭 */
+  useEffect(() => {
+    if (!picker) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPicker(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [picker])
 
   const hasFilter =
     filters.cat !== '全部' || filters.group !== '全部' || filters.status !== 'all' || !!filters.q
@@ -96,34 +198,38 @@ export default function LibraryPage({
         </div>
         <div className="filter-spacer" />
         {filters.cat !== '全部' && (
-          <div className="select-wrap">
-            <select
-              aria-label="按分组筛选"
-              value={filters.group}
-              onChange={(e) => onFiltersChange({ group: e.target.value })}
-            >
-              <option value="全部">全部分组</option>
-              {groupOptions.map((group) => (
-                <option key={group.name} value={group.name}>
-                  {group.name} · {group.count}
-                </option>
-              ))}
-            </select>
-          </div>
+          <FilterPicker
+            label="按分组筛选"
+            title={`${filters.cat} · 分组`}
+            value={filters.group}
+            options={[
+              {
+                value: '全部',
+                label: '全部分组',
+                hint: `${groupOptions.reduce((sum, group) => sum + group.count, 0)} 个`,
+              },
+              ...groupOptions.map((group) => ({
+                value: group.name,
+                label: group.name,
+                hint: `${group.count} 个`,
+              })),
+            ]}
+            open={picker === 'group'}
+            onToggle={() => setPicker((prev) => (prev === 'group' ? null : 'group'))}
+            onClose={() => setPicker(null)}
+            onChange={(group) => onFiltersChange({ group })}
+          />
         )}
-        <div className="select-wrap">
-          <select
-            aria-label="按掌握状态筛选"
-            value={filters.status}
-            onChange={(e) => onFiltersChange({ status: e.target.value as PoliticsFilters['status'] })}
-          >
-            {STATUS_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FilterPicker
+          label="按掌握状态筛选"
+          title="掌握状态"
+          value={filters.status}
+          options={STATUS_OPTIONS.map((option) => ({ value: option.value, label: option.label }))}
+          open={picker === 'status'}
+          onToggle={() => setPicker((prev) => (prev === 'status' ? null : 'status'))}
+          onClose={() => setPicker(null)}
+          onChange={(status) => onFiltersChange({ status: status as PoliticsFilters['status'] })}
+        />
       </div>
 
       <div className="library-meta">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from '../Icon'
 import { padNo } from '../../lib/politics'
 import { SOLUTION_TYPE_LABEL, type SolutionQuestion } from '../../lib/politicsSolutions'
@@ -14,6 +14,8 @@ export default function QuestionCard({
   onAnswer,
   onClear,
   highlighted = false,
+  fresh = false,
+  wrongCount = 0,
 }: {
   question: SolutionQuestion
   saved?: SolutionAnswer
@@ -21,14 +23,21 @@ export default function QuestionCard({
   onClear: (no: number) => void
   /** 从「上次做到」定位进来时的短暂高亮 */
   highlighted?: boolean
+  /** 错题本里默认从空白开始：不回显上一次选过的选项 */
+  fresh?: boolean
+  /** 该题累计答错次数 */
+  wrongCount?: number
 }) {
   const [open, setOpen] = useState(false)
-  const [picked, setPicked] = useState<string[]>(() => saved?.picked ?? [])
-  const [submitted, setSubmitted] = useState(Boolean(saved))
+  const [picked, setPicked] = useState<string[]>(() => (fresh ? [] : (saved?.picked ?? [])))
+  const [submitted, setSubmitted] = useState(() => (fresh ? false : Boolean(saved)))
+  /** 错题本卡片在首次作答前不跟随保存记录，避免一进来就把上次的选项亮出来 */
+  const followSaved = useRef(!fresh)
   const answerLetters = useMemo(() => new Set(question.answer.split('')), [question.answer])
 
   /* 外部进度变化（另一个窗口作答 / 重做 / 错题本重做）时同步本卡片 */
   useEffect(() => {
+    if (!followSaved.current) return
     setPicked(saved?.picked ?? [])
     setSubmitted(Boolean(saved))
   }, [saved])
@@ -37,6 +46,7 @@ export default function QuestionCard({
 
   const submit = (nextPicked: string[]) => {
     if (!nextPicked.length) return
+    followSaved.current = true
     setPicked(nextPicked)
     setSubmitted(true)
     setOpen(true)
@@ -55,6 +65,7 @@ export default function QuestionCard({
   }
 
   const reset = () => {
+    followSaved.current = !fresh
     setPicked([])
     setSubmitted(false)
     setOpen(false)
@@ -73,6 +84,11 @@ export default function QuestionCard({
           {SOLUTION_TYPE_LABEL[question.type]}
         </span>
         <span className="solution-question-source">{question.source}</span>
+        {wrongCount > 0 && (
+          <span className="solution-question-wrong-times" title={`累计答错 ${wrongCount} 次`}>
+            错 {wrongCount} 次
+          </span>
+        )}
         <button
           type="button"
           className="solution-question-toggle"

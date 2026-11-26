@@ -17,6 +17,15 @@ export interface SolutionAnswer {
 
 export type SolutionProgress = Record<string, SolutionAnswer>
 
+/**
+ * 错题次数：题号 → 累计答错次数。
+ * 与作答记录分开存，重做（清除作答）不会把累计次数清零。
+ */
+export type SolutionWrongCounts = Record<string, number>
+
+/** 单题累计答错次数上限，防止异常数据把展示撑坏 */
+const MAX_WRONG_TIMES = 999
+
 const STORAGE_KEY = 'kaoyan_solution_progress_v1'
 const RESUME_KEY = 'kaoyan_solution_resume_v1'
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -73,6 +82,54 @@ export function mergeSolutionProgress(
     if (!current || answer.at >= current.at) merged[key] = answer
   }
   return merged
+}
+
+/** 把任意来源（本机旧数据 / 云端 JSON）的错题次数收敛成「题号 → 正整数」 */
+export function sanitizeWrongCounts(value: unknown): SolutionWrongCounts {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  const result: SolutionWrongCounts = {}
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (!/^\d+$/.test(key)) continue
+    if (typeof entry !== 'number' || !Number.isFinite(entry)) continue
+    const count = Math.floor(entry)
+    if (count > 0) result[key] = Math.min(count, MAX_WRONG_TIMES)
+  }
+  return result
+}
+
+/**
+ * 老数据补齐：已有作答且答错的题至少记 1 次。
+ * 早期版本没有错题次数，读取时补上，展示和统计就不会出现「错题 0 次」。
+ */
+export function hydrateWrongCounts(
+  counts: SolutionWrongCounts,
+  progress: SolutionProgress,
+): SolutionWrongCounts {
+  let next: SolutionWrongCounts | null = null
+  for (const [key, answer] of Object.entries(progress)) {
+    if (answer.correct || (counts[key] ?? 0) > 0) continue
+    next ??= { ...counts }
+    next[key] = 1
+  }
+  return next ?? counts
+}
+
+/** 两端错题次数合并：逐题取较大值，累计次数不会因为同步被改小 */
+export function mergeWrongCounts(
+  a: SolutionWrongCounts,
+  b: SolutionWrongCounts,
+): SolutionWrongCounts {
+  const merged: SolutionWrongCounts = { ...a }
+  for (const [key, count] of Object.entries(b)) {
+    merged[key] = Math.max(merged[key] ?? 0, count)
+  }
+  return merged
+}
+
+/** 记录一次答错：该题累计次数 +1 */
+export function recordWrongTimes(counts: SolutionWrongCounts, no: number): SolutionWrongCounts {
+  const key = String(no)
+  return { ...counts, [key]: Math.min((counts[key] ?? 0) + 1, MAX_WRONG_TIMES) }
 }
 
 /**

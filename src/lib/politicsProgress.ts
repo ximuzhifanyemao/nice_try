@@ -1,8 +1,12 @@
 import { supabase } from './supabase'
 import {
+  hydrateWrongCounts,
   mergeSolutionProgress,
+  mergeWrongCounts,
   sanitizeSolutionProgress,
+  sanitizeWrongCounts,
   type SolutionProgress,
+  type SolutionWrongCounts,
 } from './solutionProgress'
 
 /** 政治一页纸的学习进度（与本机 onepaper.state.v1 的进度字段一一对应） */
@@ -17,6 +21,8 @@ export interface PoliticsProgress {
   last: number | null
   /** 解题手册的作答记录（键为题号，按作答时间取新） */
   answers: SolutionProgress
+  /** 解题手册的错题次数（键为题号，合并时取较大值） */
+  wrongCounts: SolutionWrongCounts
 }
 
 /** 访问天数上限，与一页纸本机存储保持一致 */
@@ -28,6 +34,7 @@ export const EMPTY_POLITICS_PROGRESS: PoliticsProgress = {
   visits: [],
   last: null,
   answers: {},
+  wrongCounts: {},
 }
 
 function toNumberArray(value: unknown): number[] {
@@ -53,18 +60,20 @@ function toVisitArray(value: unknown): string[] {
 /** 把任意来源（本机消息 / 数据库 JSON）的进度收敛成合法形状 */
 export function sanitizePoliticsProgress(value: unknown): PoliticsProgress {
   const v = (value ?? {}) as Partial<PoliticsProgress>
+  const answers = sanitizeSolutionProgress(v.answers)
   return {
     mastered: toNumberArray(v.mastered),
     saved: toNumberArray(v.saved),
     visits: toVisitArray(v.visits),
     last: typeof v.last === 'number' && Number.isFinite(v.last) ? v.last : null,
-    answers: sanitizeSolutionProgress(v.answers),
+    answers,
+    wrongCounts: hydrateWrongCounts(sanitizeWrongCounts(v.wrongCounts), answers),
   }
 }
 
 /**
  * 合并两端进度：考点 / 收藏取并集（多设备各自勾选的都保留），
- * 解题作答按题目逐个取较新的一次；
+ * 解题作答按题目逐个取较新的一次，错题次数逐题取较大值；
  * 访问日期取并集后保留最近 180 天；最近打开的考点优先用本机值。
  */
 export function mergePoliticsProgress(
@@ -73,12 +82,14 @@ export function mergePoliticsProgress(
 ): PoliticsProgress {
   if (!remote) return local
   const unionNumbers = (a: number[], b: number[]) => Array.from(new Set([...a, ...b])).sort((x, y) => x - y)
+  const answers = mergeSolutionProgress(remote.answers, local.answers)
   return {
     mastered: unionNumbers(remote.mastered, local.mastered),
     saved: unionNumbers(remote.saved, local.saved),
     visits: toVisitArray([...remote.visits, ...local.visits]),
     last: local.last ?? remote.last,
-    answers: mergeSolutionProgress(remote.answers, local.answers),
+    answers,
+    wrongCounts: hydrateWrongCounts(mergeWrongCounts(remote.wrongCounts, local.wrongCounts), answers),
   }
 }
 

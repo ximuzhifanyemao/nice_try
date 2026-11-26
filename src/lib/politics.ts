@@ -1,5 +1,12 @@
 import rawData from '../data/politics.json'
-import { loadSolutionProgress, sanitizeSolutionProgress, type SolutionProgress } from './solutionProgress'
+import {
+  hydrateWrongCounts,
+  loadSolutionProgress,
+  sanitizeSolutionProgress,
+  sanitizeWrongCounts,
+  type SolutionProgress,
+  type SolutionWrongCounts,
+} from './solutionProgress'
 import { readUserCache, writeUserCache } from './userScope'
 
 /**
@@ -138,6 +145,8 @@ export interface PoliticsLocalState {
   font: PoliticsFontSize
   /** 解题手册的作答记录：与考点进度保存在同一份状态里，登录后一起同步云端 */
   answers: SolutionProgress
+  /** 解题手册的错题次数：题号 → 累计答错次数（重做不会清零） */
+  wrongCounts: SolutionWrongCounts
 }
 
 function toNoArray(value: unknown): number[] {
@@ -173,15 +182,23 @@ export function loadPoliticsState(userId?: string | null): PoliticsLocalState {
       last: typeof obj.last === 'number' && POLITICS_BY_NO.has(obj.last) ? obj.last : null,
       font,
       answers,
+      wrongCounts: hydrateWrongCounts(
+        obj.wrongCounts && typeof obj.wrongCounts === 'object'
+          ? sanitizeWrongCounts(obj.wrongCounts)
+          : {},
+        answers,
+      ),
     }
   } catch {
+    const answers = loadSolutionProgress(userId)
     return {
       mastered: [],
       saved: [],
       visits: [],
       last: null,
       font: 'md',
-      answers: loadSolutionProgress(userId),
+      answers,
+      wrongCounts: hydrateWrongCounts({}, answers),
     }
   }
 }
