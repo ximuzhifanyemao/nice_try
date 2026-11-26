@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useSearchParams } from 'react-router-dom'
 import { format } from 'date-fns'
+import { isTauri, invoke } from '@tauri-apps/api/core'
+import { Capacitor } from '@capacitor/core'
 import { useAuth } from '../contexts/AuthContext'
 import { useToast } from '../lib/Toast'
 import { useWideLayout } from '../App'
@@ -78,6 +80,81 @@ function formatNoteDate(iso: string): string {
 /** 题干摘要：编辑器里只展示前若干字 */
 function truncateText(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max)}…` : text
+}
+
+/** 内容里的网址：只识别 http(s):// 与 www. 开头，避免误伤普通文字 */
+const LINK_RE = /(?:https?:\/\/|www\.)[^\s<>"'`，。；：！？、（）【】《》]+/gi
+
+type LinkPart = { text: string; href?: string }
+
+/** 把一段文本切成「普通文字 / 链接」片段，句末标点与不成对的右括号归回普通文字 */
+function splitLinkParts(text: string): LinkPart[] {
+  const parts: LinkPart[] = []
+  let last = 0
+  for (const match of text.matchAll(LINK_RE)) {
+    let raw = match[0]
+    while (
+      raw.length > 0 &&
+      (/[.,;:!?'"\]}]$/.test(raw) ||
+        (raw.endsWith(')') && (raw.match(/\(/g)?.length ?? 0) < (raw.match(/\)/g)?.length ?? 0)))
+    ) {
+      raw = raw.slice(0, -1)
+    }
+    if (!raw) continue
+    const start = match.index ?? 0
+    if (start > last) parts.push({ text: text.slice(last, start) })
+    parts.push({ text: raw, href: /^https?:\/\//i.test(raw) ? raw : `https://${raw}` })
+    last = start + raw.length
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) })
+  return parts
+}
+
+/**
+ * 用系统浏览器打开外链：桌面端复用已有的 Rust 命令（不让 WebView 把应用导航走），
+ * 安卓走系统浏览器，网页端新标签页打开。
+ */
+function openExternalLink(e: MouseEvent<HTMLAnchorElement>, url: string) {
+  e.preventDefault()
+  e.stopPropagation()
+  if (isTauri()) {
+    void invoke('desktop_updater_open_browser', { url }).catch(() =>
+      window.open(url, '_blank', 'noopener,noreferrer'),
+    )
+    return
+  }
+  if (Capacitor.isNativePlatform()) {
+    window.open(url, '_system')
+    return
+  }
+  window.open(url, '_blank', 'noopener,noreferrer')
+}
+
+/** 知识点内容里的网址渲染为可点击链接 */
+function LinkifiedText({ text }: { text: string }) {
+  const parts = useMemo(() => splitLinkParts(text), [text])
+  if (parts.every((p) => !p.href)) return <>{text}</>
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.href ? (
+          <a
+            key={i}
+            href={part.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={part.href}
+            onClick={(e) => openExternalLink(e, part.href ?? part.text)}
+            className="break-all font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 transition-colors hover:text-indigo-500 dark:text-indigo-400 dark:decoration-indigo-500/50 dark:hover:text-indigo-300"
+          >
+            {part.text}
+          </a>
+        ) : (
+          <span key={i}>{part.text}</span>
+        ),
+      )}
+    </>
+  )
 }
 
 type PendingUpload = { id: string; preview: string }
@@ -1002,7 +1079,7 @@ export default function StudyNotes() {
                         isLong && !isExpanded ? 'line-clamp-4' : ''
                       }`}
                     >
-                      {note.content}
+                      <LinkifiedText text={note.content} />
                     </p>
                     {isLong && (
                       <button

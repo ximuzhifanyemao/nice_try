@@ -79,7 +79,7 @@ export default function Politics() {
   /** 云端首轮合并完成前不写云，避免用本机旧数据覆盖另一台设备的进度 */
   const [cloudReady, setCloudReady] = useState(!userId)
 
-  /* 支持从侧边栏 / 首页直达某个分区：/politics?page=solution */
+  /* 支持从首页等入口直达某个分区：/politics?page=solution */
   useEffect(() => {
     const target = new URLSearchParams(location.search).get('page')
     const matched = POLITICS_NAV.find((item) => item.page === target)
