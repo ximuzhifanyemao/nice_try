@@ -64,6 +64,15 @@ export const BlueIcons = {
       <path d="m12 3 8.5 5h-17z" />
     </BlueCircleIcon>
   ),
+  algorithm: (
+    <BlueCircleIcon>
+      <circle cx="12" cy="5" r="2.5" />
+      <circle cx="6" cy="19" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="M12 7.5v3" />
+      <path d="M6 16.5v-6h12v6" />
+    </BlueCircleIcon>
+  ),
   solution: (
     <BlueCircleIcon>
       <path d="M9 6h11M9 12h11M9 18h11" />

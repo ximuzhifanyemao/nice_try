@@ -55,6 +55,8 @@ export type IconName =
   | 'globe' // 网页版
   | 'github' // 开源仓库
   | 'landmark' // 政治（殿堂/知识点手册）
+  | 'algorithm' // 算法（二叉树结构）
+  | 'lock' // 未解锁标记
   | 'search' // 搜索
   | 'shuffle' // 随机抽背
   | 'cards' // 背诵卡组
@@ -85,6 +87,21 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M3 21h18" />
       <path d="M5 21V10M9.5 21V10M14.5 21V10M19 21V10" />
       <path d="m12 3 8.5 5h-17z" />
+    </>
+  ),
+  algorithm: (
+    <>
+      <circle cx="12" cy="5" r="2.5" />
+      <circle cx="6" cy="19" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="M12 7.5v3" />
+      <path d="M6 16.5v-6h12v6" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+      <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
     </>
   ),
   search: (

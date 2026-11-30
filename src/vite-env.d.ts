@@ -12,3 +12,8 @@ declare module '*.json' {
   export default content
 }
 
+interface ImportMetaEnv {
+  /** 算法教程图片基址（默认 /algo/images），可用于 CDN 部署 */
+  readonly VITE_ALGO_IMAGE_BASE?: string
+}
+

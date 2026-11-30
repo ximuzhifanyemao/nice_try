@@ -10,7 +10,8 @@ import UpdateChecker from './components/UpdateChecker'
 import AchievementNotifier from './components/AchievementNotifier'
 import CheckinReminder from './components/CheckinReminder'
 import { ToastProvider } from './lib/Toast'
-import { canAccessPolitics } from './lib/politicsAccess'
+import { FeatureAccessProvider } from './lib/featureAccess'
+import FeatureGate from './components/FeatureGate'
 import { Capacitor } from '@capacitor/core'
 import { App as CapacitorApp } from '@capacitor/app'
 import { isTauri } from '@tauri-apps/api/core'
@@ -32,6 +33,8 @@ const Achievements = lazy(() => import('./pages/Achievements'))
 const GoalPage = lazy(() => import('./pages/GoalPage'))
 const EnglishCheckin = lazy(() => import('./pages/EnglishCheckin'))
 const Politics = lazy(() => import('./pages/Politics'))
+const Algorithm = lazy(() => import('./pages/Algorithm'))
+const AlgorithmDoc = lazy(() => import('./pages/AlgorithmDoc'))
 const StudyNotes = lazy(() => import('./pages/StudyNotes'))
 const QuestionBank = lazy(() => import('./pages/QuestionBank'))
 const Settings = lazy(() => import('./pages/Settings'))
@@ -165,27 +168,10 @@ function PageLoading() {
 const WEB_PUBLIC_PATHS = new Set(['/login', '/register', '/forgot-password', '/reset-password', '/qr-login', '/download'])
 
 /**
- * 政治一页纸门禁：所有平台都要求登录，且只允许白名单账号访问。
- *
- * 未登录 → 去登录页（登录后回到政治页）；已登录但不在白名单 → 回首页，
- * 不暴露「无权限」这类可被探测的信息。
- */
-function PoliticsGate({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth()
-  const location = useLocation()
-
-  if (loading) return <PageLoading />
-  if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
-  }
-  if (!canAccessPolitics(user)) return <Navigate to="/" replace />
-  return <>{children}</>
-}
-
-/**
  * 网页版登录门禁。
  *
  * 浏览器里除公开路径外，所有功能页都必须先登录；未登录访问首页等页面会直接跳到登录页。
+ * 算法/政治需要登录后回到原页面，因此带上 redirect 查询参数；其余页面保持原有直接跳登录页的行为。
  * 桌面程序（Tauri）与手机 App（Capacitor）不走这道门禁，保留原有的游客首页与本地功能。
  */
 function WebLoginGate({ children }: { children: ReactNode }) {
@@ -196,7 +182,12 @@ function WebLoginGate({ children }: { children: ReactNode }) {
   if (!isWeb) return <>{children}</>
   if (loading) return <PageLoading />
   if (!user && !WEB_PUBLIC_PATHS.has(location.pathname)) {
-    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+    const path = location.pathname + location.search
+    // 算法/政治需要登录后回到原页面，因此带上 redirect 查询参数
+    if (location.pathname === '/politics' || location.pathname.startsWith('/algorithm')) {
+      return <Navigate to={`/login?redirect=${encodeURIComponent(path)}`} replace />
+    }
+    return <Navigate to="/login" replace state={{ from: path }} />
   }
   return <>{children}</>
 }
@@ -313,13 +304,30 @@ export default function App({
           <Route path="/qr-login" element={<QrLogin />} />
           {/* 公开下载落地页：分享图二维码扫码后打开，无需登录 */}
           <Route path="/download" element={<Download />} />
-          {/* 考研政治一页纸：登录 + 白名单账号才能访问 */}
+          {/* 考研政治一页纸：兑换权益解锁 */}
           <Route
             path="/politics"
             element={
-              <PoliticsGate>
+              <FeatureGate feature="politics">
                 <Politics />
-              </PoliticsGate>
+              </FeatureGate>
+            }
+          />
+          {/* 算法通关村：兑换权益解锁；文档阅读页同属算法权益 */}
+          <Route
+            path="/algorithm"
+            element={
+              <FeatureGate feature="algorithm">
+                <Algorithm />
+              </FeatureGate>
+            }
+          />
+          <Route
+            path="/algorithm/doc/:id"
+            element={
+              <FeatureGate feature="algorithm">
+                <AlgorithmDoc />
+              </FeatureGate>
             }
           />
           <Route element={<ProtectedRoute />}>
@@ -357,6 +365,7 @@ export default function App({
         <BackButtonHandler />
         <UpdateProvider>
           <AuthProvider>
+          <FeatureAccessProvider>
           <LogsProvider>
           {/* w-full：App 现在是桌面外壳里的 flex 行子项，不加宽度就会按内容收缩（右侧留出一条空白带） */}
           <div className={`relative isolate w-full overflow-x-clip ${pageHeight} theme-surface bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 ${hideBottomTab ? '' : 'pb-16 sm:pb-0'}`}>
@@ -388,6 +397,7 @@ export default function App({
           )}
           </div>
           </LogsProvider>
+          </FeatureAccessProvider>
       </AuthProvider>
       </UpdateProvider>
       </ToastProvider>

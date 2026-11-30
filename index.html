@@ -24,23 +24,17 @@
       (function () {
         try {
           var saved = localStorage.getItem('app_theme')
-          // 「墨夜」已下线：老用户迁到「深色」，保留暗色观感
-          if (saved === 'ink') {
+          // 已下线的主题迁到最接近的保留主题：浅色 → 纸墨，暮色/午夜繁星/墨夜 → 深色
+          if (saved === 'light') {
+            saved = 'paper'
+            localStorage.setItem('app_theme', saved)
+          } else if (saved === 'ink' || saved === 'dusk' || saved === 'starry') {
             saved = 'dark'
             localStorage.setItem('app_theme', saved)
           }
-          // 一次性迁移：老用户的浅色偏好换成纸墨（氛围主题保持不动）
-          if (!localStorage.getItem('app_theme_paper_v1')) {
-            localStorage.setItem('app_theme_paper_v1', '1')
-            if (saved === 'light') {
-              saved = 'paper'
-              localStorage.setItem('app_theme', saved)
-            }
-          }
-          var known = ['light', 'paper', 'dark', 'dawn', 'dusk', 'starry']
+          var known = ['paper', 'dawn', 'dark']
           var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-          var savedDark = saved === 'dark' || saved === 'dusk' || saved === 'starry'
-          var dark = known.indexOf(saved) >= 0 ? savedDark : prefersDark
+          var dark = known.indexOf(saved) >= 0 ? saved === 'dark' : prefersDark
           var root = document.documentElement
           if (known.indexOf(saved) >= 0) {
             root.setAttribute('data-theme', saved)

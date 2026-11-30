@@ -211,7 +211,7 @@ open http://localhost:5173/preview.html?preview=1&view=widget-dropdown&subjects=
 open "http://localhost:5173/preview.html?preview=1&view=full&theme=dark#/my-records"
 ```
 
-- `theme`：`light` / `dark` / `dawn` / `dusk` / `starry`
+- `theme`：`paper` / `dawn` / `dark`
 - `subjects=N`：假科目数量（验证下拉的自适应高度：少则保持 300px、多则加高、到上限则内部滚动）
 - `diag=1`：把启动流程写入页面便于排错
 - 全部功能窗口用 URL hash 直接进页面：`#/timer`、`#/my-records`、`#/goal` …

@@ -1,6 +1,6 @@
 import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { canAccessPolitics } from '../lib/politicsAccess'
+import { useFeatureAccess } from '../lib/featureAccess'
 import { getCurrentTheme, setTheme as persistTheme, THEMES, type ThemeMode } from '../lib/theme'
 import DesktopLogo from './DesktopLogo'
 import { BlueIcons } from './BlueCircleIcon'
@@ -24,6 +24,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'timer', label: '计时', iconKey: 'timer', path: '/timer' },
   { key: 'checkin', label: '打卡', iconKey: 'checkin', path: '/english-checkin' },
   { key: 'politics', label: '政治', iconKey: 'politics', path: '/politics' },
+  { key: 'algorithm', label: '算法', iconKey: 'algorithm', path: '/algorithm' },
   { key: 'questions', label: '题目', iconKey: 'questions', path: '/questions' },
   { key: 'notes', label: '记一记', iconKey: 'notes', path: '/study-notes' },
   { key: 'records', label: '记录', iconKey: 'records', path: '/my-records' },
@@ -52,6 +53,7 @@ const PAGE_TITLES: [string, string][] = [
   ['/goal', '目标'],
   ['/english-checkin', '打卡'],
   ['/politics', '政治'],
+  ['/algorithm', '算法'],
   ['/questions', '题目'],
   ['/study-notes', '记一记'],
   ['/vocabulary', '记一记'],
@@ -106,6 +108,7 @@ export default function Sidebar() {
     if (pathname === '/timer') return 'timer'
     if (pathname === '/english-checkin') return 'checkin'
     if (pathname === '/politics') return 'politics'
+    if (pathname.startsWith('/algorithm')) return 'algorithm'
     if (pathname === '/study-notes' || pathname === '/vocabulary') return 'notes'
     if (pathname === '/questions') return 'questions'
     if (pathname.startsWith('/my-records')) return 'records'
@@ -128,11 +131,10 @@ export default function Sidebar() {
     setThemeOpen(false)
   }
 
-  // 政治一页纸只对白名单账号开放：未登录、或登录账号不在白名单时都不显示入口
-  const politicsAllowed = canAccessPolitics(user)
-  const restrictedKeys = new Set(['politics'])
+  // 付费内容在登录后仍显示入口：未解锁只加一把锁，点击进入由 FeatureGate 展示兑换页
+  const { hasFeature, isAdmin } = useFeatureAccess()
   const items = user
-    ? NAV_ITEMS.filter((i) => politicsAllowed || !restrictedKeys.has(i.key))
+    ? NAV_ITEMS
     : NAV_ITEMS.filter((i) => i.key === 'home' || i.key === 'profile')
 
   return (
@@ -151,6 +153,8 @@ export default function Sidebar() {
       <nav className="flex-1 overflow-y-auto px-2.5 py-2.5">
         {items.map((item) => {
           const active = activeKey === item.key
+          const featureKey = item.key === 'politics' || item.key === 'algorithm' ? item.key : null
+          const locked = featureKey !== null && !isAdmin && !hasFeature(featureKey)
           return (
             <button
               key={item.key}
@@ -171,6 +175,11 @@ export default function Sidebar() {
               )}
               <span className="shrink-0">{BlueIcons[item.iconKey]}</span>
               <span className="truncate">{item.label}</span>
+              {locked && (
+                <span title="未解锁" className="ml-auto shrink-0 text-gray-300 dark:text-slate-500">
+                  <Icon name="lock" size={12} />
+                </span>
+              )}
             </button>
           )
         })}

@@ -16,7 +16,10 @@
         try {
           var p = new URLSearchParams(location.search)
           var saved = p.get('theme') || localStorage.getItem('app_theme')
-          var dark = saved === 'dark' || saved === 'dusk' || saved === 'starry'
+          // 已下线主题映射到保留主题（浅色→纸墨，暮色/午夜繁星→深色）
+          if (saved === 'light') saved = 'paper'
+          else if (saved === 'ink' || saved === 'dusk' || saved === 'starry') saved = 'dark'
+          var dark = saved === 'dark'
           var root = document.documentElement
           if (saved) root.setAttribute('data-theme', saved)
           if (dark) root.classList.add('dark')

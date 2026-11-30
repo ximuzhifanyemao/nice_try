@@ -12,6 +12,8 @@ import { Icon, type IconName } from '../components/Icon'
 import { exportAllData, downloadTextFile, importAllData, type ImportResult } from '../lib/export'
 import ConfirmDialog from '../components/ConfirmDialog'
 import SettingsSection, { SettingRow, TINT } from '../components/ui/Section'
+import RedeemCodeDialog from '../components/RedeemCodeDialog'
+import { useFeatureAccess } from '../lib/featureAccess'
 import { useWideLayout } from '../App'
 import { getCurrentTheme, setTheme as persistTheme, THEMES, type ThemeMode } from '../lib/theme'
 import { computeAchievements, computeStreak, computeStudyStats } from '../lib/achievements'
@@ -82,6 +84,8 @@ export default function Profile() {
   const [importing, setImporting] = useState(false)
   const [pendingImport, setPendingImport] = useState<{ payload: unknown; tables: number; rows: number } | null>(null)
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => getCurrentTheme())
+  const [redeemOpen, setRedeemOpen] = useState(false)
+  const { hasFeature } = useFeatureAccess()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const { show } = useToast()
 
@@ -242,7 +246,40 @@ export default function Profile() {
         onConfirm={handleConfirmImport}
         onCancel={() => setPendingImport(null)}
       />
+      <RedeemCodeDialog open={redeemOpen} onClose={() => setRedeemOpen(false)} />
     </>
+  )
+
+  /** 兑换与解锁：算法 / 政治的权益状态与通用兑换码入口，两个布局分支共用 */
+  const redeemSection = (
+    <SettingsSection title="兑换与解锁" desc="兑换码 · 算法 / 政治">
+      <SettingRow
+        icon={<Icon name="algorithm" size={17} />}
+        tint={TINT.indigo}
+        label="算法通关村"
+        desc="110 篇 · 23 个分组"
+        meta={hasFeature('algorithm') ? '已解锁' : '未解锁'}
+      />
+      <SettingRow
+        icon={<Icon name="landmark" size={17} />}
+        tint={TINT.red}
+        label="考研政治一页纸"
+        desc="100 个考点 · 解题手册"
+        meta={hasFeature('politics') ? '已解锁' : '未解锁'}
+      />
+      <SettingRow
+        icon={<Icon name="key" size={17} />}
+        tint={TINT.violet}
+        label="输入兑换码"
+        desc="兑换后永久保存，换设备登录同一账号可用"
+        control={
+          <button type="button" className="btn-ghost h-8 px-3 py-0 text-xs" onClick={() => setRedeemOpen(true)}>
+            兑换
+          </button>
+        }
+        last
+      />
+    </SettingsSection>
   )
 
   /* ── 桌面端「我的」：账号面板，而不是功能索引页 ──
@@ -335,6 +372,8 @@ export default function Profile() {
                   last
                 />
               </SettingsSection>
+
+              {redeemSection}
 
               <SettingsSection title="回收站" desc="已删除的学习记录">
                 <SettingRow
@@ -528,6 +567,8 @@ export default function Profile() {
               last
             />
           </SettingsSection>
+
+          {redeemSection}
 
           <SettingsSection title="外观" desc="主题与显示风格">
             <div className="px-4 py-3">

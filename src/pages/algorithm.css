@@ -1,0 +1,466 @@
+/*
+ * 算法教程页样式：只服务 Algorithm / AlgorithmDoc 两个页面。
+ *
+ * 所有顶层选择器统一以 .algo- 前缀开头，避免污染站内其它页面；
+ * 正文变量收敛在 .algo-prose 内，深色由应用主题的 html.dark 驱动。
+ */
+
+.algo-prose {
+  --algo-ink: #1f2937;
+  --algo-ink-soft: #4b5563;
+  --algo-muted: #6b7280;
+  --algo-line: #e5e7eb;
+  --algo-surface: #f8fafc;
+  --algo-code-bg: #f6f8fa;
+  --algo-code-head: #eef1f5;
+  --algo-link: #4f46e5;
+  --algo-quote-bg: #f7f8ff;
+  --algo-quote-line: #c7d2fe;
+
+  color: var(--algo-ink);
+  font-size: 15px;
+  line-height: 1.8;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+html.dark .algo-prose {
+  --algo-ink: #e2e8f0;
+  --algo-ink-soft: #cbd5e1;
+  --algo-muted: #94a3b8;
+  --algo-line: #334155;
+  --algo-surface: #1e293b;
+  --algo-code-bg: #0f172a;
+  --algo-code-head: #1e293b;
+  --algo-link: #a5b4fc;
+  --algo-quote-bg: rgba(99, 102, 241, 0.08);
+  --algo-quote-line: #4f46e5;
+}
+
+.algo-prose h1,
+.algo-prose h2,
+.algo-prose h3,
+.algo-prose h4 {
+  margin: 1.7em 0 0.7em;
+  color: var(--algo-ink);
+  font-weight: 700;
+  line-height: 1.4;
+  scroll-margin-top: 16px;
+}
+
+.algo-prose h1 { font-size: 1.6em; }
+.algo-prose h2 { font-size: 1.32em; }
+.algo-prose h3 { font-size: 1.14em; }
+.algo-prose h4 { font-size: 1.02em; }
+
+.algo-prose h1:first-child,
+.algo-prose h2:first-child,
+.algo-prose h3:first-child,
+.algo-prose h4:first-child { margin-top: 0.2em; }
+
+.algo-prose p { margin: 0.8em 0; }
+
+.algo-prose ul,
+.algo-prose ol {
+  margin: 0.8em 0;
+  padding-left: 1.5em;
+}
+
+.algo-prose ul { list-style: disc; }
+.algo-prose ol { list-style: decimal; }
+
+.algo-prose li { margin: 0.3em 0; }
+.algo-prose li > ul,
+.algo-prose li > ol { margin: 0.3em 0; }
+
+.algo-prose blockquote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 3px solid var(--algo-quote-line);
+  border-radius: 0 10px 10px 0;
+  background: var(--algo-quote-bg);
+  color: var(--algo-ink-soft);
+}
+
+.algo-prose blockquote > :first-child { margin-top: 0; }
+.algo-prose blockquote > :last-child { margin-bottom: 0; }
+
+.algo-prose a {
+  color: var(--algo-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.15s ease;
+}
+
+.algo-prose a:hover { opacity: 0.78; }
+
+.algo-prose hr {
+  margin: 1.8em 0;
+  border: 0;
+  border-top: 1px solid var(--algo-line);
+}
+
+.algo-prose strong {
+  color: var(--algo-ink);
+  font-weight: 650;
+}
+
+.algo-prose code {
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+  background: rgba(79, 70, 229, 0.08);
+  color: #be185d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+}
+
+html.dark .algo-prose code {
+  background: rgba(165, 180, 252, 0.14);
+  color: #f9a8d4;
+}
+
+.algo-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.algo-prose table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.algo-prose th,
+.algo-prose td {
+  padding: 7px 11px;
+  border: 1px solid var(--algo-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.algo-prose th {
+  background: var(--algo-surface);
+  color: var(--algo-ink);
+  font-weight: 600;
+}
+
+/* ---------- 表格横向滚动容器 ---------- */
+.algo-table-wrap {
+  width: 100%;
+  margin: 1em 0;
+  overflow-x: auto;
+  border-radius: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- 代码块 ---------- */
+.algo-code {
+  margin: 1.1em 0;
+  border: 1px solid var(--algo-line);
+  border-radius: 12px;
+  background: var(--algo-code-bg);
+  overflow: hidden;
+}
+
+.algo-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px 6px 12px;
+  border-bottom: 1px solid var(--algo-line);
+  background: var(--algo-code-head);
+  color: var(--algo-muted);
+  font-size: 11.5px;
+}
+
+.algo-code-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.algo-code-copy {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.algo-code-copy:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--algo-ink);
+}
+
+html.dark .algo-code-copy:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.algo-code pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  color: #24292f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.dark .algo-code pre { color: #d6deeb; }
+
+.algo-prose pre code,
+.algo-code pre code {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+
+/* ---------- rehype-highlight（highlight.js）浅色 token ---------- */
+.algo-prose .hljs { background: transparent; color: inherit; }
+
+.algo-prose .hljs-comment,
+.algo-prose .hljs-quote {
+  color: #6a737d;
+  font-style: italic;
+}
+
+.algo-prose .hljs-keyword,
+.algo-prose .hljs-selector-tag,
+.algo-prose .hljs-literal,
+.algo-prose .hljs-type,
+.algo-prose .hljs-deletion {
+  color: #cf222e;
+}
+
+.algo-prose .hljs-string,
+.algo-prose .hljs-regexp,
+.algo-prose .hljs-addition,
+.algo-prose .hljs-meta .hljs-string {
+  color: #0a3069;
+}
+
+.algo-prose .hljs-number,
+.algo-prose .hljs-symbol,
+.algo-prose .hljs-attr,
+.algo-prose .hljs-attribute,
+.algo-prose .hljs-variable,
+.algo-prose .hljs-template-variable,
+.algo-prose .hljs-selector-attr,
+.algo-prose .hljs-selector-pseudo {
+  color: #0550ae;
+}
+
+.algo-prose .hljs-title,
+.algo-prose .hljs-title.function_,
+.algo-prose .hljs-section,
+.algo-prose .hljs-name,
+.algo-prose .hljs-selector-id,
+.algo-prose .hljs-selector-class {
+  color: #8250df;
+}
+
+.algo-prose .hljs-built_in,
+.algo-prose .hljs-title.class_,
+.algo-prose .hljs-class .hljs-title {
+  color: #953800;
+}
+
+.algo-prose .hljs-meta,
+.algo-prose .hljs-tag,
+.algo-prose .hljs-doctag {
+  color: #57606a;
+}
+
+.algo-prose .hljs-emphasis { font-style: italic; }
+.algo-prose .hljs-strong { font-weight: 700; }
+
+/* ---------- rehype-highlight 深色 token ---------- */
+html.dark .algo-prose .hljs-comment,
+html.dark .algo-prose .hljs-quote {
+  color: #7f8ea3;
+}
+
+html.dark .algo-prose .hljs-keyword,
+html.dark .algo-prose .hljs-selector-tag,
+html.dark .algo-prose .hljs-literal,
+html.dark .algo-prose .hljs-type,
+html.dark .algo-prose .hljs-deletion {
+  color: #f07178;
+}
+
+html.dark .algo-prose .hljs-string,
+html.dark .algo-prose .hljs-regexp,
+html.dark .algo-prose .hljs-addition,
+html.dark .algo-prose .hljs-meta .hljs-string {
+  color: #c3e88d;
+}
+
+html.dark .algo-prose .hljs-number,
+html.dark .algo-prose .hljs-symbol,
+html.dark .algo-prose .hljs-attr,
+html.dark .algo-prose .hljs-attribute,
+html.dark .algo-prose .hljs-variable,
+html.dark .algo-prose .hljs-template-variable,
+html.dark .algo-prose .hljs-selector-attr,
+html.dark .algo-prose .hljs-selector-pseudo {
+  color: #f78c6c;
+}
+
+html.dark .algo-prose .hljs-title,
+html.dark .algo-prose .hljs-title.function_,
+html.dark .algo-prose .hljs-section,
+html.dark .algo-prose .hljs-name,
+html.dark .algo-prose .hljs-selector-id,
+html.dark .algo-prose .hljs-selector-class {
+  color: #82aaff;
+}
+
+html.dark .algo-prose .hljs-built_in,
+html.dark .algo-prose .hljs-title.class_,
+html.dark .algo-prose .hljs-class .hljs-title {
+  color: #ffcb6b;
+}
+
+html.dark .algo-prose .hljs-meta,
+html.dark .algo-prose .hljs-tag,
+html.dark .algo-prose .hljs-doctag {
+  color: #89ddff;
+}
+
+/* ---------- 文档配图（按钮，点击开灯箱） ---------- */
+.algo-doc-image {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 1.1em 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: zoom-in;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.algo-doc-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  transition: transform 0.18s ease;
+}
+
+.algo-doc-image:hover {
+  box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.4);
+}
+
+.algo-doc-image:hover img { transform: scale(1.01); }
+
+.algo-doc-image:focus-visible {
+  outline: 2px solid var(--algo-link);
+  outline-offset: 3px;
+}
+
+/* ---------- 语雀导出的折叠块 / 附件卡片 ---------- */
+.algo-prose details {
+  margin: 1em 0;
+  border: 1px solid var(--algo-line);
+  border-radius: 12px;
+  background: var(--algo-surface);
+  overflow: hidden;
+}
+
+.algo-prose summary {
+  padding: 0.65em 0.9em;
+  background: rgba(79, 70, 229, 0.06);
+  color: var(--algo-link);
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.algo-prose summary:hover {
+  background: rgba(79, 70, 229, 0.1);
+}
+
+html.dark .algo-prose summary {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+html.dark .algo-prose summary:hover {
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.algo-prose details[open] > summary {
+  border-bottom: 1px solid var(--algo-line);
+}
+
+.algo-prose details > p,
+.algo-prose details > ul,
+.algo-prose details > ol {
+  margin: 0.65em 0.95em;
+}
+
+.algo-prose details > p:last-child {
+  margin-bottom: 0.95em;
+}
+
+.algo-prose .ne-p {
+  margin: 0.65em 0;
+}
+
+.algo-prose .ne-card-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--algo-link);
+  font-size: 0.92em;
+  text-decoration: none;
+}
+
+html.dark .algo-prose .ne-card-file {
+  background: rgba(165, 180, 252, 0.14);
+}
+
+.algo-prose summary::marker {
+  color: var(--algo-muted);
+}
+
+/* ---------- 移动端：略微收紧字号，避免横向溢出 ---------- */
+@media (max-width: 640px) {
+  .algo-prose {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .algo-prose h1 { font-size: 1.42em; }
+  .algo-prose h2 { font-size: 1.22em; }
+  .algo-prose h3 { font-size: 1.08em; }
+
+  .algo-prose ul,
+  .algo-prose ol { padding-left: 1.25em; }
+
+  .algo-code pre {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
