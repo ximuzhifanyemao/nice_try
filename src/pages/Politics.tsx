@@ -5,6 +5,7 @@ import { useToast } from '../lib/Toast'
 import { Icon } from '../components/Icon'
 import LibraryPage from '../components/politics/LibraryPage'
 import SolutionPage from '../components/politics/SolutionPage'
+import TfPage from '../components/politics/TfPage'
 import WrongPage from '../components/politics/WrongPage'
 import HistoryPage from '../components/politics/HistoryPage'
 import ItemDrawer from '../components/politics/ItemDrawer'
@@ -40,6 +41,7 @@ import {
   saveSolutionResume,
 } from '../lib/solutionProgress'
 import { SOLUTION_QUESTION_MAP, countWrongSolutions } from '../lib/politicsSolutions'
+import { countWrongTf } from '../lib/politicsTf'
 import './politics.css'
 
 /** 阅读字号 → 正文字号缩放（只作用于知识点正文） */
@@ -292,8 +294,11 @@ export default function Politics() {
     return POLITICS_ITEMS
   }, [filters, page, stage, state])
 
-  /** 错题本角标：当前题库里答错的题数 */
-  const wrongCount = useMemo(() => countWrongSolutions(state.answers), [state.answers])
+  /** 错题本角标：当前题库里答错的选择题 + 判断题 */
+  const wrongCount = useMemo(
+    () => countWrongSolutions(state.answers) + countWrongTf(state.answers),
+    [state.answers],
+  )
 
   /* 键盘：/ 打开搜索，Esc 关闭弹层，左右键在详情里翻页 */
   useEffect(() => {
@@ -405,6 +410,13 @@ export default function Politics() {
         )}
         {page === 'solution' && (
           <SolutionPage
+            progress={state.answers}
+            onAnswer={handleSolutionAnswer}
+            onClear={handleSolutionClear}
+          />
+        )}
+        {page === 'tf' && (
+          <TfPage
             progress={state.answers}
             onAnswer={handleSolutionAnswer}
             onClear={handleSolutionClear}

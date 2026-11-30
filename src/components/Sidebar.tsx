@@ -65,6 +65,7 @@ export function desktopPageTitle(pathname: string, search = ''): string {
   if (pathname === '/politics') {
     const sub = new URLSearchParams(search).get('page')
     if (sub === 'solution') return '解题'
+    if (sub === 'tf') return '判断'
     if (sub === 'wrong') return '错题'
   }
   for (const [prefix, title] of PAGE_TITLES) {

@@ -1,0 +1,2932 @@
+{
+  "meta": {
+    "title": "判断题",
+    "subtitle": "2027 考研政治一页纸 · 判断正误",
+    "source": "内容整理自《2027 这就是一页纸 · 考研政治解题方法手册》V1.6",
+    "usage": "读一句话，判断它在原书里是对还是错；作答后自动判分，答错的题会记入错题本。",
+    "total": 365,
+    "groupSize": 20
+  },
+  "items": [
+    {
+      "id": "t001",
+      "no": 1001,
+      "ctx": "",
+      "statement": "南方国家改变国际秩序游戏规则的议题成为了国际社会的普遍共识",
+      "answer": "B",
+      "methodId": "m003"
+    },
+    {
+      "id": "t002",
+      "no": 1002,
+      "ctx": "",
+      "statement": "发达国家主导制定的贸易和竞争规则，使广大发展中国家成为主要受益者",
+      "answer": "B",
+      "methodId": "m003"
+    },
+    {
+      "id": "t003",
+      "no": 1003,
+      "ctx": "",
+      "statement": "实现共同富裕是市场经济的客观要求",
+      "answer": "B",
+      "methodId": "m003"
+    },
+    {
+      "id": "t004",
+      "no": 1004,
+      "ctx": "",
+      "statement": "人的感觉所具有的生理阈限是人的认识能力的界限",
+      "answer": "B",
+      "methodId": "m003"
+    },
+    {
+      "id": "t005",
+      "no": 1005,
+      "ctx": "",
+      "statement": "人所形成的关于事物的感觉是人自身生理活动的结果",
+      "answer": "B",
+      "methodId": "m003"
+    },
+    {
+      "id": "t006",
+      "no": 1006,
+      "ctx": "全过程人民民主",
+      "statement": "是完整制度程序和完整参与实践有机统一的民主",
+      "answer": "A",
+      "methodId": "m004"
+    },
+    {
+      "id": "t007",
+      "no": 1007,
+      "ctx": "全过程人民民主",
+      "statement": "是全链条、全方位、全覆盖的民主",
+      "answer": "A",
+      "methodId": "m004"
+    },
+    {
+      "id": "t008",
+      "no": 1008,
+      "ctx": "全过程人民民主",
+      "statement": "是最广泛、最真实、最管用的社会主义民主",
+      "answer": "A",
+      "methodId": "m004"
+    },
+    {
+      "id": "t009",
+      "no": 1009,
+      "ctx": "全过程人民民主",
+      "statement": "实现了过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志相统一",
+      "answer": "A",
+      "methodId": "m004"
+    },
+    {
+      "id": "t010",
+      "no": 1010,
+      "ctx": "系统谋划“十五五”时期经济社会发展",
+      "statement": "是实现党的二十大描绘的宏伟蓝图、分阶段有步骤推进中国式现代化的需要",
+      "answer": "A",
+      "methodId": "m005"
+    },
+    {
+      "id": "t011",
+      "no": 1011,
+      "ctx": "系统谋划“十五五”时期经济社会发展",
+      "statement": "是有效应对复杂严峻的外部环境新变化、在激烈国际竞争中赢得战略主动的需要",
+      "answer": "A",
+      "methodId": "m005"
+    },
+    {
+      "id": "t012",
+      "no": 1012,
+      "ctx": "系统谋划“十五五”时期经济社会发展",
+      "statement": "是适应我国发展阶段性要求、深入推动高质量发展的需要",
+      "answer": "A",
+      "methodId": "m005"
+    },
+    {
+      "id": "t013",
+      "no": 1013,
+      "ctx": "系统谋划“十五五”时期经济社会发展",
+      "statement": "应对和平赤字、发展赤字、构建人类命运共同体的需要",
+      "answer": "B",
+      "methodId": "m005"
+    },
+    {
+      "id": "t014",
+      "no": 1014,
+      "ctx": "",
+      "statement": "法律义务离开法律权利仍有履行的价值",
+      "answer": "B",
+      "methodId": "m008"
+    },
+    {
+      "id": "t015",
+      "no": 1015,
+      "ctx": "",
+      "statement": "集体主义强调个人利益应当无条件服从集体利益",
+      "answer": "B",
+      "methodId": "m008"
+    },
+    {
+      "id": "t016",
+      "no": 1016,
+      "ctx": "民营经济已成为",
+      "statement": "建设现代化经济体系的重要主体",
+      "answer": "A",
+      "methodId": "m011"
+    },
+    {
+      "id": "t017",
+      "no": 1017,
+      "ctx": "民营经济已成为",
+      "statement": "推动社会主义市场经济发展的重要力量",
+      "answer": "A",
+      "methodId": "m011"
+    },
+    {
+      "id": "t018",
+      "no": 1018,
+      "ctx": "民营经济已成为",
+      "statement": "实现中华民族伟大复兴中国梦的重要力量",
+      "answer": "A",
+      "methodId": "m011"
+    },
+    {
+      "id": "t019",
+      "no": 1019,
+      "ctx": "民营经济已成为",
+      "statement": "控制国民经济命脉的主导力量",
+      "answer": "B",
+      "methodId": "m011"
+    },
+    {
+      "id": "t020",
+      "no": 1020,
+      "ctx": "",
+      "statement": "人类对宇宙的认识正在不断深化",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t021",
+      "no": 1021,
+      "ctx": "",
+      "statement": "人类对于物质的认识是一个不断深化的过程",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t022",
+      "no": 1022,
+      "ctx": "",
+      "statement": "联合国大会的召开表明国际力量对比正在发生深刻变化，百年变局正在深入发展演进",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t023",
+      "no": 1023,
+      "ctx": "",
+      "statement": "数字经济正在成为新一轮国际竞争的重点领域",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t024",
+      "no": 1024,
+      "ctx": "",
+      "statement": "我国吸引外资的结构和质量正在不断优化",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t025",
+      "no": 1025,
+      "ctx": "",
+      "statement": "我国经济结构不断优化升级",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t026",
+      "no": 1026,
+      "ctx": "",
+      "statement": "人的全面发展是一个逐步提高、永无止境的历史过程",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t027",
+      "no": 1027,
+      "ctx": "",
+      "statement": "废止《农业税条例》有利于逐步清除城乡差别，推进城乡统筹发展",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t028",
+      "no": 1028,
+      "ctx": "",
+      "statement": "我国国际投资合作水平进一步提高",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t029",
+      "no": 1029,
+      "ctx": "",
+      "statement": "创新驱动引领作用进一步增强",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t030",
+      "no": 1030,
+      "ctx": "",
+      "statement": "会议进一步推动了全球治理体系的改善",
+      "answer": "A",
+      "methodId": "m012"
+    },
+    {
+      "id": "t031",
+      "no": 1031,
+      "ctx": "设立基层立法联系点有利于",
+      "statement": "健全汇集民智工作机制",
+      "answer": "A",
+      "methodId": "m013"
+    },
+    {
+      "id": "t032",
+      "no": 1032,
+      "ctx": "设立基层立法联系点有利于",
+      "statement": "完善民意表达平台和载体",
+      "answer": "A",
+      "methodId": "m013"
+    },
+    {
+      "id": "t033",
+      "no": 1033,
+      "ctx": "设立基层立法联系点有利于",
+      "statement": "践行全过程人民民主",
+      "answer": "A",
+      "methodId": "m013"
+    },
+    {
+      "id": "t034",
+      "no": 1034,
+      "ctx": "设立基层立法联系点有利于",
+      "statement": "丰富中国特色社会主义民主形式",
+      "answer": "A",
+      "methodId": "m013"
+    },
+    {
+      "id": "t035",
+      "no": 1035,
+      "ctx": "",
+      "statement": "人的价值必须以满足个人需要为前提",
+      "answer": "B",
+      "methodId": "m015"
+    },
+    {
+      "id": "t036",
+      "no": 1036,
+      "ctx": "",
+      "statement": "改造客观世界的前提是人们必须先改造主观世界",
+      "answer": "B",
+      "methodId": "m015"
+    },
+    {
+      "id": "t037",
+      "no": 1037,
+      "ctx": "",
+      "statement": "生产关系必须适合生产力状况",
+      "answer": "A",
+      "methodId": "m015"
+    },
+    {
+      "id": "t038",
+      "no": 1038,
+      "ctx": "",
+      "statement": "法律义务必须依法设定",
+      "answer": "A",
+      "methodId": "m015"
+    },
+    {
+      "id": "t039",
+      "no": 1039,
+      "ctx": "",
+      "statement": "法律至上表现为法律必须遵守，违反法律要受到惩罚",
+      "answer": "A",
+      "methodId": "m015"
+    },
+    {
+      "id": "t040",
+      "no": 1040,
+      "ctx": "",
+      "statement": "国家治理体系越完备国家治理能力就一定越强",
+      "answer": "B",
+      "methodId": "m016"
+    },
+    {
+      "id": "t041",
+      "no": 1041,
+      "ctx": "",
+      "statement": "国际金融危机是经济全球化发展的必然产物",
+      "answer": "B",
+      "methodId": "m016"
+    },
+    {
+      "id": "t042",
+      "no": 1042,
+      "ctx": "",
+      "statement": "任何社会形态的存在都有绝对稳定性",
+      "answer": "B",
+      "methodId": "m017"
+    },
+    {
+      "id": "t043",
+      "no": 1043,
+      "ctx": "",
+      "statement": "真理和谬误是绝对对立的",
+      "answer": "B",
+      "methodId": "m017"
+    },
+    {
+      "id": "t044",
+      "no": 1044,
+      "ctx": "",
+      "statement": "整体的所有属性存在于部分之中",
+      "answer": "B",
+      "methodId": "m018"
+    },
+    {
+      "id": "t045",
+      "no": 1045,
+      "ctx": "",
+      "statement": "世界所有国家都已使用我国北斗导航系统",
+      "answer": "B",
+      "methodId": "m018"
+    },
+    {
+      "id": "t046",
+      "no": 1046,
+      "ctx": "",
+      "statement": "所有政党都是在不断自我革命中淬炼而成的",
+      "answer": "B",
+      "methodId": "m018"
+    },
+    {
+      "id": "t047",
+      "no": 1047,
+      "ctx": "",
+      "statement": "所有法律权利和法律义务都具有复合性的关系",
+      "answer": "B",
+      "methodId": "m018"
+    },
+    {
+      "id": "t048",
+      "no": 1048,
+      "ctx": "",
+      "statement": "法律在本国主权范围内对所有人具有普遍的约束力",
+      "answer": "A",
+      "methodId": "m018"
+    },
+    {
+      "id": "t049",
+      "no": 1049,
+      "ctx": "",
+      "statement": "所有的社会意识都根源于社会存在",
+      "answer": "A",
+      "methodId": "m018"
+    },
+    {
+      "id": "t050",
+      "no": 1050,
+      "ctx": "",
+      "statement": "一切观念都是现实的模仿",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t051",
+      "no": 1051,
+      "ctx": "",
+      "statement": "利己是人的一切活动的出发点",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t052",
+      "no": 1052,
+      "ctx": "",
+      "statement": "人类可以预测一切自然现象",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t053",
+      "no": 1053,
+      "ctx": "",
+      "statement": "人们改造自然的一切行为都会遭到“自然界的报复”",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t054",
+      "no": 1054,
+      "ctx": "",
+      "statement": "人与自然的关系成为人与人之间一切社会关系的核心",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t055",
+      "no": 1055,
+      "ctx": "",
+      "statement": "科学技术是一切社会变革中的自主性力量",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t056",
+      "no": 1056,
+      "ctx": "",
+      "statement": "《中华民国临时约法》不承认清政府与列强签订的一切不平等条约",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t057",
+      "no": 1057,
+      "ctx": "",
+      "statement": "解放思想就是打破一切理论的约束",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t058",
+      "no": 1058,
+      "ctx": "",
+      "statement": "一切历史都是当代史",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t059",
+      "no": 1059,
+      "ctx": "",
+      "statement": "法律至上表现为按照法律的逻辑来分析和解决一切社会问题",
+      "answer": "B",
+      "methodId": "m019"
+    },
+    {
+      "id": "t060",
+      "no": 1060,
+      "ctx": "",
+      "statement": "学习和利用资本主义一切有价值的东西",
+      "answer": "A",
+      "methodId": "m019"
+    },
+    {
+      "id": "t061",
+      "no": 1061,
+      "ctx": "",
+      "statement": "一切反动派都是纸老虎",
+      "answer": "A",
+      "methodId": "m019"
+    },
+    {
+      "id": "t062",
+      "no": 1062,
+      "ctx": "",
+      "statement": "一切事物都是作为过程而存在，作为过程而发展",
+      "answer": "A",
+      "methodId": "m019"
+    },
+    {
+      "id": "t063",
+      "no": 1063,
+      "ctx": "",
+      "statement": "事物总是作为过程而存在",
+      "answer": "A",
+      "methodId": "m019"
+    },
+    {
+      "id": "t064",
+      "no": 1064,
+      "ctx": "",
+      "statement": "法律法规总是阻碍新技术的健康发展",
+      "answer": "B",
+      "methodId": "m020"
+    },
+    {
+      "id": "t065",
+      "no": 1065,
+      "ctx": "",
+      "statement": "认识总是滞后于实践",
+      "answer": "B",
+      "methodId": "m020"
+    },
+    {
+      "id": "t066",
+      "no": 1066,
+      "ctx": "",
+      "statement": "认识可能落后于实践，但也可能超越、优先于实践",
+      "answer": "A",
+      "methodId": "m020"
+    },
+    {
+      "id": "t067",
+      "no": 1067,
+      "ctx": "",
+      "statement": "人在自然界面前总是处于被支配的地位",
+      "answer": "B",
+      "methodId": "m020"
+    },
+    {
+      "id": "t068",
+      "no": 1068,
+      "ctx": "",
+      "statement": "社会价值的实现总是以个人价值的牺牲为代价",
+      "answer": "B",
+      "methodId": "m020"
+    },
+    {
+      "id": "t069",
+      "no": 1069,
+      "ctx": "",
+      "statement": "利润率平均化的过程意味着不从事直接生产的银行资本家所获得的利润总是低于平均利润",
+      "answer": "B",
+      "methodId": "m020"
+    },
+    {
+      "id": "t070",
+      "no": 1070,
+      "ctx": "",
+      "statement": "人们总是在既定条件下创造历史",
+      "answer": "A",
+      "methodId": "m020"
+    },
+    {
+      "id": "t071",
+      "no": 1071,
+      "ctx": "",
+      "statement": "意识形态对社会历史始终具有积极能动作用",
+      "answer": "B",
+      "methodId": "m020"
+    },
+    {
+      "id": "t072",
+      "no": 1072,
+      "ctx": "",
+      "statement": "相同社会环境中生活的人们的信念始终一致",
+      "answer": "B",
+      "methodId": "m020"
+    },
+    {
+      "id": "t073",
+      "no": 1073,
+      "ctx": "",
+      "statement": "在认识活动中避免任何非理性因素的作用",
+      "answer": "B",
+      "methodId": "m021"
+    },
+    {
+      "id": "t074",
+      "no": 1074,
+      "ctx": "",
+      "statement": "任何国家进入社会主义都会经历社会主义初级阶段这个起始阶段",
+      "answer": "B",
+      "methodId": "m021"
+    },
+    {
+      "id": "t075",
+      "no": 1075,
+      "ctx": "",
+      "statement": "不要对自然事物做任何改变",
+      "answer": "B",
+      "methodId": "m021"
+    },
+    {
+      "id": "t076",
+      "no": 1076,
+      "ctx": "",
+      "statement": "任何成功的实践都是必然性与偶然性的统一",
+      "answer": "B",
+      "methodId": "m021"
+    },
+    {
+      "id": "t077",
+      "no": 1077,
+      "ctx": "",
+      "statement": "任何观念都可以从现实世界中找到其物质“原型”",
+      "answer": "A",
+      "methodId": "m021"
+    },
+    {
+      "id": "t078",
+      "no": 1078,
+      "ctx": "",
+      "statement": "任何具体事物都是普遍联系之网上的一个网结",
+      "answer": "A",
+      "methodId": "m021"
+    },
+    {
+      "id": "t079",
+      "no": 1079,
+      "ctx": "",
+      "statement": "敦促各国不采取、不颁布、不实行任何单边经济、金融或贸易措施",
+      "answer": "A",
+      "methodId": "m021"
+    },
+    {
+      "id": "t080",
+      "no": 1080,
+      "ctx": "",
+      "statement": "科学研究能够任意改变物质的性质和结构",
+      "answer": "B",
+      "methodId": "m022"
+    },
+    {
+      "id": "t081",
+      "no": 1081,
+      "ctx": "",
+      "statement": "人们的现实社会关系是一种单纯的经济和商业关系",
+      "answer": "B",
+      "methodId": "m025"
+    },
+    {
+      "id": "t082",
+      "no": 1082,
+      "ctx": "",
+      "statement": "人与自然的关系纯粹是自然界的生物演变过程",
+      "answer": "B",
+      "methodId": "m025"
+    },
+    {
+      "id": "t083",
+      "no": 1083,
+      "ctx": "",
+      "statement": "事物运动的规律是纯粹偶然因素作用的结果",
+      "answer": "B",
+      "methodId": "m025"
+    },
+    {
+      "id": "t084",
+      "no": 1084,
+      "ctx": "",
+      "statement": "实践是检验真理的唯一标准",
+      "answer": "A",
+      "methodId": "m026"
+    },
+    {
+      "id": "t085",
+      "no": 1085,
+      "ctx": "",
+      "statement": "对未来社会可以预见的是劳动成为生活的唯一需要",
+      "answer": "B",
+      "methodId": "m026"
+    },
+    {
+      "id": "t086",
+      "no": 1086,
+      "ctx": "",
+      "statement": "公正司法是社会公正的唯一标准",
+      "answer": "B",
+      "methodId": "m026"
+    },
+    {
+      "id": "t087",
+      "no": 1087,
+      "ctx": "",
+      "statement": "权利行使的方式具有唯一性",
+      "answer": "B",
+      "methodId": "m026"
+    },
+    {
+      "id": "t088",
+      "no": 1088,
+      "ctx": "",
+      "statement": "理性是衡量一切的唯一尺度",
+      "answer": "B",
+      "methodId": "m026"
+    },
+    {
+      "id": "t900",
+      "no": 1089,
+      "ctx": "",
+      "statement": "真理的客观性决定了真理的一元性",
+      "answer": "A",
+      "methodId": "m027"
+    },
+    {
+      "id": "t901",
+      "no": 1090,
+      "ctx": "",
+      "statement": "价值的多维性决定了真理的一元性",
+      "answer": "B",
+      "methodId": "m027"
+    },
+    {
+      "id": "t902",
+      "no": 1091,
+      "ctx": "",
+      "statement": "思维的非至上性使得真理具有一元性",
+      "answer": "B",
+      "methodId": "m027"
+    },
+    {
+      "id": "t089",
+      "no": 1092,
+      "ctx": "",
+      "statement": "坚持系统观念要注重事物的一元性",
+      "answer": "B",
+      "methodId": "m027"
+    },
+    {
+      "id": "t090",
+      "no": 1093,
+      "ctx": "",
+      "statement": "坚持党作为最高政治领导力量，要求坚持党的一元化领导，统一全党的思想意志",
+      "answer": "B",
+      "methodId": "m027"
+    },
+    {
+      "id": "t091",
+      "no": 1094,
+      "ctx": "",
+      "statement": "金融寡头操纵、控制社会的主要方式包含通过新闻媒体实现国民思想意识的一元化",
+      "answer": "B",
+      "methodId": "m027"
+    },
+    {
+      "id": "t092",
+      "no": 1095,
+      "ctx": "",
+      "statement": "马克思主义是现成方案/一套标准/有四海皆准模式",
+      "answer": "B",
+      "methodId": "m028"
+    },
+    {
+      "id": "t093",
+      "no": 1096,
+      "ctx": "",
+      "statement": "探索社会主义发展道路，必须坚持“一种模式”和“一条道路”",
+      "answer": "B",
+      "methodId": "m028"
+    },
+    {
+      "id": "t903",
+      "no": 1097,
+      "ctx": "",
+      "statement": "对未来可以预见的是每个人获得无差别的全面的发展",
+      "answer": "B",
+      "methodId": "m029"
+    },
+    {
+      "id": "t094",
+      "no": 1098,
+      "ctx": "",
+      "statement": "只能靠经济力量去实现社会主义",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t095",
+      "no": 1099,
+      "ctx": "",
+      "statement": "社会主义革命只能在经济发达的国家发生和取得胜利",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t096",
+      "no": 1100,
+      "ctx": "",
+      "statement": "经济危机的破坏作用只局限于发达资本主义国家",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t097",
+      "no": 1101,
+      "ctx": "",
+      "statement": "价值规律只是资本主义社会特有的经济规律",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t098",
+      "no": 1102,
+      "ctx": "",
+      "statement": "权利行使的方式只能是直接的",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t099",
+      "no": 1103,
+      "ctx": "",
+      "statement": "法律法规只能落后于新技术发展",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t100",
+      "no": 1104,
+      "ctx": "",
+      "statement": "人只能认识外界物体作用于感官形成的感觉",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t101",
+      "no": 1105,
+      "ctx": "",
+      "statement": "人的价值只体现在特定的场合和行为中",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t102",
+      "no": 1106,
+      "ctx": "",
+      "statement": "只有正确的社会意识才能影响社会发展",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t904",
+      "no": 1107,
+      "ctx": "",
+      "statement": "唯物辩证法认为事物变化发展只有间断性，没有连续性",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t103",
+      "no": 1108,
+      "ctx": "",
+      "statement": "世界上一切事物只有可能性，没有不可能性",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t104",
+      "no": 1109,
+      "ctx": "",
+      "statement": "世界上只有尚未认识之物，没有不可认识之物",
+      "answer": "A",
+      "methodId": "m030"
+    },
+    {
+      "id": "t105",
+      "no": 1110,
+      "ctx": "",
+      "statement": "人类只能适应自然环境变化而不能改变自然环境",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t106",
+      "no": 1111,
+      "ctx": "",
+      "statement": "人是自然的一部分，人的发展只能适应自然的变化",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t107",
+      "no": 1112,
+      "ctx": "",
+      "statement": "资产阶级政府只代表资产阶级利益",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t108",
+      "no": 1113,
+      "ctx": "",
+      "statement": "世界上一切事物所具有的特定意义只是经验外化于对象的意义",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t109",
+      "no": 1114,
+      "ctx": "",
+      "statement": "矛盾的一方只有克服另一方才能达到统一",
+      "answer": "B",
+      "methodId": "m030"
+    },
+    {
+      "id": "t905",
+      "no": 1115,
+      "ctx": "",
+      "statement": "历史规律只有通过人的有目的、有意识的活动才能实现",
+      "answer": "A",
+      "methodId": "m030"
+    },
+    {
+      "id": "t110",
+      "no": 1116,
+      "ctx": "",
+      "statement": "唯物辩证法认为，整体和部分的关系是整体是部分之和",
+      "answer": "B",
+      "methodId": "m031"
+    },
+    {
+      "id": "t111",
+      "no": 1117,
+      "ctx": "",
+      "statement": "整体等于各部分的总和",
+      "answer": "B",
+      "methodId": "m031"
+    },
+    {
+      "id": "t112",
+      "no": 1118,
+      "ctx": "",
+      "statement": "集体主义强调，集体利益是个人所有利益的总和",
+      "answer": "B",
+      "methodId": "m031"
+    },
+    {
+      "id": "t113",
+      "no": 1119,
+      "ctx": "",
+      "statement": "人的本质是一切社会关系的总和",
+      "answer": "A",
+      "methodId": "m031"
+    },
+    {
+      "id": "t114",
+      "no": 1120,
+      "ctx": "",
+      "statement": "思维的本质在于把意识的因素联合为一个统一体",
+      "answer": "B",
+      "methodId": "m031"
+    },
+    {
+      "id": "t115",
+      "no": 1121,
+      "ctx": "",
+      "statement": "事物的发展总是呈现出线性上升的态势",
+      "answer": "B",
+      "methodId": "m032"
+    },
+    {
+      "id": "t116",
+      "no": 1122,
+      "ctx": "",
+      "statement": "客观事物的复杂性决定了认识是一个线性发展的过程",
+      "answer": "B",
+      "methodId": "m032"
+    },
+    {
+      "id": "t117",
+      "no": 1123,
+      "ctx": "",
+      "statement": "社会主义作为新生事物，其成长必然是一帆风顺、线性上升的趋势",
+      "answer": "B",
+      "methodId": "m032"
+    },
+    {
+      "id": "t118",
+      "no": 1124,
+      "ctx": "",
+      "statement": "要对事物本来面目做直观反映",
+      "answer": "B",
+      "methodId": "m032"
+    },
+    {
+      "id": "t119",
+      "no": 1125,
+      "ctx": "",
+      "statement": "认识是对客观世界的直观反映",
+      "answer": "B",
+      "methodId": "m032"
+    },
+    {
+      "id": "t120",
+      "no": 1126,
+      "ctx": "",
+      "statement": "物质世界是外在于人类的、直观的、机械的、自在的对象",
+      "answer": "B",
+      "methodId": "m032"
+    },
+    {
+      "id": "t121",
+      "no": 1127,
+      "ctx": "",
+      "statement": "法律义务是一成不变的",
+      "answer": "B",
+      "methodId": "m032"
+    },
+    {
+      "id": "t122",
+      "no": 1128,
+      "ctx": "",
+      "statement": "科学社会主义绝不是一成不变的教条",
+      "answer": "A",
+      "methodId": "m032"
+    },
+    {
+      "id": "t123",
+      "no": 1129,
+      "ctx": "",
+      "statement": "比如:甲午战争中国战败，中国开始陷入“边疆危机”",
+      "answer": "B",
+      "methodId": "m033"
+    },
+    {
+      "id": "t124",
+      "no": 1130,
+      "ctx": "",
+      "statement": "人类已经完全掌握了历史发展的内在规律",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t125",
+      "no": 1131,
+      "ctx": "",
+      "statement": "我已经完全吃透了考研数学",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t126",
+      "no": 1132,
+      "ctx": "",
+      "statement": "我国防范经济风险和外部冲击的能力已经形成",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t127",
+      "no": 1133,
+      "ctx": "",
+      "statement": "我国防范经济风险、抵御外部冲击的能力持续增强，正在不断提升/正在形成",
+      "answer": "A",
+      "methodId": "m034"
+    },
+    {
+      "id": "t128",
+      "no": 1134,
+      "ctx": "",
+      "statement": "我国经济发展新动能的持续壮大表明现代化经济体系已经形成",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t129",
+      "no": 1135,
+      "ctx": "",
+      "statement": "联合国大会的召开表明全球南北对话的僵局已经破解",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t130",
+      "no": 1136,
+      "ctx": "",
+      "statement": "我国对外直接投资已经完全转向高端",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t131",
+      "no": 1137,
+      "ctx": "",
+      "statement": "中俄两国互办“国家年”活动是两国最高领导人做出的一项重大政治决定两国的合作重点已转向文化领域",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t132",
+      "no": 1138,
+      "ctx": "",
+      "statement": "我国经济已经实现了由高速增长向高质量发展转变",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t133",
+      "no": 1139,
+      "ctx": "",
+      "statement": "我国载人航天技术已经完全成熟",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t134",
+      "no": 1140,
+      "ctx": "",
+      "statement": "我国实现了由航天大国向航天强国的转变",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t135",
+      "no": 1141,
+      "ctx": "",
+      "statement": "我国正从航天大国加快向航天强国迈进，航天强国属于正在建设的目标，尚未完全实现",
+      "answer": "A",
+      "methodId": "m034"
+    },
+    {
+      "id": "t136",
+      "no": 1142,
+      "ctx": "",
+      "statement": "我国已经满足了人民“从有到优”的需求",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t137",
+      "no": 1143,
+      "ctx": "",
+      "statement": "土地的集体所有权性质已经发生变化",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t906",
+      "no": 1144,
+      "ctx": "",
+      "statement": "数字经济的快速发展充分表明数据已成为新的生产要素",
+      "answer": "A",
+      "methodId": "m034"
+    },
+    {
+      "id": "t138",
+      "no": 1145,
+      "ctx": "",
+      "statement": "自然界已经成为人类社会的一部分",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t139",
+      "no": 1146,
+      "ctx": "",
+      "statement": "毛泽东实现了马克思主义同中国实际的第二次结合",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t907",
+      "no": 1147,
+      "ctx": "",
+      "statement": "我国完成了全球可持续发展的最终目标",
+      "answer": "B",
+      "methodId": "m034"
+    },
+    {
+      "id": "t908",
+      "no": 1148,
+      "ctx": "",
+      "statement": "中国早期的马克思主义者已在实际上初步形成了马克思主义应当与中国具体实际相结合的思想",
+      "answer": "A",
+      "methodId": "m035"
+    },
+    {
+      "id": "t909",
+      "no": 1149,
+      "ctx": "",
+      "statement": "中国早期的马克思主义者明确提出了马克思主义与中国实际相结合的命题",
+      "answer": "B",
+      "methodId": "m035"
+    },
+    {
+      "id": "t910",
+      "no": 1150,
+      "ctx": "",
+      "statement": "中国早期的马克思主义者从一开始就坚持了马克思主义中国化的革命原则和正确方向",
+      "answer": "B",
+      "methodId": "m035"
+    },
+    {
+      "id": "t911",
+      "no": 1151,
+      "ctx": "",
+      "statement": "中国共产党从一开始就是一个以马克思列宁主义理论为基础的党",
+      "answer": "A",
+      "methodId": "m035"
+    },
+    {
+      "id": "t912",
+      "no": 1152,
+      "ctx": "",
+      "statement": "中国共产党从一开始就是一个重视与其他党派或政治力量合作的党",
+      "answer": "B",
+      "methodId": "m035"
+    },
+    {
+      "id": "t913",
+      "no": 1153,
+      "ctx": "",
+      "statement": "中国共产党所领导的改革开放从一开始就具有明确的社会主义方向",
+      "answer": "A",
+      "methodId": "m035"
+    },
+    {
+      "id": "t140",
+      "no": 1154,
+      "ctx": "",
+      "statement": "全体人民共同富裕同步实现",
+      "answer": "B",
+      "methodId": "m036"
+    },
+    {
+      "id": "t141",
+      "no": 1155,
+      "ctx": "",
+      "statement": "准确把握各地区在国家发展大局中的战略定位有利于同步实现共同富裕，推动我国发展迈上新台阶",
+      "answer": "B",
+      "methodId": "m036"
+    },
+    {
+      "id": "t142",
+      "no": 1156,
+      "ctx": "",
+      "statement": "考研名师说我可以提高数学的全国平均分",
+      "answer": "A",
+      "methodId": "m037"
+    },
+    {
+      "id": "t143",
+      "no": 1157,
+      "ctx": "",
+      "statement": "嘉豪说今年的全国考研数学平均分一定会提高，因为我",
+      "answer": "B",
+      "methodId": "m037"
+    },
+    {
+      "id": "t144",
+      "no": 1158,
+      "ctx": "",
+      "statement": "宇爹是你考研成功的根本因素",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t145",
+      "no": 1159,
+      "ctx": "",
+      "statement": "小宇是你考研成功的重要因素",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t146",
+      "no": 1160,
+      "ctx": "",
+      "statement": "你自己的努力是你考研成功的根本因素",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t147",
+      "no": 1161,
+      "ctx": "",
+      "statement": "科技革命已成为推动社会历史进步的根本动力",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t148",
+      "no": 1162,
+      "ctx": "",
+      "statement": "人的物质欲望是社会发展的根本动力",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t149",
+      "no": 1163,
+      "ctx": "",
+      "statement": "偶然因素是决定事物发展趋势的根本性因素",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t150",
+      "no": 1164,
+      "ctx": "",
+      "statement": "法律法规归根到底是新技术发展的内在动力",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t151",
+      "no": 1165,
+      "ctx": "",
+      "statement": "人的经验是判断是非得失的根本尺度",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t152",
+      "no": 1166,
+      "ctx": "",
+      "statement": "法律信仰是法律制定和执行的根本依据",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t153",
+      "no": 1167,
+      "ctx": "",
+      "statement": "爱国主义是个人成功的根本保障",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t154",
+      "no": 1168,
+      "ctx": "",
+      "statement": "中国高铁走出国门、走向世界表明我国传统产业结构调整得到根本性改变",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t155",
+      "no": 1169,
+      "ctx": "",
+      "statement": "我国数字经济健康发展有利于推动化解发展中的根本制约因素",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t156",
+      "no": 1170,
+      "ctx": "",
+      "statement": "社会和谐是中国特色社会主义的根本任务和根本原则",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t157",
+      "no": 1171,
+      "ctx": "",
+      "statement": "实现共同富裕是社会主义的根本目标和根本原则",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t158",
+      "no": 1172,
+      "ctx": "",
+      "statement": "坚定政治立场是党的根本宗旨",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t914",
+      "no": 1173,
+      "ctx": "",
+      "statement": "党的根本宗旨是全心全意为人民服务",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t159",
+      "no": 1174,
+      "ctx": "",
+      "statement": "真题复现:延安精神所体现的党的宗旨是全心全意为人民服务",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t160",
+      "no": 1175,
+      "ctx": "",
+      "statement": "科技革命是摆脱社会危机的根本出路",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t161",
+      "no": 1176,
+      "ctx": "",
+      "statement": "科学技术是社会形态更替的根本标志",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t915",
+      "no": 1177,
+      "ctx": "",
+      "statement": "生产方式是社会形态更替的根本标志",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t162",
+      "no": 1178,
+      "ctx": "",
+      "statement": "资本有机构成的提高实际上是一个社会增长财富和消除贫困的根本途径",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t163",
+      "no": 1179,
+      "ctx": "",
+      "statement": "当代资本主义社会劳动方式的转变，表明资本主义生产资料所有制性质正在发生根本的转变",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t164",
+      "no": 1180,
+      "ctx": "",
+      "statement": "中俄两国互办“国家年”活动表明中俄战略协作伙伴关系的内涵已发生根本变化",
+      "answer": "B",
+      "methodId": "m039"
+    },
+    {
+      "id": "t165",
+      "no": 1181,
+      "ctx": "",
+      "statement": "经济危机的发生根本上在于资本主义的基本矛盾",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t166",
+      "no": 1182,
+      "ctx": "",
+      "statement": "运动是物质的根本属性",
+      "answer": "A",
+      "methodId": "m039"
+    },
+    {
+      "id": "t167",
+      "no": 1183,
+      "ctx": "",
+      "statement": "自然地理环境已成为人类社会发展的根本决定力量",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t168",
+      "no": 1184,
+      "ctx": "",
+      "statement": "自然环境对人类发展具有决定性作用",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t169",
+      "no": 1185,
+      "ctx": "",
+      "statement": "地理环境在文明形态的形成发展中起着决定性的作用",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t170",
+      "no": 1186,
+      "ctx": "",
+      "statement": "人类社会活动的规律由生物进化的规律所决定",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t171",
+      "no": 1187,
+      "ctx": "",
+      "statement": "文化是人类社会发展的决定力量",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t172",
+      "no": 1188,
+      "ctx": "",
+      "statement": "精神文化条件对于人民群众创造历史的活动有着首要的、决定性的影响",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t173",
+      "no": 1189,
+      "ctx": "",
+      "statement": "科学技术是历史变革中的唯一决定性力量",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t174",
+      "no": 1190,
+      "ctx": "",
+      "statement": "爱国主义是个人成功的决定性因素",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t175",
+      "no": 1191,
+      "ctx": "",
+      "statement": "事物运动的规律取决于外在因素作用的大小",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t176",
+      "no": 1192,
+      "ctx": "",
+      "statement": "事物运动的规律取决于物质形态变化的概率",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t177",
+      "no": 1193,
+      "ctx": "",
+      "statement": "人们的意识取决于词语含义的改变",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t178",
+      "no": 1194,
+      "ctx": "",
+      "statement": "个人价值的实现取决于他人的认可",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t179",
+      "no": 1195,
+      "ctx": "",
+      "statement": "人的才能取决于人的主观努力的程度",
+      "answer": "B",
+      "methodId": "m040"
+    },
+    {
+      "id": "t180",
+      "no": 1196,
+      "ctx": "",
+      "statement": "人的价值的大小取决于对社会的贡献",
+      "answer": "A",
+      "methodId": "m040"
+    },
+    {
+      "id": "t181",
+      "no": 1197,
+      "ctx": "",
+      "statement": "客体的价值及价值大小，取决于客体的属性及满足主体需要的程度",
+      "answer": "A",
+      "methodId": "m040"
+    },
+    {
+      "id": "t182",
+      "no": 1198,
+      "ctx": "",
+      "statement": "人生社会价值可以代替自我价值",
+      "answer": "B",
+      "methodId": "m041"
+    },
+    {
+      "id": "t183",
+      "no": 1199,
+      "ctx": "",
+      "statement": "人工智能能够取代人类对物质世界的认识",
+      "answer": "B",
+      "methodId": "m041"
+    },
+    {
+      "id": "t184",
+      "no": 1200,
+      "ctx": "",
+      "statement": "智能机器可以取代或超越人类智能",
+      "answer": "B",
+      "methodId": "m041"
+    },
+    {
+      "id": "t185",
+      "no": 1201,
+      "ctx": "",
+      "statement": "区域集团内部的南北关系已经取代全球性南北关系",
+      "answer": "B",
+      "methodId": "m041"
+    },
+    {
+      "id": "t186",
+      "no": 1202,
+      "ctx": "",
+      "statement": "数字经济已取代实体经济",
+      "answer": "B",
+      "methodId": "m041"
+    },
+    {
+      "id": "t917",
+      "no": 1203,
+      "ctx": "",
+      "statement": "国际调解院为发展中国家提供了替代国际法院的新选项",
+      "answer": "B",
+      "methodId": "m041"
+    },
+    {
+      "id": "t918",
+      "no": 1204,
+      "ctx": "",
+      "statement": "国际调解院面向所有国家",
+      "answer": "A",
+      "methodId": "m041"
+    },
+    {
+      "id": "t919",
+      "no": 1205,
+      "ctx": "",
+      "statement": "国际调解院是与现有国际诉讼或仲裁机构相互补充",
+      "answer": "A",
+      "methodId": "m041"
+    },
+    {
+      "id": "t187",
+      "no": 1206,
+      "ctx": "",
+      "statement": "非理性因素在认识活动中起主导作用",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t920",
+      "no": 1207,
+      "ctx": "",
+      "statement": "理性因素在认识活动中起主导作用",
+      "answer": "A",
+      "methodId": "m042"
+    },
+    {
+      "id": "t188",
+      "no": 1208,
+      "ctx": "",
+      "statement": "保障人民基本文化权益的主要途径是发展公益性事业，建立政府主导的公共文化体系",
+      "answer": "A",
+      "methodId": "m042"
+    },
+    {
+      "id": "t189",
+      "no": 1209,
+      "ctx": "",
+      "statement": "非公有经济在国民经济中起主导作用",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t190",
+      "no": 1210,
+      "ctx": "",
+      "statement": "民营经济已成为控制国民经济命脉的主导力量",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t191",
+      "no": 1211,
+      "ctx": "",
+      "statement": "民营经济的迅速发展充分说明非公有制经济在国民经济中的主导作用不断强化",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t192",
+      "no": 1212,
+      "ctx": "",
+      "statement": "非公有经济在所有制结构中占主体地位",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t921",
+      "no": 1213,
+      "ctx": "",
+      "statement": "“全球南方”国家在国际组织中的话语权和影响力占据了主导地位",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t193",
+      "no": 1214,
+      "ctx": "",
+      "statement": "大国主导是维护国际秩序的根本保障",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t194",
+      "no": 1215,
+      "ctx": "",
+      "statement": "...某个国家是决定性力量/主导力量",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t195",
+      "no": 1216,
+      "ctx": "",
+      "statement": "中俄两国互办“国家年”活动表明“国家年”活动将成为中俄双边长期交往的主线",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t196",
+      "no": 1217,
+      "ctx": "",
+      "statement": "文明之间的沟通交流主要是通过河流完成的",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t197",
+      "no": 1218,
+      "ctx": "",
+      "statement": "中华传统美德的“创造性转化、创新性发展”体现为形成以中国传统文化为主体的道德体系",
+      "answer": "B",
+      "methodId": "m042"
+    },
+    {
+      "id": "t198",
+      "no": 1219,
+      "ctx": "",
+      "statement": "现阶段，我国确立的是按劳分配为主体、多种分配方式并存的分配制度",
+      "answer": "A",
+      "methodId": "m042"
+    },
+    {
+      "id": "t199",
+      "no": 1220,
+      "ctx": "",
+      "statement": "会议破解了南北对话的僵局",
+      "answer": "B",
+      "methodId": "m043"
+    },
+    {
+      "id": "t922",
+      "no": 1221,
+      "ctx": "",
+      "statement": "毛泽东全面清除了马克思主义中国化认识上的各种障碍",
+      "answer": "B",
+      "methodId": "m044"
+    },
+    {
+      "id": "t923",
+      "no": 1222,
+      "ctx": "",
+      "statement": "十一届三中全会开始了在思想、政治、组织等领域的全面拨乱反正",
+      "answer": "A",
+      "methodId": "m044"
+    },
+    {
+      "id": "t200",
+      "no": 1223,
+      "ctx": "",
+      "statement": "历史事件往往可以完整重复和再现",
+      "answer": "B",
+      "methodId": "m045"
+    },
+    {
+      "id": "t201",
+      "no": 1224,
+      "ctx": "",
+      "statement": "中华优秀传统文化的思想观念完整体现了马克思主义的立场、观点和方法",
+      "answer": "B",
+      "methodId": "m045"
+    },
+    {
+      "id": "t202",
+      "no": 1225,
+      "ctx": "",
+      "statement": "文化产业已经成为国家经济的支柱性产业",
+      "answer": "B",
+      "methodId": "m046"
+    },
+    {
+      "id": "t203",
+      "no": 1226,
+      "ctx": "",
+      "statement": "中国国际进口博览会已成为世界经济增长的引擎",
+      "answer": "B",
+      "methodId": "m046"
+    },
+    {
+      "id": "t924",
+      "no": 1227,
+      "ctx": "",
+      "statement": "中国已成为世界经济增长的引擎",
+      "answer": "A",
+      "methodId": "m046"
+    },
+    {
+      "id": "t204",
+      "no": 1228,
+      "ctx": "",
+      "statement": "数字经济已成为我国经济高质量发展的新引擎",
+      "answer": "A",
+      "methodId": "m046"
+    },
+    {
+      "id": "t205",
+      "no": 1229,
+      "ctx": "",
+      "statement": "数字经济的快速发展充分表明数字经济是稳增长促转型的重要引擎",
+      "answer": "A",
+      "methodId": "m046"
+    },
+    {
+      "id": "t206",
+      "no": 1230,
+      "ctx": "",
+      "statement": "虚拟现实技术所构造的虚拟环境说明物理世界不再具有客观实在性",
+      "answer": "B",
+      "methodId": "m048"
+    },
+    {
+      "id": "t207",
+      "no": 1231,
+      "ctx": "",
+      "statement": "国家对社会经济活动实行间接调控，行政手段不再成为调节手段",
+      "answer": "B",
+      "methodId": "m048"
+    },
+    {
+      "id": "t208",
+      "no": 1232,
+      "ctx": "",
+      "statement": "1948年中国共产党制定了土地改革总路线，其中包括没收地主土地，不再对地主分配土地",
+      "answer": "B",
+      "methodId": "m048"
+    },
+    {
+      "id": "t209",
+      "no": 1233,
+      "ctx": "",
+      "statement": "随着利润转化为平均利润，生产价格的变动不再以价值的变动为基础",
+      "answer": "B",
+      "methodId": "m048"
+    },
+    {
+      "id": "t210",
+      "no": 1234,
+      "ctx": "",
+      "statement": "垄断组织操纵价格带来的结果是整个社会商品的价值不再由生产它们的社会必要劳动时间决定",
+      "answer": "B",
+      "methodId": "m048"
+    },
+    {
+      "id": "t211",
+      "no": 1235,
+      "ctx": "",
+      "statement": "观念的东西和物质的东西没有本质上的区别",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t925",
+      "no": 1236,
+      "ctx": "",
+      "statement": "人的价值不包含个人的价值选择和目标设计等主观方面",
+      "answer": "B",
+      "methodId": "m048"
+    },
+    {
+      "id": "t926",
+      "no": 1237,
+      "ctx": "",
+      "statement": "经济文化落后的国家不可能跨越一种或多种社会形态",
+      "answer": "B",
+      "methodId": "m048"
+    },
+    {
+      "id": "t927",
+      "no": 1238,
+      "ctx": "",
+      "statement": "社会形态的更替可以跨越向前发展，也可以停滞、反复、倒退",
+      "answer": "A",
+      "methodId": "m048"
+    },
+    {
+      "id": "t212",
+      "no": 1239,
+      "ctx": "",
+      "statement": "人的才能与人的先天生理素质没有关联",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t213",
+      "no": 1240,
+      "ctx": "",
+      "statement": "世界上只有变，没有不变",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t214",
+      "no": 1241,
+      "ctx": "",
+      "statement": "文化和文明是没有区别的",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t215",
+      "no": 1242,
+      "ctx": "",
+      "statement": "法律信仰与宗教信仰没有本质的区别",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t216",
+      "no": 1243,
+      "ctx": "",
+      "statement": "科学社会主义与资本主义生产方式没有必然的联系",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t217",
+      "no": 1244,
+      "ctx": "",
+      "statement": "评价客体没有自身固有的本质和特性",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t218",
+      "no": 1245,
+      "ctx": "",
+      "statement": "各种信念没有科学与非科学之分",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t219",
+      "no": 1246,
+      "ctx": "",
+      "statement": "理论对实践的指导作用没有正确与错误之分",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t220",
+      "no": 1247,
+      "ctx": "",
+      "statement": "评价没有正确与错误、善与恶的区别",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t221",
+      "no": 1248,
+      "ctx": "",
+      "statement": "中国人民走上社会主义道路的原因是在历史进程中没有多种道路可供人们选择",
+      "answer": "B",
+      "methodId": "m049"
+    },
+    {
+      "id": "t222",
+      "no": 1249,
+      "ctx": "",
+      "statement": "不同文明凝聚着不同民族的智慧和贡献，没有高低优劣之分",
+      "answer": "A",
+      "methodId": "m049"
+    },
+    {
+      "id": "t223",
+      "no": 1250,
+      "ctx": "",
+      "statement": "感性认识高于理性认识",
+      "answer": "B",
+      "methodId": "m050"
+    },
+    {
+      "id": "t224",
+      "no": 1251,
+      "ctx": "",
+      "statement": "直接经验比间接经验更重要",
+      "answer": "B",
+      "methodId": "m050"
+    },
+    {
+      "id": "t225",
+      "no": 1252,
+      "ctx": "",
+      "statement": "各种文明都具有独自的比其他文明更优越、更强大的文化基因",
+      "answer": "B",
+      "methodId": "m050"
+    },
+    {
+      "id": "t226",
+      "no": 1253,
+      "ctx": "",
+      "statement": "中华民族的文化比其他民族的文化更优越",
+      "answer": "B",
+      "methodId": "m050"
+    },
+    {
+      "id": "t227",
+      "no": 1254,
+      "ctx": "",
+      "statement": "电脑具有比人脑更高级的运动形式",
+      "answer": "B",
+      "methodId": "m050"
+    },
+    {
+      "id": "t228",
+      "no": 1255,
+      "ctx": "",
+      "statement": "由实践到认识的第一次飞跃比认识到实践的第二次飞跃更重要",
+      "answer": "B",
+      "methodId": "m050"
+    },
+    {
+      "id": "t229",
+      "no": 1256,
+      "ctx": "",
+      "statement": "中国式现代化是对西方式现代化理论和实践的重大超越",
+      "answer": "A",
+      "methodId": "m050"
+    },
+    {
+      "id": "t230",
+      "no": 1257,
+      "ctx": "",
+      "statement": "邓小平原话“社会主义制度总比弱肉强食、损人利己的资本主义制度好得多”",
+      "answer": "A",
+      "methodId": "m050"
+    },
+    {
+      "id": "t231",
+      "no": 1258,
+      "ctx": "",
+      "statement": "中华优秀传统文化的思想观念和马克思主义理论一脉相承",
+      "answer": "B",
+      "methodId": "m051"
+    },
+    {
+      "id": "t232",
+      "no": 1259,
+      "ctx": "",
+      "statement": "马克思主义中国化时代化的理论成果是一脉相承又与时俱进的关系",
+      "answer": "A",
+      "methodId": "m051"
+    },
+    {
+      "id": "t233",
+      "no": 1260,
+      "ctx": "",
+      "statement": "社会发展过程与自然界演变过程一样都是自觉的",
+      "answer": "B",
+      "methodId": "m052"
+    },
+    {
+      "id": "t234",
+      "no": 1261,
+      "ctx": "",
+      "statement": "社会规律和自然规律一样都是作为一种盲目的无意识力量起作用",
+      "answer": "B",
+      "methodId": "m052"
+    },
+    {
+      "id": "t235",
+      "no": 1262,
+      "ctx": "",
+      "statement": "历史规律和自然规律存在着惊人的相似性",
+      "answer": "B",
+      "methodId": "m052"
+    },
+    {
+      "id": "t236",
+      "no": 1263,
+      "ctx": "",
+      "statement": "人脑的运动与电脑一样，归根到底是电子等物质粒子的运动",
+      "answer": "B",
+      "methodId": "m052"
+    },
+    {
+      "id": "t928",
+      "no": 1264,
+      "ctx": "",
+      "statement": "尊重社会发展规律与尊重人民群众历史主体地位是一致的",
+      "answer": "A",
+      "methodId": "m052"
+    },
+    {
+      "id": "t237",
+      "no": 1265,
+      "ctx": "",
+      "statement": "复杂劳动转化为简单劳动是商品交换过程中市场机制自发实现的",
+      "answer": "A",
+      "methodId": "m053"
+    },
+    {
+      "id": "t238",
+      "no": 1266,
+      "ctx": "",
+      "statement": "社会意识是主体对社会生活的自发反映",
+      "answer": "B",
+      "methodId": "m053"
+    },
+    {
+      "id": "t239",
+      "no": 1267,
+      "ctx": "",
+      "statement": "社会主义革命能够在资本主义内部自发产生",
+      "answer": "B",
+      "methodId": "m053"
+    },
+    {
+      "id": "t240",
+      "no": 1268,
+      "ctx": "",
+      "statement": "观念的东西可以自发地变为客观现实",
+      "answer": "B",
+      "methodId": "m053"
+    },
+    {
+      "id": "t241",
+      "no": 1269,
+      "ctx": "",
+      "statement": "人与自然是同一的，自然能够自发满足人的要求",
+      "answer": "B",
+      "methodId": "m053"
+    },
+    {
+      "id": "t929",
+      "no": 1270,
+      "ctx": "",
+      "statement": "事物的价值随着客体属性的自然显露而转化为社会价值",
+      "answer": "B",
+      "methodId": "m053"
+    },
+    {
+      "id": "t242",
+      "no": 1271,
+      "ctx": "",
+      "statement": "评价过程与评价主体有着直接的关系",
+      "answer": "A",
+      "methodId": "m054"
+    },
+    {
+      "id": "t243",
+      "no": 1272,
+      "ctx": "",
+      "statement": "价值评价结果与价值评价主体有直接联系",
+      "answer": "A",
+      "methodId": "m054"
+    },
+    {
+      "id": "t244",
+      "no": 1273,
+      "ctx": "",
+      "statement": "主体的需要、特点以及情感、兴趣和爱好等直接影响价值评价结果",
+      "answer": "A",
+      "methodId": "m054"
+    },
+    {
+      "id": "t245",
+      "no": 1274,
+      "ctx": "",
+      "statement": "价值直接与主体相联系，始终以主体为中心",
+      "answer": "A",
+      "methodId": "m054"
+    },
+    {
+      "id": "t246",
+      "no": 1275,
+      "ctx": "",
+      "statement": "人类认识水平的提高与实践条件的进步有着直接的关系",
+      "answer": "A",
+      "methodId": "m054"
+    },
+    {
+      "id": "t247",
+      "no": 1276,
+      "ctx": "",
+      "statement": "科学研究可以直接得出真理性认识",
+      "answer": "B",
+      "methodId": "m054"
+    },
+    {
+      "id": "t248",
+      "no": 1277,
+      "ctx": "",
+      "statement": "文化作为一种特殊的精神力量能直接转化为物质成果",
+      "answer": "B",
+      "methodId": "m054"
+    },
+    {
+      "id": "t249",
+      "no": 1278,
+      "ctx": "",
+      "statement": "经济危机通常由国家间的贸易失衡直接引发",
+      "answer": "B",
+      "methodId": "m055"
+    },
+    {
+      "id": "t250",
+      "no": 1279,
+      "ctx": "",
+      "statement": "社会的绝对的消费能力导致了经济危机的发生",
+      "answer": "B",
+      "methodId": "m055"
+    },
+    {
+      "id": "t251",
+      "no": 1280,
+      "ctx": "",
+      "statement": "发展中国家的贫困直接导致了禽流感这一全球问题",
+      "answer": "B",
+      "methodId": "m055"
+    },
+    {
+      "id": "t252",
+      "no": 1281,
+      "ctx": "",
+      "statement": "我直接提高了全国考研政治平均分",
+      "answer": "B",
+      "methodId": "m056"
+    },
+    {
+      "id": "t253",
+      "no": 1282,
+      "ctx": "",
+      "statement": "肖老直接提高了全国考研政治平均分",
+      "answer": "A",
+      "methodId": "m056"
+    },
+    {
+      "id": "t930",
+      "no": 1283,
+      "ctx": "",
+      "statement": "孙中山直接发起并在前线领导了护国运动",
+      "answer": "B",
+      "methodId": "m056"
+    },
+    {
+      "id": "t254",
+      "no": 1284,
+      "ctx": "",
+      "statement": "孙中山在这场运动中是 “精神领袖” 和 “旗手”的重要角色",
+      "answer": "A",
+      "methodId": "m056"
+    },
+    {
+      "id": "t255",
+      "no": 1285,
+      "ctx": "",
+      "statement": "基层群众自治制度有利于人民在基层广泛、直接、有效行使民主权利",
+      "answer": "A",
+      "methodId": "m057"
+    },
+    {
+      "id": "t256",
+      "no": 1286,
+      "ctx": "",
+      "statement": "提高基层人大代表比例，有利于推动人民群众最关心、最直接、最现实问题的解决",
+      "answer": "A",
+      "methodId": "m057"
+    },
+    {
+      "id": "t257",
+      "no": 1287,
+      "ctx": "",
+      "statement": "提高基层人大代表比例，有利于保证人民群众直接参加国家管理",
+      "answer": "B",
+      "methodId": "m057"
+    },
+    {
+      "id": "t258",
+      "no": 1288,
+      "ctx": "",
+      "statement": "发展基层民主为基层群众直接参与国家事务的管理提供了更多机会",
+      "answer": "B",
+      "methodId": "m057"
+    },
+    {
+      "id": "t259",
+      "no": 1289,
+      "ctx": "",
+      "statement": "人民代表大会制度能使广大人民在国家政治生活中直接行使民主权利",
+      "answer": "B",
+      "methodId": "m057"
+    },
+    {
+      "id": "t260",
+      "no": 1290,
+      "ctx": "",
+      "statement": "有为政府，是指政府在科学的宏观调控和有效的政府治理方面能够直接干预各领域经济活动",
+      "answer": "B",
+      "methodId": "m058"
+    },
+    {
+      "id": "t931",
+      "no": 1291,
+      "ctx": "",
+      "statement": "国家对社会经济活动实行间接调控，对企业生产经营活动不再直接干预",
+      "answer": "A",
+      "methodId": "m058"
+    },
+    {
+      "id": "t261",
+      "no": 1292,
+      "ctx": "",
+      "statement": "人民币国际化进一步畅通了人民币跨境循环，不断提高跨境贸易和直接投资的便利性",
+      "answer": "A",
+      "methodId": "m059"
+    },
+    {
+      "id": "t262",
+      "no": 1293,
+      "ctx": "",
+      "statement": "农业仍然是国民经济的基础，这是因为农业的状况直接关系到人民生活的改善和社会的稳定",
+      "answer": "A",
+      "methodId": "m059"
+    },
+    {
+      "id": "t263",
+      "no": 1294,
+      "ctx": "",
+      "statement": "打造共建共治共享的社会治理格局是改善民生、实现发展成果由人民共享最重要最直接的方式",
+      "answer": "B",
+      "methodId": "m059"
+    },
+    {
+      "id": "t264",
+      "no": 1295,
+      "ctx": "",
+      "statement": "科学社会主义基本原则其理论逻辑严密且具有普适性，能够直接应用于不同国家的社会主义实践",
+      "answer": "B",
+      "methodId": "m060"
+    },
+    {
+      "id": "t265",
+      "no": 1296,
+      "ctx": "",
+      "statement": "爱国主义是个人实现人生价值的直接条件",
+      "answer": "B",
+      "methodId": "m060"
+    },
+    {
+      "id": "t266",
+      "no": 1297,
+      "ctx": "",
+      "statement": "列宁在展望未来社会时不对历史发展的各种细节作具体描绘",
+      "answer": "A",
+      "methodId": "m061"
+    },
+    {
+      "id": "t267",
+      "no": 1298,
+      "ctx": "",
+      "statement": "对未来社会可以预见的是生产力发展的具体方式",
+      "answer": "B",
+      "methodId": "m061"
+    },
+    {
+      "id": "t268",
+      "no": 1299,
+      "ctx": "",
+      "statement": "科学社会主义对未来社会进行了细致的描绘",
+      "answer": "B",
+      "methodId": "m061"
+    },
+    {
+      "id": "t269",
+      "no": 1300,
+      "ctx": "",
+      "statement": "逻辑与历史在各个具体环节上具有一致性",
+      "answer": "B",
+      "methodId": "m061"
+    },
+    {
+      "id": "t270",
+      "no": 1301,
+      "ctx": "",
+      "statement": "马克思科学论证了资本主义灭亡的具体途径和方式",
+      "answer": "B",
+      "methodId": "m061"
+    },
+    {
+      "id": "t271",
+      "no": 1302,
+      "ctx": "",
+      "statement": "偶然因素是事物发展中可有可无的影响因素",
+      "answer": "B",
+      "methodId": "m062"
+    },
+    {
+      "id": "t272",
+      "no": 1303,
+      "ctx": "",
+      "statement": "非公有制经济在经济发展中可有可无",
+      "answer": "B",
+      "methodId": "m062"
+    },
+    {
+      "id": "t273",
+      "no": 1304,
+      "ctx": "",
+      "statement": "人能动改造自然，自然能动补偿人的劳动",
+      "answer": "B",
+      "methodId": "m063"
+    },
+    {
+      "id": "t274",
+      "no": 1305,
+      "ctx": "",
+      "statement": "电脑和机器人也能进行某些实践活动",
+      "answer": "B",
+      "methodId": "m063"
+    },
+    {
+      "id": "t275",
+      "no": 1306,
+      "ctx": "",
+      "statement": "机器人已经真正具备自立、自主、自觉的社会活动",
+      "answer": "B",
+      "methodId": "m063"
+    },
+    {
+      "id": "t276",
+      "no": 1307,
+      "ctx": "",
+      "statement": "人工智能已经真正具备了一定的社会属性",
+      "answer": "B",
+      "methodId": "m063"
+    },
+    {
+      "id": "t277",
+      "no": 1308,
+      "ctx": "",
+      "statement": "人工智能是人的意识能动性的一种特殊表现，可以延伸和拓展人类能力",
+      "answer": "A",
+      "methodId": "m063"
+    },
+    {
+      "id": "t932",
+      "no": 1309,
+      "ctx": "",
+      "statement": "我思故我在",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t278",
+      "no": 1310,
+      "ctx": "",
+      "statement": "社会意识对社会存在具有决定作用",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t279",
+      "no": 1311,
+      "ctx": "",
+      "statement": "社会心态的差异性决定社会生活的多样性",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t280",
+      "no": 1312,
+      "ctx": "",
+      "statement": "社会心理可以左右社会发展方向",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t281",
+      "no": 1313,
+      "ctx": "",
+      "statement": "观念的重构可以直接改变客观事物的存在状态",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t282",
+      "no": 1314,
+      "ctx": "",
+      "statement": "科技发展是由主观意志决定的客观物质活动",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t283",
+      "no": 1315,
+      "ctx": "",
+      "statement": "客体能否满足主体需要，是由人的主观愿望决定的",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t284",
+      "no": 1316,
+      "ctx": "",
+      "statement": "事物之间的联系通常都是人们主观意志赋予的",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t933",
+      "no": 1317,
+      "ctx": "",
+      "statement": "物质存在的客观性只有通过人们具体的感知而得以确证",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t285",
+      "no": 1318,
+      "ctx": "",
+      "statement": "自然物质的存在和功能依赖于人们对它的认识",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t286",
+      "no": 1319,
+      "ctx": "",
+      "statement": "价值评价是主观的，取决于个人情感偏好",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t287",
+      "no": 1320,
+      "ctx": "",
+      "statement": "实践水平的提高有赖于认识水平的提高",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t288",
+      "no": 1321,
+      "ctx": "",
+      "statement": "正确认识历史发展方向是社会历史存在和发展的前提",
+      "answer": "B",
+      "methodId": "m064"
+    },
+    {
+      "id": "t289",
+      "no": 1322,
+      "ctx": "",
+      "statement": "局部的失败或挫折有可能会改变历史的基本趋势",
+      "answer": "B",
+      "methodId": "m065"
+    },
+    {
+      "id": "t935",
+      "no": 1323,
+      "ctx": "",
+      "statement": "人人创造历史",
+      "answer": "B",
+      "methodId": "m065"
+    },
+    {
+      "id": "t290",
+      "no": 1324,
+      "ctx": "",
+      "statement": "每一个人都是历史的创造者",
+      "answer": "B",
+      "methodId": "m065"
+    },
+    {
+      "id": "t291",
+      "no": 1325,
+      "ctx": "",
+      "statement": "历史发展的一般进程拒斥个别发展阶段的特殊性",
+      "answer": "B",
+      "methodId": "m065"
+    },
+    {
+      "id": "t292",
+      "no": 1326,
+      "ctx": "",
+      "statement": "人们在自己选定的条件下创造历史",
+      "answer": "B",
+      "methodId": "m065"
+    },
+    {
+      "id": "t293",
+      "no": 1327,
+      "ctx": "",
+      "statement": "历史总是在循环往复中不断向前发展",
+      "answer": "B",
+      "methodId": "m065"
+    },
+    {
+      "id": "t294",
+      "no": 1328,
+      "ctx": "",
+      "statement": "规律在一定条件下可以改变",
+      "answer": "B",
+      "methodId": "m066"
+    },
+    {
+      "id": "t295",
+      "no": 1329,
+      "ctx": "",
+      "statement": "正确认识、利用和创造规律",
+      "answer": "B",
+      "methodId": "m066"
+    },
+    {
+      "id": "t296",
+      "no": 1330,
+      "ctx": "",
+      "statement": "发挥主观能动性去创造联系",
+      "answer": "B",
+      "methodId": "m066"
+    },
+    {
+      "id": "t297",
+      "no": 1331,
+      "ctx": "",
+      "statement": "在实践中不断推翻以往的真理并建立新的真理",
+      "answer": "B",
+      "methodId": "m066"
+    },
+    {
+      "id": "t298",
+      "no": 1332,
+      "ctx": "",
+      "statement": "人可以根据事物的固有联系建立新的具体联系",
+      "answer": "A",
+      "methodId": "m066"
+    },
+    {
+      "id": "t299",
+      "no": 1333,
+      "ctx": "",
+      "statement": "新事物就是新出现的事物",
+      "answer": "B",
+      "methodId": "m067"
+    },
+    {
+      "id": "t300",
+      "no": 1334,
+      "ctx": "",
+      "statement": "只要充分发挥主观能动性，不可能就会转化为可能",
+      "answer": "B",
+      "methodId": "m067"
+    },
+    {
+      "id": "t301",
+      "no": 1335,
+      "ctx": "",
+      "statement": "庸俗唯物主义，属于唯物主义",
+      "answer": "B",
+      "methodId": "m067"
+    },
+    {
+      "id": "t302",
+      "no": 1336,
+      "ctx": "",
+      "statement": "小资产阶级，是资产阶级的一部分",
+      "answer": "B",
+      "methodId": "m067"
+    },
+    {
+      "id": "t303",
+      "no": 1337,
+      "ctx": "",
+      "statement": "垄断会消除竞争、垄断使竞争趋于缓和",
+      "answer": "B",
+      "methodId": "m067"
+    },
+    {
+      "id": "t304",
+      "no": 1338,
+      "ctx": "",
+      "statement": "意志自由是随心所欲",
+      "answer": "B",
+      "methodId": "m067"
+    },
+    {
+      "id": "t305",
+      "no": 1339,
+      "ctx": "",
+      "statement": "某理论具有普适性",
+      "answer": "B",
+      "methodId": "m068"
+    },
+    {
+      "id": "t306",
+      "no": 1340,
+      "ctx": "",
+      "statement": "大观普适于所有人",
+      "answer": "B",
+      "methodId": "m068"
+    },
+    {
+      "id": "t307",
+      "no": 1341,
+      "ctx": "",
+      "statement": "录大观在考研人中普遍存在",
+      "answer": "A",
+      "methodId": "m068"
+    },
+    {
+      "id": "t937",
+      "no": 1342,
+      "ctx": "",
+      "statement": "马克思主义的中国化就是使中国的每一实践都与马克思主义理论相符合",
+      "answer": "B",
+      "methodId": "m068"
+    },
+    {
+      "id": "t938",
+      "no": 1343,
+      "ctx": "",
+      "statement": "马克思主义的中国化，使之在其每一表现中带着中国的特性—毛泽东",
+      "answer": "A",
+      "methodId": "m068"
+    },
+    {
+      "id": "t308",
+      "no": 1344,
+      "ctx": "",
+      "statement": "在资本主义制度下，职工持股和参与决策使得劳动者成为资本家集团的重要力量",
+      "answer": "B",
+      "methodId": "m069"
+    },
+    {
+      "id": "t309",
+      "no": 1345,
+      "ctx": "",
+      "statement": "雇佣工人与资本家形成人身依附的关系",
+      "answer": "B",
+      "methodId": "m069"
+    },
+    {
+      "id": "t310",
+      "no": 1346,
+      "ctx": "",
+      "statement": "人类可以打破对自然界的依赖关系而获得绝对的自由",
+      "answer": "B",
+      "methodId": "m070"
+    },
+    {
+      "id": "t311",
+      "no": 1347,
+      "ctx": "",
+      "statement": "只有充分发挥主观能动性，才能实现超越社会发展阶段的自由",
+      "answer": "B",
+      "methodId": "m070"
+    },
+    {
+      "id": "t312",
+      "no": 1348,
+      "ctx": "",
+      "statement": "人对一定问题的判断越是自由，这个判断的内容所具有的必然性就越大",
+      "answer": "A",
+      "methodId": "m070"
+    },
+    {
+      "id": "t313",
+      "no": 1349,
+      "ctx": "",
+      "statement": "认识是自己头脑里固有的",
+      "answer": "B",
+      "methodId": "m071"
+    },
+    {
+      "id": "t314",
+      "no": 1350,
+      "ctx": "",
+      "statement": "意识的产生可以脱离人脑这一物质器官",
+      "answer": "B",
+      "methodId": "m071"
+    },
+    {
+      "id": "t939",
+      "no": 1351,
+      "ctx": "",
+      "statement": "认识可以超前于直接的实践",
+      "answer": "A",
+      "methodId": "m071"
+    },
+    {
+      "id": "t315",
+      "no": 1352,
+      "ctx": "",
+      "statement": "认识先于人的实践经验",
+      "answer": "B",
+      "methodId": "m071"
+    },
+    {
+      "id": "t316",
+      "no": 1353,
+      "ctx": "",
+      "statement": "人类的求知欲是认识的最终目的",
+      "answer": "B",
+      "methodId": "m071"
+    },
+    {
+      "id": "t317",
+      "no": 1354,
+      "ctx": "",
+      "statement": "认识能力的提升是为了获得理性认识",
+      "answer": "B",
+      "methodId": "m071"
+    },
+    {
+      "id": "t318",
+      "no": 1355,
+      "ctx": "",
+      "statement": "无产阶级政党是工人阶级全体成员的组织",
+      "answer": "B",
+      "methodId": "m072"
+    },
+    {
+      "id": "t319",
+      "no": 1356,
+      "ctx": "",
+      "statement": "马克思首次提出了劳动创造价值的观点",
+      "answer": "B",
+      "methodId": "m072"
+    },
+    {
+      "id": "t320",
+      "no": 1357,
+      "ctx": "",
+      "statement": "整个物质世界的时空是客观的、有限的",
+      "answer": "B",
+      "methodId": "m072"
+    },
+    {
+      "id": "t321",
+      "no": 1358,
+      "ctx": "",
+      "statement": "事物经过否定之否定的过程向原来出发点回复",
+      "answer": "B",
+      "methodId": "m072"
+    },
+    {
+      "id": "t322",
+      "no": 1359,
+      "ctx": "",
+      "statement": "信息是独立于物质和意识的第三种存在状态",
+      "answer": "B",
+      "methodId": "m072"
+    },
+    {
+      "id": "t323",
+      "no": 1360,
+      "ctx": "",
+      "statement": "探索未知世界的科学实验是人类最基本的实践活动",
+      "answer": "B",
+      "methodId": "m072"
+    },
+    {
+      "id": "t324",
+      "no": 1361,
+      "ctx": "",
+      "statement": "人与自然的和谐最终以恢复原始生态为归宿",
+      "answer": "B",
+      "methodId": "m072"
+    },
+    {
+      "id": "t325",
+      "no": 1362,
+      "ctx": "",
+      "statement": "中国有结盟/盟友/同盟/盟国",
+      "answer": "B",
+      "methodId": "m073"
+    },
+    {
+      "id": "t326",
+      "no": 1363,
+      "ctx": "",
+      "statement": "要与周边国家破解南北对话的僵局",
+      "answer": "B",
+      "methodId": "m073"
+    },
+    {
+      "id": "t327",
+      "no": 1364,
+      "ctx": "",
+      "statement": "中美之间消除了分歧和摩擦",
+      "answer": "B",
+      "methodId": "m073"
+    },
+    {
+      "id": "t940",
+      "no": 1365,
+      "ctx": "",
+      "statement": "中欧关系未来发展提出的主张是坚持亲诚惠容，深化睦邻友好合作",
+      "answer": "B",
+      "methodId": "m073"
+    }
+  ]
+}

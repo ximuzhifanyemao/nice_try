@@ -1,17 +1,26 @@
 import { useMemo, useState } from 'react'
 import { Icon } from '../Icon'
-import { SOLUTION_CHAPTERS, SOLUTION_QUESTION_MAP } from '../../lib/politicsSolutions'
+import { SOLUTION_CHAPTERS, SOLUTION_QUESTION_MAP, type SolutionQuestion } from '../../lib/politicsSolutions'
+import { TF_BY_NO } from '../../lib/politicsTf'
 import type { SolutionProgress, SolutionWrongCounts } from '../../lib/solutionProgress'
 import QuestionCard from './QuestionCard'
 
-/** 收集当前题库里答错的题号，按题号（即专题顺序）排列 */
+/** 收集当前题库里答错的题号（选择题 + 判断题），按题号排列 */
 function collectWrongNos(progress: SolutionProgress): number[] {
-  return Array.from(SOLUTION_QUESTION_MAP.keys())
-    .filter((no) => {
-      const answer = progress[String(no)]
-      return !!answer && !answer.correct
-    })
-    .sort((a, b) => a - b)
+  const nos: number[] = []
+  for (const [key, answer] of Object.entries(progress)) {
+    if (answer.correct) continue
+    const no = Number(key)
+    if (SOLUTION_QUESTION_MAP.has(no) || TF_BY_NO.has(no)) nos.push(no)
+  }
+  return nos.sort((a, b) => a - b)
+}
+
+interface WrongGroup {
+  key: string
+  tag: string
+  title: string
+  questions: SolutionQuestion[]
 }
 
 /**
@@ -39,22 +48,26 @@ export default function WrongPage({
   /** 已展开的专题，默认一个都不展开 */
   const [expanded, setExpanded] = useState<string[]>([])
 
-  const groups = useMemo(
-    () =>
-      SOLUTION_CHAPTERS.map((chapter) => {
-        const questions = nos.flatMap((no) => {
-          const ref = SOLUTION_QUESTION_MAP.get(no)
-          return ref && ref.chapter.id === chapter.id ? [ref.question] : []
-        })
-        /* 当前仍在错题里的题至少算 1 次，兜住老数据没有次数记录的情况 */
-        const times = questions.reduce(
-          (sum, question) => sum + Math.max(wrongCounts[String(question.no)] ?? 0, 1),
-          0,
-        )
-        return { chapter, questions, times }
-      }).filter((group) => group.questions.length > 0),
-    [nos, wrongCounts],
-  )
+  const groups = useMemo(() => {
+    const result: WrongGroup[] = SOLUTION_CHAPTERS.map((chapter) => ({
+      key: chapter.id,
+      tag: `专题 ${chapter.id}`,
+      title: chapter.title,
+      questions: nos.flatMap((no) => {
+        const ref = SOLUTION_QUESTION_MAP.get(no)
+        return ref && ref.chapter.id === chapter.id ? [ref.question] : []
+      }),
+    })).filter((group) => group.questions.length > 0)
+
+    const tfQuestions = nos.flatMap((no) => {
+      const question = TF_BY_NO.get(no)
+      return question ? [question] : []
+    })
+    if (tfQuestions.length > 0) {
+      result.push({ key: 'tf', tag: '专项', title: '判断题', questions: tfQuestions })
+    }
+    return result
+  }, [nos])
 
   const remaining = useMemo(
     () => nos.filter((no) => !progress[String(no)]?.correct).length,
@@ -72,8 +85,8 @@ export default function WrongPage({
           <p className="eyebrow">错题本</p>
           <h1 className="page-title">错的题，单独再过一遍</h1>
           <p className="page-desc">
-            答错的题会自动收进来，按专题合在一起。展开某个专题就能重做：默认不显示上次选的答案，
-            每道题都记着累计答错次数；再答对一次，就从这个专题里移出。
+            答错的题会自动收进来，选择题按专题归档、判断题单独一组。展开某一组就能重做：
+            默认不显示上次选的答案，每道题都记着累计答错次数；再答对一次，就会从这一组里移出。
           </p>
         </div>
         <div className="solution-stats">
@@ -85,7 +98,7 @@ export default function WrongPage({
       {groups.length === 0 ? (
         <div className="empty-state">
           <b>还没有错题</b>
-          去「解题」里做几道题，答错的会自动收到这里。
+          去「解题」或「判断」里做几道题，答错的会自动收到这里。
         </div>
       ) : (
         <>
@@ -95,21 +108,26 @@ export default function WrongPage({
               本次错题都已答对，离开错题本后这些题会被清掉。
             </p>
           )}
-          {groups.map(({ chapter, questions, times }) => {
-            const open = expanded.includes(chapter.id)
+          {groups.map(({ key, tag, title, questions }) => {
+            const open = expanded.includes(key)
+            /* 当前仍在错题里的题至少算 1 次，兜住老数据没有次数记录的情况 */
+            const times = questions.reduce(
+              (sum, question) => sum + Math.max(wrongCounts[String(question.no)] ?? 0, 1),
+              0,
+            )
             return (
               <section
-                key={chapter.id}
+                key={key}
                 className={`solution-wrong-group${open ? ' is-open' : ''}`}
               >
                 <button
                   type="button"
                   className="solution-wrong-head"
                   aria-expanded={open}
-                  onClick={() => toggle(chapter.id)}
+                  onClick={() => toggle(key)}
                 >
-                  <span className="solution-wrong-chapter">专题 {chapter.id}</span>
-                  <b>{chapter.title}</b>
+                  <span className="solution-wrong-chapter">{tag}</span>
+                  <b>{title}</b>
                   <span className="solution-wrong-count">
                     {questions.length} 道 · 共错 {times} 次
                   </span>

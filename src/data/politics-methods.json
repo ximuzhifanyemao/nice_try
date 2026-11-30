@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "方法论",
+    "source": "内容整理自《2027 这就是一页纸 · 考研政治解题方法手册》V1.6",
+    "total": 73
+  },
+  "methods": [
+    {
+      "id": "m001",
+      "no": 1,
+      "title": "单选",
+      "group": "高正确率解题思维",
+      "path": "高正确率解题思维 › 单选",
+      "text": "核心：选一个最对的\n，勾出题干和选项的关键词/墓碑词读题，画圈圈❌\n排除最错的，伯分伯\n错误的❌\n（简单题：排除三个明显错的，就可以选出正确答案）考虑其余选项，选出最对的核心原则：选项本身正确➕符合题意✅\n把答案利用夹逼准则出来\n特殊情况：遇到时政或从未见过的单选题考虑三项解题法找和材料有相同词的选项或意思和材料相近的选项"
+    },
+    {
+      "id": "m002",
+      "no": 2,
+      "title": "多选",
+      "group": "高正确率解题思维",
+      "path": "高正确率解题思维 › 多选",
+      "text": "核心：疑罪从无\n，勾出题干和选项的关键词/墓碑词读题，画圈圈❌\n排除最错的，伯分伯\n错误的❌\n这里要注意，错有两种情况，一种是选项本身错，另一种是选项本身对但是不合题意，这两种都要排除其他疑罪从无全选上✅\n疑罪从无：不是怀疑有错就没错，而是自己没有能力给出合理排除理由的时候把他当成对的，若排除需要充分理由，问自己为什么这个能排除，不造成无端的冤假错案没有无缘无故的爱，也没有无缘无故的恨，更没有无缘无故的排除\n若两个明显错误，则直接选择剩下两个，在考试中为了保证正确率，剩下两个也要斟酌一下，因为你无法保证自己排除的两个是绝对错误的（多选至少选两个）\n若四个选项均无明显错误或无充分理由排除，依然坚持疑罪从无原则全选马原多选题尤其是马哲基本上不可能全选，要仔细审题"
+    },
+    {
+      "id": "m003",
+      "no": 3,
+      "title": "⚠️两个注意",
+      "group": "高正确率解题思维",
+      "path": "高正确率解题思维 › ⚠️两个注意",
+      "text": "1.没见过不等于错，有印象不等于对不能看谁眼熟选谁，不以自我为主，以题干为主2.举例法举例代入可以让选项的正误更加清晰可以举生活中的例子，要开动脑筋，灵活应变，比如你和我，考研这件事本身都可以遇到发达国家（北方国家）可以代入美国遇到发展中国家（南方国家）就代入朝鲜\n南方国家改变国际秩序游戏规则的议题成为了国际社会的普遍共识❌2024-16C\n将南方国家代入朝鲜，显然是错的\n发达国家主导制定的贸易和竞争规则，使广大发展中国家成为主要受益者❌2024-21C\n发达国家代入美国，发展中国家代入朝鲜，美国制定的规则怎么可能让朝鲜成为主要受益者呢\n实现共同富裕是市场经济的客观要求❌文2000-22C\n比如美国也是市场经济，他们就不会共同富裕\n人的感觉所具有的生理阀限是人的认识能力的界限❌2003-3B\n盲人也能认识世界，霍金这一块♿\n肉眼看不见细菌，但显微镜+推理能认识细菌\n人所形成的关于事物的感觉是人自身生理活动的结果❌2003-3D\n比如你对我形成的感觉，无论是喜欢还是讨厌，总不能是你生理活动的结果吧\n出题老头命题手法"
+    },
+    {
+      "id": "m004",
+      "no": 4,
+      "title": "基本立场夸夸题",
+      "group": "出题老头命题手法",
+      "path": "出题老头命题手法 › 基本立场夸夸题",
+      "text": "送分题，考察基本立场，这是个好事啊，没明显问题都选上比如2022这个题目：全过程人民民主A. 是完整制度程序和完整参与实践有机统一的民主✅\nB. 是全链条、全方位、全覆盖的民主✅\nC. 是最广泛、最真实、最管用的社会主义民主✅\nD. 实现了过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志相统一✅\n如果这种夸夸多选题你也能硬排除只有可能是模拟题做多了魔怔了，疑神疑鬼的看哪里都像有问题，那这分就不属于你"
+    },
+    {
+      "id": "m005",
+      "no": 5,
+      "title": "不合题意⭐️⭐️⭐️",
+      "group": "出题老头命题手法",
+      "path": "出题老头命题手法 › 不合题意",
+      "text": "即选项与题干无关，驴头不对马嘴\n选项本身没错但是赛道串了，属于“正确但是无关”有两种考察纬度：\n第一种就是单纯的考查知识点，需要知识积累，以下是两种考法：1.问A的意义，把B的意义参杂在选项中混淆视听2.问A时间段的方针政策，选项放入B时间段的方针政策混淆视听这里主要是史纲部分的考题，希望同学们结合知识手册做一下后面的遴选题\n第二种命题手法十分隐蔽， 也是考研真题的难点之一即个别选项单纯和题目不相关，若注意力不惊人很容易忽视，以下是几种具体考法\n1.列强侵略的方式：经济≠文化≠军事≠政治这是四个不同的维度，选项会混在一起挖坑，比如题干问经济，如果选项是文化相关就不能选，详见后面的例题2017-27\n2.国内上升到国外：题干聚焦国内政策、国内问题的时候，如果选项涉及到国外的话要格外注意，这种国内扯到国外要把握住两点①我们国内的政策一定是为了我们自己发展，出发点是国内，目的一般不会是别的国家或者人类命运共同体，这种“国内→为了别的国家或所有人类”，高概率错，比如十五五规划的目标是构建人类命运共同体❌\n②国内举措客观上带来国际积极效果，这种表述经常是对的，比如题干我们做了个什么事，选项提高了国际地位影响力，就是对的盯住目标：国际，人类命运共同体\n所有人体会下面这个例子：系统谋划“十五五”时期经济社会发展A.是实现党的二十大描绘的宏伟蓝图、分阶段有步骤推进中国式现代化的需要✅\nB.是有效应对复杂严峻的外部环境新变化、在激烈国际竞争中赢得战略主动的需要✅\n这个选项很易错，很多同学觉得出现了国际，就直接排除了，注意这句话的出发点还是我国自己的利益，为的还是我国能应对国际环境变化以及在国际竞争中赢得战略主动，不是为了别的国家C.是适应我国发展阶段性要求、深入推动高质量发展的需要✅\nD.应对和平赤字、发展赤字、构建人类命运共同体的需要❌\n3.新思想也会出现这种考法，比如题干问的是提高就业质量的举措，一个选项是使失业率保持在合理区间，失业率表示的是就业数量，题干问的是质量问题而不是就业数量问题，所以排除\n以后在做题目时，要时刻提醒自己，看似四个选项都正确的时候，或者题目问的是小切口角度的时候，要仔细检查有没有选项“答非所问”，大概率会有一个不合题意的错误后面在遴选题部分有一些训练素材助大家练习，务必重视！"
+    },
+    {
+      "id": "m006",
+      "no": 6,
+      "title": "对冲命题",
+      "group": "出题老头命题手法",
+      "path": "出题老头命题手法 › 对冲命题",
+      "text": "题干和选项如果是两个完全相反的方向对着干，选项就是错的2/3个选项对冲，只选一个这里不作赘述，详见遴选题配套题目"
+    },
+    {
+      "id": "m007",
+      "no": 7,
+      "title": "马克思等经典作家原话🥸",
+      "group": "出题老头命题手法",
+      "path": "出题老头命题手法 › 马克思等经典作家原话🥸",
+      "text": "马恩原话中有很多看似生涩但是正确的说法，几个命题老日日夜夜翻遍了马恩原著，找到这种话后大喊：头“太好了是马恩原集！找到了！我要的就是这句！”，于是老头引用这句马恩原话作为一个选项折磨在考场上的你，因为马恩原话非常陌生且极其抽象，具有极大的迷惑性，导致很多人直接当成错的排除大家在考场上看到抽象到一定程度的选项别急着排除，先看其他的选项有没有问题\n下面给出马恩列经典作家的名言， 供大家参考：“人的意识不仅反映客观世界，并且创造客观世界”-列宁“世界不会满足人，人决心以自己的行动来改变世界。”-列宁“人体解剖对于猴体解剖是一把钥匙” -马克思 2025-2“资产阶级不对生产工具和生产关系进行革命就不能生存”-《共产党宣言》2025-21“观念的东西不外是移入人脑并经过人脑改造过的物质的东西而已”-马克思这句话表明意识是客观存在的主观映象，且在三年真题都考过，分别是文理1999、2007-17、2024-18，不要以为考过就不考了，正因为真题考过，所以才要务必重视！\n只是说法正确，还要看是否符合题干"
+    },
+    {
+      "id": "m008",
+      "no": 8,
+      "title": "过拟合",
+      "group": "出题老头命题手法",
+      "path": "出题老头命题手法 › 过拟合",
+      "text": "考研政治谨防过拟合思维，注意考研政治考的是如何用马克思主义辩证思维判断选项正误，不要走向极端（疑似有点城市化了），也不要过度代入自己的主观感受，考研政治考试不是你想的某种***测试，同学们务必要保持辩证，适度，客观以下是两个典型：\n法律义务离开法律权利仍有履行的价值❌2026-31A\n有的同学可能觉得自己很有觉悟，即使没有权利也要履行义务，想多了，考研不是考你这个的，此题题干会告诉你权利和义务两者紧密相连，也会给你暗示两者不可分割\n集体主义强调个人利益应当无条件服从集体利益❌2025-31A\n有的同学考场上看到这个选项乐坏了，觉得老头这样考可能是在对自己进行某种服从性测试，然后把自己代入进去，想着自己可以无条件服从集体利益，自己有奉献精神，自己舍己为人，就应该这样无私，然后就选上了，然后就-2分\n集体利益和个人利益辩证统一，只有当二者发生冲突时，个人利益才需要服从集体利益，要尊重和保障正当个人利益，不能无条件，✋✋只有才是无条件服从\n去年和前年老头连续阴了你两次，今年可能还有一次，务必重视！"
+    },
+    {
+      "id": "m009",
+      "no": 9,
+      "title": "墓碑词",
+      "group": "出题老头命题手法",
+      "path": "出题老头命题手法 › 墓碑词",
+      "text": "很喜欢在某些词语上面做文章，刻意在这些命题老头词语上埋雷，我们称这些词为“墓碑词”这里整理归纳起来，科学刺激大家的大脑，帮助大家提高敏感度墓碑词≠一定错，墓碑词为高风险词，优先警惕！以后在遇到这些特定的词语要有意识的去思考是否正确三令五申，墓碑词不是百分百错误，只是出错的概率很高，不要犯教条主义的错误，要具体问题具体分析，至于哪些是对，哪些是错，有几种命题角度，请详细品鉴下面的墓碑词大观墓碑词\n本册最后一页为墓碑词速查索引表，请大家务必随时翻阅。"
+    },
+    {
+      "id": "m010",
+      "no": 10,
+      "title": "这是个好词啊",
+      "group": "墓碑词",
+      "path": "墓碑词 › 这是个好词啊",
+      "text": "以下这些词语的词性都比较好，一般不会出错，但是一定要具体问题具体分析，也有可能说法本身正确但是不合题意\nmaybe 可能，或许\nsometime 有时\ning正在\nimportant重要\nhelp有助于，有利于\ninfluence影响\nfurther进一步\ngradually逐步\ncontinuously不断"
+    },
+    {
+      "id": "m011",
+      "no": 11,
+      "title": "重要",
+      "group": "墓碑词",
+      "path": "墓碑词 › 这是个好词啊 › 重要",
+      "text": "重要真的是一个非常好的词，万事万物皆重要，基本上不会出现错误，下面这个真题就是一个很好的例子\n（2019-23）民营经济已成为\nA.建设现代化经济体系的重要主体✅\nB.推动社会主义市场经济发展的重要力量✅\nC.实现中华民族伟大复兴中国梦的重要力量✅\nD.控制国民经济命脉的主导力量❌\n民营经济不会是主导，排除D，答案选ABC"
+    },
+    {
+      "id": "m012",
+      "no": 12,
+      "title": "正在，不断，逐步，进一步",
+      "group": "墓碑词",
+      "path": "墓碑词 › 这是个好词啊 › 正在，不断，逐步，进一步",
+      "text": "看到正在、不断、逐步这种动态趋势描述，大多是对的，可以阅读一遍下面的正确说法培养感觉\n人类对宇宙的认识正在不断深化✅文1995-11C2022-18C\n人类对于物质的认识是一个不断深化的过程✅\n联合国大会的召开表明国际力量对比正在发生深刻变化，百年变局正在深入发展演进✅2024-16D\n数字经济正在成为新一轮国际竞争的重点领域✅2024-26B\n我国吸引外资的结构和质量正在不断优化✅2018-26C\n我国经济结构不断优化升级✅2015-25A\n我国吸引外资的结构和质量正在不断优化✅2018-26C\n人的全面发展是一个逐步提高、永无止境的历史过程✅理2002-18B\n废止《农业税条例》有利于逐步清除城乡差别，推进城乡统筹发展✅2007-32C\n看完我的一页纸，你的应试能力进一步提高✅\n我国国际投资合作水平进一步提高✅2018-26A\n创新驱动引领作用进一步增强✅2021-23C\n会议进一步推动了全球治理体系的改善✅2018-33B"
+    },
+    {
+      "id": "m013",
+      "no": 13,
+      "title": "有利于",
+      "group": "墓碑词",
+      "path": "墓碑词 › 这是个好词啊 › 有利于",
+      "text": "地方为难你，牢记“X4海南自由贸易港”，如果你听不懂只有特别明显的错误再排除，否则全选，老头不会在这种\n引号内的内容，请继续往下看\n没有明显错误的就全选，这是个好事啊：\n（2025-24）设立基层立法联系点有利于A. 健全汇集民智工作机制✅\nB. 完善民意表达平台和载体✅\nC. 践行全过程人民民主✅\nD. 丰富中国特色社会主义民主形式✅\nbut，如果你做多了魔拟题，你一定会魔了，模拟题在某种程度会严重影响你的思维，让你的分数不增反降，我们假设你在去年上考场前做过以下这样一个人人必做的权威模拟卷\n高标准建设海南自由贸易港，主要目的是A. 促进海南高质量发展B. 助力全国构建新发展格局C. 打造中国式现代化的引领地D. 打造中国新发展格局的战略支点\n这个题的答案是AB，解析的意思是说C的引领和D的战略支点对应的是粤港澳大湾区，而不是海南自由贸易港，所以CD是错的，在你做完这个题后，你会感觉收获满满，学到了海南自由贸易港和引领不匹配，所以以后如果题目问的是海南自由贸易港，选项出现了引领，那就是错的，直接排除\n终于，你来到了去年的考场上，看到了下面这个题，心里狂喜，压住了压住了！封神了封神了！\n于是你快速阅读选项，看到了A说引领，立即推海南和引领不匹配，于是忍不住就把A排除了，选择了BCD\n（2026-24）高标准建设海南自由贸易港有利于\nA. 引领新时代高水平对外开放\nB. 助力全国构建新发展格局\nC. 打造形态多样的开放高地\nD. 推动我国自由贸易试验区建设\n那么恭喜你，你少了2分，这个题的答案是全选，因为真题绝对不会以模拟卷的刁钻对应角度恶心你，真题考的是基本立场，而模拟卷只是机构的自娱自乐，这个题目把模拟卷的教条主义体现得淋漓尽致，即使是最权威的模拟卷也会荼毒你的正确做题思路，更小众的某些卷子更是阴的没边了\n我们再看一道X三模拟卷，据说是跟阅卷组权威人员一起编写的，噱头十足：\n1947年12月，中共中央在陕北米脂县杨家沟召开会议，制定了夺取全国胜利行动纲领。毛泽东指出，中国革命已经发展到了一个历史的转折点。这是蒋介石20年反革命统治由发展到消灭的转折点，这是100多年来帝国主义在中国的\n统治由发展到消灭的转折点。随后，他进一步要求全党同志A. 必须和人民群众亲密合作B. 必须牢牢掌握党总路线C. 必须十分注意政策和策略D. 必须维护党的集中统一的领导\n这个题目的答案BCD，不选A人民的原因就是因为原文没有，所以不选，同学们不妨静下心来好好想想考试中心的命题组老头会这样出吗？绝大部分模拟卷真的闹麻了，除了帽子题就是教条主义对应关系，所以大家一定要有独立的思维，以真题为方向复习，少做甚至不做模拟卷，方可事半功倍\n这里大篇幅论述真题和模拟卷的关系，我认为是值得的，我不想看到各位花了时间精力钱财，最后落得一个越学分数越低的下场，说实话去年考完了也没人提这些模拟卷的命题重大错误，因为谁说了都对自己没好处，我也不想消失，但是不吐不快，谢谢各位能耐心看到现在\n正常情况下有利于这里的题目是很简单的，错误一般很明显，比如：\n（2022-22）我国数字经济健康发展有利于A. 推动建设现代化经济体系B. 推动构建新发展格局C. 推动化解发展中的根本制约因素D. 推动构筑国家竞争新优势\nC选项有根本，直接排除，具体原因详见后面的墓碑词，选ABD即可\n（2024-25）准确把握各地区在国家发展大局中的战略定位有利于A. 发挥各地比较优势，塑造我国发展新优势B. 优化区域经济布局，拓展我国发展动力源C. 统筹发展和安全，掌握我国发展主动权D. 同步实现共同富裕，推动我国发展迈上新台阶\nD同步明显错了，共同富裕不是同步富裕，选ABC即可\n当然，有利于这里也会出一些难题，需要观察力惊人，本质上还是在考不合题意，比如下面这个时政题\n（2018-32）河北雄安新区的设立有利于A. 探索人口经济密集地区优化开发新模式B. 探索沿海和内地对外开放新模式C. 调整优化京津冀城市布局和空间结构D. 集中疏解北京的非首都功能\n题干说了是在河北的，不靠海、不是沿海地区（内陆，有白洋淀淡水湖）所以雄安新区的设立不涉及探索沿海和内地对外开放新模式问题，B错误，答案选择ACD，本题的难度系数为0.641，得之我幸，失之我命"
+    },
+    {
+      "id": "m014",
+      "no": 14,
+      "title": "绝对化词",
+      "group": "墓碑词",
+      "path": "",
+      "text": "must必须，一定，绝对\nall所有，一切\nalways总是\nany任何，任意"
+    },
+    {
+      "id": "m015",
+      "no": 15,
+      "title": "必须",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 必须",
+      "text": "：绝对化、唯一路径、单一方式错的❌\n比如：条条大路通罗马，如果说必须靠某一种手段才能实现，那就是错的想考上必须跟我❌\n人的价值必须以满足个人需要为前提❌2004-3B\n改造客观世界的前提是人们必须先改造主观世界❌2026-18C\n改正：改造客观世界的同时改造主观世界，改造客观世界的前提是尊重客观规律比如：你考研不是先想好完美的复习规划，才开始复习，而是在复习的过程中动态调整自己的规划，复习和规划是同时进行的\n：教材原话、客观规律、法定要求对的✅\n生产关系必须适合生产力状况✅\n法律义务必须依法设定✅2023-31A\n法律至上表现为法律必须遵守，违反法律要受到惩罚✅2025-30A"
+    },
+    {
+      "id": "m016",
+      "no": 16,
+      "title": "一定",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 一定",
+      "text": "国家治理体系越完备国家治理能力就一定越强❌2019-24D\n治理体系是一套制度框架，治理能力是人运用这套制度办事的本事，体系再好，人不会用，能力也强不起来比如你数学体系越完备，你做数学题的能力就一定越强吗？显然不是\n国际金融危机是经济全球化发展的必然产物❌\n这句话的意思是全球化必然产生金融危机，等于认定全球化一定会带来危机，这是错的，金融危机源于金融资本过度逐利、监管缺失"
+    },
+    {
+      "id": "m017",
+      "no": 17,
+      "title": "绝对",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 绝对",
+      "text": "任何社会形态的存在都有绝对稳定性❌2019-20C\n社会形态的稳定是相对稳定，不是绝对稳定，生产力不断发展，到一定阶段，生产关系、社会形态就会变革，不存在永远不变的社会形态\n真理和谬误是绝对对立的❌\n真理和谬误只有在确定的范围内才是绝对对立的"
+    },
+    {
+      "id": "m018",
+      "no": 18,
+      "title": "所有",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 所有",
+      "text": "整体的所有属性存在于部分之中❌理2001-17C\n世界所有国家都已使用我国北斗导航系统❌2021-15C2024-29C\n所有政党都是在不断自我革命中淬炼而成的❌\n所有法律权利和法律义务都具有复合性的关系❌2026-31B\n复合性=同一个行为，同时是权利+义务，属于少数情况，比如劳动、受教育，并不是所有\n法律在本国主权范围内对所有人具有普遍的约束力✅2025-30C\n所有的社会意识都根源于社会存在✅"
+    },
+    {
+      "id": "m019",
+      "no": 19,
+      "title": "一切",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 一切",
+      "text": "一切观念都是现实的模仿❌2007-17B\n观念不只是简单模仿现实，还能加工、创造、想象，比如神话、科幻、deep dark fantasy ♂\n利己是人的一切活动的出发点❌2004-17C\n这是人性自私论，人不是做所有事都只为自己，人可以有奉献、利他最鲜活的例子就是小宇，小宇无偿帮你们的提分的初衷就不是为了自己文1995-11B\n人类可以预测一切自然现象❌\n人们改造自然的一切行为都会遭到“自然界的报复”❌2004-2B\n人与自然的关系成为人与人之间一切社会关系的核心❌2010-3A\n科学技术是一切社会变革中的自主性力量❌2009-19D\n科技本身不会自己干活、自己推动社会变化，得靠人去用，人才是自主性力量\n《中华民国临时约法》不承认清政府与列强签订的一切不平等条约❌2014-27A\n解放思想就是打破一切理论的约束❌2009-18B\n一切历史都是当代史❌2023-1B\n法律至上表现为按照法律的逻辑来分析和解决一切社会问题❌2025-30A\n学习和利用资本主义一切有价值的东西✅\n一切反动派都是纸老虎✅\n一切事物都是作为过程而存在，作为过程而发展✅2007-19D\n07年的真题在15年真题中复现：\n事物总是作为过程而存在✅2015-17A\n用发展的眼光看问题，一直都是发展的正在进行时"
+    },
+    {
+      "id": "m020",
+      "no": 20,
+      "title": "总是，始终",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 总是，始终",
+      "text": "法律法规总是阻碍新技术的健康发展❌2021-3B\n法律法规对新技术的发展有促进，也有阻碍✅\n认识总是滞后于实践❌2005-3A\n认识可能落后于实践，但也可能超越、优先于实践✅\n人在自然界面前总是处于被支配的地位❌2004-2C\n社会价值的实现总是以个人价值的牺牲为代价❌2006-20D\n利润率平均化的过程意味着不从事直接生产的银行资本家所获得的利润总是低于平均利润❌2019-19D\n人们总是在既定条件下创造历史✅2003-17D2012-18D\n意识形态对社会历史始终具有积极能动作用❌\n意识形态有先进和落后之分，先进的起积极作用，落后的起消极阻碍作用，不是始终积极。2017-13C\n相同社会环境中生活的人们的信念始终一致❌"
+    },
+    {
+      "id": "m021",
+      "no": 21,
+      "title": "任何",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 任何",
+      "text": "在认识活动中避免任何非理性因素的作用❌\n不能全盘否定非理性因素，有时候非理性因素有积极促进的作用\n任何国家进入社会主义都会经历社会主义初级阶段这个起始阶段❌理2000-13A\n初级阶段是我国特有的，别的国家底子好，不一定要走这个阶段\n不要对自然事物做任何改变❌2011-17C\n任何成功的实践都是必然性与偶然性的统一❌\n任何成功的实践都是真理尺度和价值尺度的统一，是合规律性和合目的性的统一\n任何观念都可以从现实世界中找到其物质“原型”✅\n真题2007-17D\n任何具体事物都是普遍联系之网上的一个网结✅2019-2C\n敦促各国不采取、不颁布、不实行任何单边经济、金融或贸易措施✅2026-16A"
+    },
+    {
+      "id": "m022",
+      "no": 22,
+      "title": "任意",
+      "group": "墓碑词",
+      "path": "墓碑词 › 绝对化词 › 任意",
+      "text": "科学研究能够任意改变物质的性质和结构❌2022-18A"
+    },
+    {
+      "id": "m023",
+      "no": 23,
+      "title": "简单化词",
+      "group": "墓碑词",
+      "path": "",
+      "text": "窄化：只，只能，只是\n单纯，纯粹，唯一，一元\n叠加：和，总和\n形而上学：线性，机械，直观"
+    },
+    {
+      "id": "m024",
+      "no": 24,
+      "title": "窄化词",
+      "group": "墓碑词",
+      "path": "",
+      "text": "选项出现只，只能，只是，总是，始终，单纯，纯粹，唯一，一元这类极端限定词，大概率错，它强行把复杂多样的东西压缩成单一一种，一刀切，排除其他可能性"
+    },
+    {
+      "id": "m025",
+      "no": 25,
+      "title": "单纯，纯粹",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 窄化词 › 单纯，纯粹",
+      "text": "人们的现实社会关系是一种单纯的经济和商业关系❌2020-18A\n比如我们之间的关系怎么可能只是单纯的钱和商业关系呢，太冷酷无情了\n人与自然的关系纯粹是自然界的生物演变过程❌2025-17A\n事物运动的规律是纯粹偶然因素作用的结果❌2026-2B"
+    },
+    {
+      "id": "m026",
+      "no": 26,
+      "title": "唯一",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 窄化词 › 唯一",
+      "text": "哦～哦～哦～你就是我的唯一✅\n实践是检验真理的唯一标准✅\n对未来社会可以预见的是劳动成为生活的唯一需要❌2026-4C\n劳动成为生活的第一需要\n公正司法是社会公正的唯一标准❌2018-14A\n权利行使的方式具有唯一性❌2020-31B\n权利行使的方式可分为直接行使和间接行使\n理性是衡量一切的唯一尺度❌2026-3B\n这句话把理性当成最高裁判标准，强调理性至上，实践才是检验认识真理性的唯一标准"
+    },
+    {
+      "id": "m027",
+      "no": 27,
+      "title": "一元",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 窄化词 › 一元",
+      "text": "真理的客观性决定了真理的一元性✅\n以下是两种错误说法：\n价值的多维性决定了真理的一元性❌\n思维的非至上性使得真理具有一元性❌\n一元其实大部分情况都多少沾点问题，下面是一些具体例子，方便大家体会：\n坚持系统观念要注重事物的一元性❌\n系统观念强调多元、联系、整体，不是一元性\n坚持党作为最高政治领导力量，要求坚持党的一元化领导，统一全党的思想意志❌\n坚持党的全面领导并不是坚持党的一元化领导\n金融寡头操纵、控制社会的主要方式包含通过新闻媒体实现国民思想意识的一元化❌2011-18D\n金融寡头当然想把国民思想一元化，但这只有尤里和太阳能做到，恩情还不完✋✋"
+    },
+    {
+      "id": "m028",
+      "no": 28,
+      "title": "一种，一套，一条",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 窄化词 › 一种，一套，一条",
+      "text": "马克思主义是现成方案/一套标准/有四海皆准模式❌\n我们要推进马克思主义中国化时代化\n探索社会主义发展道路，必须坚持“一种模式”和“一条道路”❌\n一种模式、一条道路、统一模板、照搬他国模式这些都是错误说法，社会主义发展道路具有多样性，反对单一模式、一条道路。“一种模式”是苏联模式的教条错误观点"
+    },
+    {
+      "id": "m029",
+      "no": 29,
+      "title": "无差别",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 窄化词 › 无差别",
+      "text": "对未来社会可以预见的是每个人获得无差别的全面的发展2026-4D❌"
+    },
+    {
+      "id": "m030",
+      "no": 30,
+      "title": "只，只能，只是，只有",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 窄化词 › 只，只能，只是，只有",
+      "text": "只能靠经济力量去实现社会主义❌文1998-6C\n社会主义革命只能在经济发达的国家发生和取得胜利❌文1998-6A\n经济危机的破坏作用只局限于发达资本主义国家❌2014-20D\n价值规律只是资本主义社会特有的经济规律❌\n在我国，我们也要遵循价值规律\n权利行使的方式只能是直接的❌\n权利行使的方式分为直接行使和间接行使\n法律法规只能落后于新技术发展❌2021-3A\n法律法规有时滞后，有时超前\n人只能认识外界物体作用于感官形成的感觉❌2003-3A\n人类能从看得见的现象，推出看不见的本质✅\n比如你看到苹果落地（感官感觉），不只是停留在“苹果掉下来”这个感觉，还能思考、总结出万有引力（理性认识，事物本质）这句话的意思：人只能拿到“苹果掉了”这种感官感受，没法再往下挖到背后规律，这显然不对\n人的价值只体现在特定的场合和行为中❌2004-3A\n人的价值体现在人的全部社会实践活动中\n只有正确的社会意识才能影响社会发展❌文2000-3C\n唯物辩证法认为事物变化发展只有间断性，没有连续性理1997-11C❌\n世界上一切事物只有可能性，没有不可能性❌2005-2C\n世界上只有尚未认识之物，没有不可认识之物✅2021-17D\n人类只能适应自然环境变化而不能改变自然环境❌2021-18C\n人是自然的一部分，人的发展只能适应自然的变化❌2022-2C\n资产阶级政府只代表资产阶级利益❌理1995-14C\n资产阶级政府本质上代表资产阶级的根本利益，但不是说只代表资产阶级利益为了维护统治、缓和阶级矛盾，它会采取一些政策，在一定程度上兼顾普通民众的部分诉求，施舍一些福利\n不是说资产阶级政府真心为人民，只是为了维持统治，被动让步一点点局部利益\n世界上一切事物所具有的特定意义只是经验外化于对象的意义❌2024-18B\n经验外化=主观经验赋予事物意义，事物本身没有客观意义，经典的错误比如大观本身就有意义，不是你的经验投射到大观上大观才有意义的\n矛盾的一方只有克服另一方才能达到统一❌2003-16D\n矛盾对立面的统一（矛盾解决形式）分4类：1. 一方克服另一方（比如革命推翻旧制度，这只是其中一种）2. 矛盾双方同归于尽，产生新事物（奴隶和奴隶主矛盾，一起消亡，进入封建社会）3. 矛盾双方融合成新事物（城乡差别、脑力体力差别，慢慢融合）4. 矛盾双方共存，维持平衡（比如生态系统里捕食者和被捕食者，长期共存）这句话错在“只有”，把多种解决方式压缩成仅一种。\n历史规律只有通过人的有目的、有意识的活动才能实现"
+    },
+    {
+      "id": "m031",
+      "no": 31,
+      "title": "叠加词➕",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 叠加词➕",
+      "text": "看到“总和”相关词，优先警惕「简单相加、机械拼凑」的错误理解\n唯物辩证法认为，整体和部分的关系是整体是部分之和❌理1995-12B\n整体等于各部分的总和❌理2001-17A\n集体主义强调，集体利益是个人所有利益的总和❌2025-31C\n但是总和不是绝对错的，比如下面这句马克思的原话，知识点手册亦有记载人的本质是一切社会关系的总和✅2009-4C\n有时选项不明着说总和，比如下面的这句话，联合和总和都是加和的意思，所以希望同学们灵活变通，看到“和”就要敏感思维的本质在于把意识的因素联合为一个统一体❌2026-3\n这句话把思维简单当成拼凑、组合，思维是在实践基础上对客观事物的能动反映，不是单纯把意识要素拼在一起"
+    },
+    {
+      "id": "m032",
+      "no": 32,
+      "title": "形而上学词",
+      "group": "墓碑词",
+      "path": "墓碑词 › 简单化词 › 叠加词➕",
+      "text": "【线性、机械、直观、一成不变】都是用孤立片面的方式看待事物的形而上学思维，绝大多数情况是错的\n事物的发展总是呈现出线性上升的态势❌2015-17C\n客观事物的复杂性决定了认识是一个线性发展的过程❌\n由于客观事物具有复杂性，认识世界需要一个过程，这是一个反复循环、螺旋式上升的过程，而非线性发展，认识会在实践中不断深化和拓展，并非单向递进\n社会主义作为新生事物，其成长必然是一帆风顺、线性上升的趋势❌\n社会主义作为新生事物，其成长不会是一帆风顺的，必定要经历螺旋式上升的发展过程\n要对事物本来面目做直观反映❌2011-17D\n认识是对客观世界的直观反映❌\n认识是对客观世界的能动反映\n物质世界是外在于人类的、直观的、机械的、自在的对象❌2026-17C\n法律义务是一成不变的❌2023-31B\n科学社会主义绝不是一成不变的教条✅2019-21C"
+    },
+    {
+      "id": "m033",
+      "no": 33,
+      "title": "时态表示词",
+      "group": "墓碑词",
+      "path": "",
+      "text": "1.主要考完成时相关\n即将某件正在进行的事情说成已经完成或者结束标志词：已经，实现了，完成了\n正在进行时才是很正确的说法\n比方说有人问你复习的怎么样了，你最好不要说复习好了，要说我正在复习，正在提升问你复习的好不好，不能说好，要说稳中向好\n2.某件事早已开始，但是选项说很靠后才开始\n比如：甲午战争中国战败，中国开始陷入“边疆危机”❌\n中国在中日甲午战争前已经陷入“边疆危机”。19世纪70至80年代，列强从侵占中国周边邻国发展到蚕食中国边疆地区，使中国陷入“边疆危机”\n3.考察早期思想：一开始就\n4.共同富裕：不是同时，同步"
+    },
+    {
+      "id": "m034",
+      "no": 34,
+      "title": "已经，实现了，完成了",
+      "group": "墓碑词",
+      "path": "墓碑词 › 时态表示词 › 已经，实现了，完成了",
+      "text": "人类已经完全掌握了历史发展的内在规律❌2021-2D\n已经完全这个词太糟糕了，我们再举一个例子：我已经完全吃透了考研数学❌\n数学学了十年的人都不能完全吃透，也许命题老头可以吧\n我国防范经济风险和外部冲击的能力已经形成❌2018-26B\n我国防范经济风险、抵御外部冲击的能力持续增强，正在不断提升/正在形成✅\n我国经济发展新动能的持续壮大表明现代化经济体系已经形成❌2021-23D\n联合国大会的召开表明全球南北对话的僵局已经破解❌2024-16A\n已转向，实现了=已经完成转变✅\n我国对外直接投资已经完全转向高端❌2018-26D\n我国对外直接投资还没有完全转向高端\n中俄两国互办“国家年”活动是两国最高领导人做出的一项重大政治决定两国的合作重点已转向文化领域❌2007-16A\n两国合作是多方面的，文化只是一小方面，不可能办了一个活动就把合作的重点转向文化这个小切口\n我国经济已经实现了由高速增长向高质量发展转变❌2022-23A\n我国经济正处于由高速增长向高质量发展转变的过程中\n墓碑词 › 时态表示词\n我国载人航天技术已经完全成熟❌2012-15A\n我国实现了由航天大国向航天强国的转变❌2012-15B\n我国正从航天大国加快向航天强国迈进，航天强国属于正在建设的目标，尚未完全实现✅\n二十大原文：“加快建设航天强国”属于正在进行时\n我国已经满足了人民“从有到优”的需求❌2020-22B\n你先问问自己有没有从有到优\n土地的集体所有权性质已经发生变化❌2015-23B\n土地的集体所有权意味着土地归集体所有，在我国土地是归集体的，个人只有有限期使用权，这个不会变！\n是土地私有制：土地永久私有，可以世代继承、美国自由买卖，地契写谁，土地所有权就归谁。\n数字经济的快速发展充分表明数据已成为新的生产要素2024-26A\n自然界已经成为人类社会的一部分❌\n分为自在自然（还没被人类实践改造的大自然）和人化自然（被人改造过的）自然界范围比人类社会大很多，不是整个自然界都变成人类社会的一部分。\n只有进入人的实践活动、被改造的那部分自然界，才和人类社会关联。\n毛泽东实现了马克思主义同中国实际的第二次结合❌\n详情见知识手册马克思主义中国化专题\n我国完成了全球可持续发展的最终目标❌\n我国并没有完成全球可持续发展的最终目标"
+    },
+    {
+      "id": "m035",
+      "no": 35,
+      "title": "一开始就",
+      "group": "墓碑词",
+      "path": "墓碑词 › 时态表示词 › 一开始就",
+      "text": "中国早期的马克思主义者已在实际上初步形成了马克思主义应当与中国具体实际相结合的思想✅\n中国早期的马克思主义者明确提出了马克思主义与中国实际相结合的命题❌2020-28D\n中国早期的马克思主义者从一开始就坚持了马克思主义中国化的革命原则和正确方向❌\n总结：早期有初步结合意识，无“马克思主义中国化”明确提法，六六马中化\n中国共产党从一开始就是一个以马克思列宁主义理论为基础的党✅2025-27A\n中国共产党从一开始就是一个重视与其他党派或政治力量合作的党❌2025-27C\n中国共产党所领导的改革开放从一开始就具有明确的社会主义方向✅\n改革开放从一开始就具有明确的社会主义方向，不是改旗易帜走资本主义道路"
+    },
+    {
+      "id": "m036",
+      "no": 36,
+      "title": "同时，同步",
+      "group": "墓碑词",
+      "path": "墓碑词 › 时态表示词 › 同时，同步",
+      "text": "共同富裕是先富带动后富，不是同时，也不是同步\n全体人民共同富裕同步实现❌2022-5D\n准确把握各地区在国家发展大局中的战略定位有利于同步实现共同富裕，推动我国发展迈上新台阶❌2024-25D"
+    },
+    {
+      "id": "m037",
+      "no": 37,
+      "title": "夸张词⭐️⭐️⭐️",
+      "group": "墓碑词",
+      "path": "",
+      "text": "即程度出错，夸大作用\n将某事/某物/某人的作用夸大， 也就是把本不属于他的地位强加到其身上比如某件事彻底解决了顽固性的问题或结束了不好的事情，又或是把一个不重要的东西说成根本，抬高成主体地位等等\n这里用一组生动活泼的例子来让大家体会夸张的判定\n考研名师说我可以提高数学的全国平均分✅\n[[IMG:0]]\n嘉豪说今年的全国考研数学平均分一定会提高，因为我❌\n[[IMG:1]]\n可以办到，不算夸张，没毛，所以是对的豪情在天了，闹麻了，极大夸张了自己的作用\n以下是具体考法：",
+      "images": [
+        "data:image/jpeg;base64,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",
+        "data:image/jpeg;base64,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348KFNBHHemkNCcOsWWxFjq0cuyTY0bA7vhxhueR6rtNZ0+9fdSEM9eOOCVs7w+NxLnsOWgHPAz16lUs/Y+zJBGPtGOVz7AtWorNfvIpZuckDILRzjHwHxyFz2VrmnoFemYZ4hXBYO/a1pdznOGucMc+/orlV2iUptPpGvKKjWhxLG1IDEwA/Ak85yrFAREQEREBERAREQERYQYe9rGOe9wa1oySTgALIcHNBaQQeQQuH1uF8epzVGvtPqOiBc51uaTc5xcHMLRIMADH1XnRYHP1GvSL7TKbYjhzbc0Wwt2hrQDIc5Gfog7tFhZQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAWD0WUQcRJodyxNdlgqQhztTlfIZWMa+SLYA3a5zHcbvh6FR49LuRapVgl07L234Zo5Y4GERxAHfulaxo6+mM8hd+sIKPX7VmCxXa2exVquY8umrwd67vBja0jBwDyenOMZCs9NksS6ZWkuxiOy6JplYP0XY5CkrKAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICKgk7TxCW02LTNRnjqyOikljiZsBb15LhwjO08RfVEumajDHakZHHNJEzZl33eQ48FBfooNrUBVv1a8sEuyyS1szW5a1/o12ORkZwenGFjRdRGq6TBebE6JswJDXHJABI/6ZQT0VXrGuVdIbutR2XDbuJhrueAM45IGBz7lRpO0bYpXNm0+2zbW8S5hYDI1u/YfKCeg83Bzj0ygvUWuvPFZrxzwSNkikaHMe05DgehC2ICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICwsrCD53aa2Wnq1WG3abftX7UVarXl2iUkgbnjH3Rnk+gXqJrIq2n1pLN3xlXUakU9WzNvEeHcOZwMtOOD+HUFdDH2X2WrU7dXvxGxO+bbA9rGt3HOOQfZJezBksVZXavqEvcTxzbJnte1205APAQau1en6PDStalbosntvaGRDLt0shG1jQAepOFzN3QINL7OWqs+lNZZrwRdxeic4teSWtOeeHhxJx0IPHqu6Ojxy62NStTSTuiGK0T8bIOMEtHq4+55xwFov6E/ULRNrVLbqZkbJ4QBjWHaQQCQ3djIB6oKP8AKD3fgZxt1V8hYziu54gA3jryG5/16KvuwOp61Sknbq7bVqvNFDVGoF8r3BzC3zNJ2tI3Z5wMZXY6xpL9VDIn3ZYqmQZYWMb+cw4OGXEZHT0Uax2YpOa+Ws+WC+ZRM27u7yVrhnHLs5bgkbemCgl6O1tLRWCxbbIYWnvpTMXta4feG5xzgHI56YUqleq34TLSsRzxg4LmOzg+xUBuhRN7OnShM8hwJdMQC5zy7eXEdDl3OOnot+mUJq1izatzsms2S3eY4+7aA0YGBknPJ5J/ggsUREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBFhxDWkk4A5JWmpahuQ97XfuZnGcEfxQb0REBFhEGUREBEUW3fr08d852SC7DWl2APU46BBKRQftSD9nY/y7/5KTBPHYiEsLw5h9UG1ERARFq8RCbBg7xvehu7ZnnHug2oiICItcs0UIBlkYwH1c4BBsRaY7VeV22OeJ7vZrwStyAiIgIiICIiAiIgIiICIiAi8GWMSiIvaJCMhueSPkvaAiIgIiICIiAiIgLCyiClFq1qJFdjY4Ip4y7fuLnBmcHjGMrY2O3Q8VJFHXdCXbxukIIaGgY6ewUen4ipPFvpTuEULoiWAEE7s5HPTClWpZ7sDq0dSeLvfK58mAGt9fX2QT4ZO+rRyhpbvYHAH0yFAj8THeij8S6aRzC6dpA2t44I9uf9MqyAw0AcAdFCq0pq7yfFF4c4ufmMZcfiUGgPsV7IHiHTubE587Tja3jjHHHOePZeYZbEZqPM7pDZic5wfgNDtu4Y9h6KTWoywZDrPeMcSZA6MZeT7lYj0wDa2aZ0scbDHG0gDAIwckdTjhBG0uzLLYiBmlfvhL5BK3A3ZH3OOR16cdFcqDXouilifLO6UQtLIwWgYBx1x1PCnICo9be1k0+9wbupPDcnGTuHAV4vD42SACRjXY6bhlB4M8LImOfKxrXDhxcAComnyRm/dZC9r4y5sgLTkAkYI/0z+KjSUHjUo444B4QSCbPG1hwQ4AfHIP1VvHGyMYjY1o9mjCD2iIgh2LMnfitVa102NznO+7GPc+5PoFoGnNkfLJNYMkztuHsAaYyM4x9UbprpLdiSzKXRSP3CJpIBGABuPU9OnReRpIbcl2FsVSVrd0UYwXEZ4J9ufxQStOsPsQu3lrix5YJGfdkx6hS15Y1rGhrQGtAwABgAL0gwq7ToYrMTrU7GyTSPcCXjO0AkbR7YwrJQZ6Tg6WWnO+CV4yQ3Ba4+5B9fkg2zUqssZa+FgHuGgEfEH0XnS5Xz6bDJKdzi3l363OM/j1WhlOzaizfnc0OHmgiOG49iep+KsGtaxoa0ANAwAPQIPSIiAiIgIiICIiAiIgIiIK6Tuvt2LNN7pe6OLHo0eysVFdDZOoslbOBWDCHRbep98qUgIiICIiAiIgIiICIiDCIiDKIiAiIgIiICIiDCyiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiD/2Q=="
+      ]
+    },
+    {
+      "id": "m038",
+      "no": 38,
+      "title": "显性考察",
+      "group": "墓碑词",
+      "path": "",
+      "text": "有明显的墓碑词，比如根本，决定，取决于，取代，代替，主导，主体，主要，主线，解决了，破解了，全面，完整盯住目标，核对是否有夸大作用"
+    },
+    {
+      "id": "m039",
+      "no": 39,
+      "title": "根本",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 显性考察 › 根本",
+      "text": "根本一定是最最最最最重要的那一个，最本质的那一个给大家举一个最通俗易懂的例子，细品下面的三句话：\n墓碑词 › 夸张词\n墓碑词 › 夸张词 › 显性考察\n宇爹是你考研成功的根本因素❌\n小宇是你考研成功的重要因素✅\n你自己的努力是你考研成功的根本因素✅\n以下是大量的科学素材，大家可以阅读一遍，所有人感受：\n科技革命已成为推动社会历史进步的根本动力❌\n人民群众始终是推动社会历史进步的根本动力\n人的物质欲望是社会发展的根本动力❌2006-4D\n社会基本矛盾才是社会发展的根本动力\n偶然因素是决定事物发展趋势的根本性因素❌2024-2A\n法律法规归根到底是新技术发展的内在动力❌2021-3D\n人的经验是判断是非得失的根本尺度❌2006-3A\n法律信仰是法律制定和执行的根本依据❌2011-31D\n爱国主义是个人成功的根本保障❌2015-13C\n中国高铁走出国门、走向世界表明我国传统产业结构调整得到根本性改变❌2016-22A\n我国数字经济健康发展有利于推动化解发展中的根本制约因素❌2022-22C\n社会和谐是中国特色社会主义的根本任务和根本原则❌\n2007-14AB\n实现共同富裕是社会主义的根本目标和根本原则✅\n文2000-22AB\n坚定政治立场是党的根本宗旨❌2018-25A\n党的根本宗旨是全心全意为人民服务✅\n真题复现：延安精神所体现的党的宗旨是全心全意为人民服务✅2023-11A\n科技革命是摆脱社会危机的根本出路❌2010-18A\n科学技术是社会形态更替的根本标志❌2010-18B\n生产方式是社会形态更替的根本标志✅\n资本有机构成的提高实际上是一个社会增长财富和消除贫困的根本途径❌2017-20A\n资本有机构成提高有利于一个社会增长财富，但并不必然会消除贫困，更不可能是消除贫困的根本途径，反而可能导致并加速资本主义社会的两极分化\n当代资本主义社会劳动方式的转变，表明资本主义生产资料所有制性质正在发生根本的转变❌2025-21A\n中俄两国互办“国家年”活动表明中俄战略协作伙伴关系的内涵已发生根本变化❌2007-16B\n经济危机的发生根本上在于资本主义的基本矛盾✅2016-19A\n运动是物质的根本属性✅文1996-1A"
+    },
+    {
+      "id": "m040",
+      "no": 40,
+      "title": "决定，取决于",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 显性考察 › 决定，取决于",
+      "text": "真题重要考点：自然地理环境/科学技术/人口因素只能是重要影响因素，不是决定因素\n自然地理环境已成为人类社会发展的根本决定力量❌2010-3C\n自然环境对人类发展具有决定性作用❌2021-18B\n地理环境在文明形态的形成发展中起着决定性的作用❌2026-21D\n人类社会活动的规律由生物进化的规律所决定❌2025-17B\n文化是人类社会发展的决定力量❌2020-19C\n精神文化条件对于人民群众创造历史的活动有着首要的、决定性的影响❌\n经济条件对于人民群众创造历史的活动有着首要的、决定性的影响\n科学技术是历史变革中的唯一决定性力量❌2009-19B\n爱国主义是个人成功的决定性因素❌2015-13D\n事物运动的规律取决于外在因素作用的大小❌2026-2A\n事物运动的规律取决于物质形态变化的概率❌2026-2C\n人们的意识取决于词语含义的改变❌2010-17B\n词语含义的改变反映了人们意识的变化，只是人们意识变化的表现\n个人价值的实现取决于他人的认可❌2019-14B\n人的才能取决于人的主观努力的程度❌理2002-2C\n人的价值的大小取决于对社会的贡献✅2006-20B\n客体的价值及价值大小，取决于客体的属性及满足主体需要的程度✅2024-18D\n比如客体就是我的一页纸，主体是你，一页纸的价值取决于一页纸本身的质量以及你需要一页纸的程度，绝对没毛"
+    },
+    {
+      "id": "m041",
+      "no": 41,
+      "title": "取代，代替",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 显性考察 › 取代，代替",
+      "text": "一个东西再牛逼发展的再好也不可能彻底取代原有的比如我的大观确实很好用，但是我能取代张宇吗？显然不能比如取代/替代，不能说我的作用大，就说我已经取代了张宇，这是夸大了我的作用，我只是你考研最强的辅助系\n人生社会价值可以代替自我价值❌2019-14C\n人工智能能够取代人类对物质世界的认识❌2022-18B\n智能机器可以取代或超越人类智能❌\n区域集团内部的南北关系已经取代全球性南北关系❌文2001-25D\n数字经济已取代实体经济❌2024-26C\n国际调解院为发展中国家提供了替代国际法院的新选项\n国际调解院面向所有国家✅\n（非仅发展中国家）\n是与现有国际诉讼或仲裁机构相互补充✅\n（并非替代）"
+    },
+    {
+      "id": "m042",
+      "no": 42,
+      "title": "主导，主体，主要，主线",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 显性考察 › 主导，主体，主要，主线",
+      "text": "真题干扰项常把次要事物抬高，偷换主体，喧宾夺主，看到【主导/主体/主要/主线】要核对主！体！是否正确\n非理性因素在认识活动中起主导作用❌\n理性因素在认识活动中起主导作用✅\n保障人民基本文化权益的主要途径是发展公益性事业，建立政府主导的公共文化体系✅2010-8C\n非公有经济在国民经济中起主导作用❌理2002-26B\n在国民经济中起主导作用的是国有经济\n民营经济已成为控制国民经济命脉的主导力量❌2019-23D\n民营经济的迅速发展充分说明非公有制经济在国民经济中的主导作用不断强化❌2025-23C\n非公有经济在所有制结构中占主体地位❌理2002-26A❌\n公有制经济占主体地位\n“全球南方”国家在国际组织中的话语权和影响力占据了主导地位❌2024-16B\n南方国家代入朝鲜，显然不对\n大国主导是维护国际秩序的根本保障❌\n所有会员国主权平等\n…某个国家是决定性力量/主导力量❌\n…某个国家是重要力量\n中俄两国互办“国家年”活动表明“国家年”活动将成为中俄双边长期交往的主线❌2007-16C\n主线应该其实他更重要的国家事务，而不是这一个活动2026-21A\n文明之间的沟通交流主要是通过河流完成的❌\n河流是早期文明交流的有利条件，但不是主要途径。文明交流主要靠商贸往来、人口迁徙、战争、文化传播等。\n河流也属于地理环境，地理环境不可能成为主要的因素\n中华传统美德的“创造性转化、创新性发展”体现为形成以中国传统文化为主体的道德体系❌2024-30D\n道德体系的主体是社会主义道德，批判性吸收传统文化，主体错误，且题干是创新，如果以传统文化为主体就是“尊孔复古”，明显不对\n现阶段，我国确立的是按劳分配为主体、多种分配方式并存的分配制度✅\n理2000-24题干\n我国的基本经济制度是公有制为主体、多种所有制经济共同发展✅2004-30A\n这个选项是1997十五大对基本经济制度的描述，2019十九届四中对基本经济制度的描述扩充为“公有制为主体、多种所有制经济共同发展；按劳分配为主体、多种分配方式并存；社会主义市场经济体制”"
+    },
+    {
+      "id": "m043",
+      "no": 43,
+      "title": "解决了，破解了",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 显性考察 › 解决了，破解了",
+      "text": "会议破解了南北对话的僵局❌2018-33A\n会议只是推动交流的平台，不能直接“破解僵局”，开了个会不可能起到这么大的作用，夸大了会议的作用，我是来开会的…"
+    },
+    {
+      "id": "m044",
+      "no": 44,
+      "title": "全面",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 显性考察 › 全面",
+      "text": "毛泽东全面清除了马克思主义中国化认识上的各种障碍2023-22D\n“各种障碍”=所有障碍，马克思主义中国化是一个持续不断的过程，思想认识上的障碍不会一次性、全部清除干净，之后还会不断出现新的认识问题，需要持续解放思想，开动脑筋\n十一届三中全会开始了在思想、政治、组织等领域的全面拨乱反正✅2017-29"
+    },
+    {
+      "id": "m045",
+      "no": 45,
+      "title": "完整",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 显性考察 › 完整",
+      "text": "历史事件往往可以完整重复和再现❌2023-1D\n夸大复刻程度，历史条件不会完全一样，历史事件不可能原样完整重现\n中华优秀传统文化的思想观念完整体现了马克思主义的立场、观点和方法❌2023-26C\n夸大匹配程度，二者本源不同，只是部分内容契合，不能说“完整”体现。"
+    },
+    {
+      "id": "m046",
+      "no": 46,
+      "title": "隐性考察⭐️⭐️⭐️",
+      "group": "墓碑词",
+      "path": "墓碑词 › 夸张词 › 隐性考察",
+      "text": "这种陷阱有时十分隐蔽，不含有明确的墓碑词，老头不明着让你感觉到夸张，但是会用某些名词来表示极其重要，比如引擎，支柱（擎天柱），区分度明显\nA对B极其重要，B离了A就不行\nA是B的引擎/支柱\n典例：宇爹是你整个考研的支柱❌\n改正：你自己才是你整个考研的支柱✅\n引擎/支柱不一定是错的，要衡量两者的地位关系，一定要匹配，足够重要才称得上引擎/支柱，以下是一些真题中出现过的两种考法：\n先说错误的情况：文化产业已经成为国家经济的支柱性产业❌2012-24C\n错因：文化是个小切口，不可能成为支柱，夸大了文化产业的作用\n中国国际进口博览会已成为世界经济增长的引擎❌2023-24A\n改正：中国已成为世界经济增长的引擎✅\n一个小小的进博会怎么会成世界增长的引擎呢？中国才称得上世界的引擎在2024年真题题干中亦有记载：我国是全球经济增长最大引擎✅\n只要没有太夸张，引擎也可以是对的，比如真题很爱考查数字经济在我国经济中的地位，现在的AI时代，数字经济当然是举足轻重的地位，也称得上我国经济的引擎，比如：\n数字经济增加值规模达35.8万亿元，占GDP比重达36.2%，数字经济已成为我国经济高质量发展的新引擎✅2021-23A\n数字经济的快速发展充分表明数字经济是稳增长促转型的重要引擎✅\n2024-23题干2024-26D"
+    },
+    {
+      "id": "m047",
+      "no": 47,
+      "title": "否定词🙅‍♂️",
+      "group": "墓碑词",
+      "path": "",
+      "text": "老头常常会把有说成不再有/没有，可能说成不可能，包含说成不包含来命制干扰项，经典反驳型人格，所以同学们以后遇到不/没有要静下心来结合知识点/常识判断正误，以下是具体考法："
+    },
+    {
+      "id": "m048",
+      "no": 48,
+      "title": "不再，不包含，不可能",
+      "group": "墓碑词",
+      "path": "墓碑词 › 否定词🙅‍♂️ › 不再，不包含，不可能",
+      "text": "虚拟现实技术所构造的虚拟环境说明物理世界不再具有客观实在性❌2019-17C\n国家对社会经济活动实行间接调控，行政手段不再成为调节手段❌文1995-14D\n行政手段不再是主要手段，并不表示必要时完全不能使用\n1948年中国共产党制定了土地改革总路线，其中包括没收地主土地，不再对地主分配土地❌2006-26C\n土地改革的目的是消灭封建剥削制度，即消灭封建地主阶级，而不是消灭地主个人。因此，对地主必须分给和农民同样的土地财产，把它们改造成为自食其力的劳动者，而不是不再对地主分配土地也是人，一点土地都没有怎么生存？地主\n随着利润转化为平均利润，生产价格的变动不再以价值的变动为基础❌\n理2002-21E\n垄断组织操纵价格带来的结果是整个社会商品的价值不再由生产它们的社会必要劳动时间决定❌\n整个社会商品的价值仍然是由生产它们的社会必要劳动时间决定的\n人的价值不包含个人的价值选择和目标设计等主观方面2006-20A❌\n经济文化落后的国家不可能跨越一种或多种社会形态错误社会形态的更替可以跨越向前发展，也可以停滞、反复、正确倒退"
+    },
+    {
+      "id": "m049",
+      "no": 49,
+      "title": "没有",
+      "group": "墓碑词",
+      "path": "墓碑词 › 否定词🙅‍♂️ › 没有",
+      "text": "观念的东西和物质的东西没有本质上的区别❌文1999-2C\n人的才能与人的先天生理素质没有关联❌理2002-2A\n世界上只有变，没有不变❌2006-1B\n文化和文明是没有区别的❌2006-19A\n法律信仰与宗教信仰没有本质的区别❌2011-31C\n墓碑词 › 否定词🙅‍♂️\n科学社会主义与资本主义生产方式没有必然的联系❌2019-21B\n马克思正是研究资本主义的毛病，才诞生了科学社会主义，两者之间怎么可能没有联系呢？\n评价客体没有自身固有的本质和特性❌2023-18A\n各种信念没有科学与非科学之分❌2017-13D\n理论对实践的指导作用没有正确与错误之分❌2015-1C\n评价没有正确与错误、善与恶的区别❌2023-18C\n评价结果有正确与错误之分，价值评价有科学与非科学之分\n我们评价“改革开放好不好”\n· 【价值评价】：这个判断、评价的过程· 【评价结果】：改革开放是好的（这个结论）\n中国人民走上社会主义道路的原因是在历史进程中没有多种道路可供人们选择❌文2002-17B\n不同文明凝聚着不同民族的智慧和贡献，没有高低优劣之分✅2022-26C"
+    },
+    {
+      "id": "m050",
+      "no": 50,
+      "title": "比较词",
+      "group": "墓碑词",
+      "path": "墓碑词 › 比较词",
+      "text": "比比安慕希，盲目拉踩一般情况下是不对的，考研政治中一般不会明着把两个东西做对比，非要比出个好坏，这是我们的格局，除非真的有明显的优劣才可以比墓碑词：比，高于…\n不能比：感性认识高于理性认识❌2006-3C\n官方考试分析：感性认识和理性认识是认识过程中的两种形式和两个阶段，各有其认识功能，也不能说有什么高低上下之分\n直接经验比间接经验更重要❌\n2006-3B/2027徐十3-3B\n各种文明都具有独自的比其他文明更优越、更强大的文化基因❌\n中华民族的文化比其他民族的文化更优越❌\n比错了：电脑具有比人脑更高级的运动形式❌理1999-19A\n人脑是高级的意识、思维运动；电脑只是机械、物理运动，是对人脑的模拟，运动层次更低。\n由实践到认识的第一次飞跃比认识到实践的第二次飞跃更重要❌\n由认识到实践的第二次飞跃比实践到认识的第一次飞跃更重要\n比对了：中国式现代化是对西方式现代化理论和实践的重大超越✅\n邓小平原话“社会主义制度总比弱肉强食、损人利己的资本主义制度好得多”✅2024-19B2015-1D"
+    },
+    {
+      "id": "m051",
+      "no": 51,
+      "title": "一脉相承",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 有1️⃣吗（两者关系） › 一脉相承",
+      "text": "指同一思想体系前后接续、根基一致，只能用于同源同根的理论，也就是要有共同的祖先，不能混淆不同性质的学说\n中华优秀传统文化的思想观念和马克思主义理论一脉相承✅2023-26A❌\n马克思主义中国化时代化的理论成果是一脉相承又与时俱进的关系✅\n这是教材原文，也是老头的命题灵感源泉"
+    },
+    {
+      "id": "m052",
+      "no": 52,
+      "title": "一样，一致，惊人相似",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 有1️⃣吗（两者关系） › 一样，一致，惊人相似",
+      "text": "真题的干扰项会把两个不一样的东西说成一样，遇到“一样”要有意识的判断\n自发和自觉的辨析：自觉 = 带着目的、有意识、主动去做自发（盲目的）：没有意识、没有目标，自然而然发生，没人主导举例子：人去上班、搞改革开放，是自觉的活动✅\n天要下雨、刮风打雷，是自发/盲目的，没有想法✅\n社会发展过程与自然界演变过程一样都是自觉的❌2006-18B\n自然界演变是自发、无意识的；社会发展由人的自觉活动推动，二者本质不同，不能等同\n社会规律和自然规律一样都是作为一种盲目的无意识力量起作用❌2010-20A\n自然规律是盲目的无意识力量，社会规律通过人的有意识、有目的的活动才能实现\n历史规律和自然规律存在着惊人的相似性❌2021-2\n自然规律起作用是自发的，离开了人的活动也同样起作用;而历史规律起作用离不开人的有目的、有意识的活动的参与\n人们之所以能从历史中汲取经验教训，是由于历史的发展有着不以人的意志为转移的规律，发挥能动性就能认识和把握这些规律\n人脑的运动与电脑一样，归根到底是电子等物质粒子的运理1999-19C动❌\n尊重社会发展规律与尊重人民群众历史主体地位是一致的2003-17E"
+    },
+    {
+      "id": "m053",
+      "no": 53,
+      "title": "自发（自然）",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 有1️⃣吗（两者关系） › 自发（自然）",
+      "text": "适用自发：商品经济里的市场、价值规律相关复杂劳动转化为简单劳动是商品交换过程中市场机制自发实现的✅2020-3D\n绝大多数带“自发”的哲学、革命、意识、实践选项，基本都是错的原因：意识、观念、社会变革、价值实现，离不开人的自觉实践，不能自己自动发生\n社会意识是主体对社会生活的自发反映❌2022-20C\n社会主义革命能够在资本主义内部自发产生❌文1998-6D\n观念的东西可以自发地变为客观现实❌\n观念的东西必须通过实践才能变为客观现实\n人与自然是同一的，自然能够自发满足人的要求❌2022-2A\n事物的价值随着客体属性的自然显露而转化为社会价值2025-19D❌"
+    },
+    {
+      "id": "m054",
+      "no": 54,
+      "title": "马原中的直接",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 直接 › 马原中的直接",
+      "text": "2023-18B\n评价过程与评价主体有着直接的关系✅\n价值评价结果与价值评价主体有直接联系✅\n主体的需要、特点以及情感、兴趣和爱好等直接影响价值评价结果✅\n价值直接与主体相联系，始终以主体为中心✅\n人类认识水平的提高与实践条件的进步有着直接的关系✅2017-17C\n科学研究可以直接得出真理性认识❌\n做实验、搞研究只是拿到材料，还要思考、提炼、反复验证，才能得到真理，不是一做研究就直接拿到真理\n文化作为一种特殊的精神力量能直接转化为物质成果❌\n文化作为一种精神力量，需要通过社会实践这一中介才能转化为物质力量"
+    },
+    {
+      "id": "m055",
+      "no": 55,
+      "title": "简化因果关系",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 直接 › 简化因果关系",
+      "text": "核心套路：直接原因：必须是离结果最近、直接触发事件的那个因✅\n坑选项：间接影响因素 + “直接导致/直接引发” →❌\n素（一般是矛盾内部、近因）\n强行捆绑因果，简化歪曲因果，大多是错项\n小王天天不学习，偶尔看某博主，某博主直接导致了小王考不上❌2014-20B\n经济危机通常由国家间的贸易失衡直接引发❌2016-17D\n社会的绝对的消费能力导致了经济危机的发生❌\n资本主义经济危机爆发的根本原因是资本主义的基本矛盾，经济危机是由资本主义的基本矛盾导致的\n发展中国家的贫困直接导致了禽流感这一全球问题❌2006-33B"
+    },
+    {
+      "id": "m056",
+      "no": 56,
+      "title": "张冠李戴",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 直接 › 张冠李戴",
+      "text": "某件事本来不是A直接做的，却硬说是A直接干的，主体和行为对应错误\n我直接提高了全国考研政治平均分❌\n肖老直接提高了全国考研政治平均分✅\n孙中山直接发起并在前线领导了护国运动蔡锷等在云南组织 “护国军”，发起了护国运动❌\n孙中山在这场运动中是 “精神领袖” 和 “旗手”的重要角色✅"
+    },
+    {
+      "id": "m057",
+      "no": 57,
+      "title": "民主相关",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 直接 › 民主相关",
+      "text": "基层群众自治制度有利于人民在基层广泛、直接、有效行使民主权利✅\n提高基层人大代表比例，有利于推动人民群众最关心、最直2015-24A接、最现实问题的解决✅\n提高基层人大代表比例，有利于保证人民群众直接参加国家2015-24C管理❌\n发展基层民主为基层群众直接参与国家事务的管理提供了更2012-23C多机会❌\n人民代表大会制度能使广大人民在国家政治生活中直接行使2008-30D民主权利❌\n总结：人民在基层当然可以直接行使权利国家事务不能直接参与"
+    },
+    {
+      "id": "m058",
+      "no": 58,
+      "title": "政府对经济的宏观调控",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 直接 › 政府对经济的宏观调控",
+      "text": "有为政府，是指政府在科学的宏观调控和有效的政府治理方2026-23B面能够直接干预各领域经济活动❌\n国家对社会经济活动实行间接调控，对企业生产经营活动不文1995-14C再直接干预✅\n总结：直接干预❌\n直接干预各领域经济活动意味着政府替代企业做决策，这会导致市场信号扭曲、资源配置效率低下，不符合社会主义市场经济改革方向，政府是通过无形的大手间接调控的"
+    },
+    {
+      "id": "m059",
+      "no": 59,
+      "title": "💰有关",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 直接 › 💰有关",
+      "text": "人民币国际化进一步畅通了人民币跨境循环，不断提高跨境贸易和直接投资的便利性✅\n农业仍然是国民经济的基础，这是因为农业的状况直接关系文1996-14D到人民生活的改善和社会的稳定✅\n打造共建共治共享的社会治理格局是改善民生、实现发展成果由人民共享最重要最直接的方式❌\n才是最直接的，分蛋糕\n收入分配咯"
+    },
+    {
+      "id": "m060",
+      "no": 60,
+      "title": "其他",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 直接 › 其他",
+      "text": "科学社会主义基本原则其理论逻辑严密且具有普适性，能够直接应用于不同国家的社会主义实践❌\n要与具体实际相结合，不能直接套用2015-13B\n爱国主义是个人实现人生价值的直接条件❌"
+    },
+    {
+      "id": "m061",
+      "no": 61,
+      "title": "具体，细致",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 用力过猛 › 具体，细致",
+      "text": "马克思主义揭示未来社会的一般特征，不对各种细节作具体描绘\n马克思、恩格斯在展望未来社会时，总是只限于指出未来社会发展的方向、原则和基本特征，而把具体情形留给后来的实践去回答，不作详尽的细节描绘（空想社会主义对未来社会作了详尽的细节描绘）\n列宁在展望未来社会时不对历史发展的各种细节作具体描绘✅2024-4D\n对未来社会可以预见的是生产力发展的具体方式❌2026-4A2016-21B\n科学社会主义对未来社会进行了细致的描绘❌\n逻辑与历史在各个具体环节上具有一致性❌2025-2C\n马克思科学论证了资本主义灭亡的具体途径和方式❌2012-20C"
+    },
+    {
+      "id": "m062",
+      "no": 62,
+      "title": "贬低词",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 用力过猛 › 贬低词",
+      "text": "“可有可无、无关紧要、无足轻重”=贬低作用，大概率错要素皆有价值，不会无关紧要\n偶然因素是事物发展中可有可无的影响因素❌2024-2B\n非公有制经济在经济发展中可有可无❌"
+    },
+    {
+      "id": "m063",
+      "no": 63,
+      "title": "唯人独有",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 唯人独有",
+      "text": "只有人有主观能动性\n只有人可以实践\n只有人具备自觉活动的能力\n只有人有社会属性\n人能动改造自然，自然能动补偿人的劳动❌2022-2D\n电脑和机器人也能进行某些实践活动❌\n理1999-19E\n机器人已经真正具备自立、自主、自觉的社会活动❌\n人工智能已经真正具备了一定的社会属性❌\n人工智能是人的意识能动性的一种特殊表现，可以延伸和拓展人类能力✅"
+    },
+    {
+      "id": "m064",
+      "no": 64,
+      "title": "唯心",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 唯心",
+      "text": "最经典的错误，将人的意识作用夸大，比如意识决定XX记住，以下这些唯心词，什么都决定不了观念，意识，感知，主观，心态，心理，愿望，意志，认识，情感…唯心词决定…/…取决于唯心词均是错的\n我思故我在❌2025-2A\n社会意识对社会存在具有决定作用❌文2000-3A\n社会心态的差异性决定社会生活的多样性❌2022-20D\n社会心理可以左右社会发展方向❌文2000-3B\n观念的重构可以直接改变客观事物的存在状态❌2024-17C\n科技发展是由主观意志决定的客观物质活动❌\n客体能否满足主体需要，是由人的主观愿望决定的❌\n客体能否满足主体需要，是由客体客观存在的性质、属性等决定\n事物之间的联系通常都是人们主观意志赋予的❌2026-18B\n联系是客观的，不是人的主观意志赋予比如你是我爹，我们是客观存在血缘关系，不是别人主观赋予的\n物质存在的客观性只有通过人们具体的感知而得以确证2026-17A❌\n自然物质的存在和功能依赖于人们对它的认识❌\n自然物质的存在是客观的，不依赖于人们对它的认识\n人的才能取决于人的主观努力的程度❌理2002-2C\n价值评价是主观的，取决于个人情感偏好❌\n将价值评价等同于个人情感，忽视了其客观基础\n实践水平的提高有赖于认识水平的提高❌2015-1B\n正确认识历史发展方向是社会历史存在和发展的前提❌\n认识在存在前，典型的唯心主义观点现实的人及其活动是社会历史存在和发展的前提"
+    },
+    {
+      "id": "m065",
+      "no": 65,
+      "title": "唯物史观",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 唯物史观",
+      "text": "局部的失败或挫折有可能会改变历史的基本趋势❌\n在社会进步发展过程中，有时会出现社会形态更替的反复甚至倒退现象，但不会改变历史前进的基本趋势\n人人创造历史❌2003-17A\n每一个人都是历史的创造者❌\n人人包括反动派，像讲解石这种反动派只破坏阻碍历史，不创造历史，最后只能玩海盗奇兵人民群众创造历史/人民群众是历史的创造者\n历史发展的一般进程拒斥个别发展阶段的特殊性❌2025-2D\n共性，特殊性\n一般规律个性\n共性寓于个性之中，二者并不相互排斥社会形态更替有一般顺序，但部分国家可以实现跨越，比如我国没有经历完整的资本主义社会阶段，直接进入社会主义，这就是历史进程中的特殊性\n人们在自己选定的条件下创造历史❌\n人们总是在既定条件下创造历史✅\n历史总是在循环往复中不断向前发展❌2021-2C"
+    },
+    {
+      "id": "m066",
+      "no": 66,
+      "title": "创造改变",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 创造改变",
+      "text": "规律在一定条件下可以改变❌\n正确认识、利用和创造规律❌\n规律是客观的，不能改变、创造、改造、消灭\n发挥主观能动性去创造联系❌\n联系是事物本身固有的，不能创造\n在实践中不断推翻以往的真理并建立新的真理❌\n真理不能被推翻，只能被不断的补充和发展，完善\n人可以根据事物的固有联系建立新的具体联系✅\n人不能凭空创造联系本身，只能基于事物固有的联系，搭建出新的具体联系"
+    },
+    {
+      "id": "m067",
+      "no": 67,
+      "title": "看似对却不对的说法",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 看似对却不对的说法",
+      "text": "新事物就是新出现的事物❌\n判断新事物不靠出现时间先后，要看是否符合发展规律。\n新冒出来的东西不一定是新事物，比如叮咚病毒是后来才出现，但不是新事物。\n只要充分发挥主观能动性，不可能就会转化为可能❌\n庸俗唯物主义，属于唯物主义❌\n小资产阶级，是资产阶级的一部分❌\n垄断会消除竞争、垄断使竞争趋于缓和❌\n意志自由是随心所欲❌"
+    },
+    {
+      "id": "m068",
+      "no": 68,
+      "title": "教条主义和本本主义",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 教条主义和本本主义",
+      "text": "普适性=无条件、无需结合实际直接套用，犯教条主义某理论具有普适性❌\n与普遍性辨析：普遍性：规律普遍存在、普遍起作用大观普适于所有人❌\n录大观在考研人中普遍存在✅\n用实践套理论＝本本主义\n应该是理论联系实际，不是实践迎合理论\n马克思主义的中国化就是使中国的每一实践都与马克❌\n思主义理论相符合\n马克思主义的中国化，使之在其每一表现中带着中国✅\n的特性—毛泽东"
+    },
+    {
+      "id": "m069",
+      "no": 69,
+      "title": "资本主义太坏了",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 资本主义太坏了",
+      "text": "在资本主义制度下，职工持股和参与决策使得劳动者成为资本家集团的重要力量❌2018-20C\n资本主义太坏了，在资本主义制度下，劳动者是被压榨的对象，不可能成为重要力量\n雇佣工人与资本家形成人身依附的关系❌\n资本家与雇佣工人的关系不是完全占有，也不是人身依附而是基于劳动者人身自由基础上的“平等”关系✅"
+    },
+    {
+      "id": "m070",
+      "no": 70,
+      "title": "自由",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 自由",
+      "text": "人类可以打破对自然界的依赖关系而获得绝对的自由❌\n只有充分发挥主观能动性，才能实现超越社会发展阶段的自由❌\n古代社会的人再发挥主观能动性，也造不出斐济，因为社会发展阶段没到，缺乏科技、工业基础自由不能“超越阶段”，必须基于当前的社会条件\n人对一定问题的判断越是自由，这个判断的内容所具有的必然性就越大✅\n恩格斯原话\n马克思指出：“人们自己创造自己的历史，但是他们并不是随心所欲地创造，并不是在他们自己选定的条件下创造，而是在直接碰到的、既定的、从过去承继下来的条件下创造"
+    },
+    {
+      "id": "m071",
+      "no": 71,
+      "title": "认识相关",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 认识相关",
+      "text": "认识是自己头脑里固有的❌\n里就有现成认识吗？显然不是生下来\n认识不是人脑自带的，认识来源于实践，人脑只是认识的器官，不会凭空产生认识\n意识的产生可以脱离人脑这一物质器官❌\n意识是人脑这样一种特殊物质的机能和属性，意识还能脱离那真是神人了\n认识可以超前于直接的实践✅\n认识先于人的实践经验❌\n人类的求知欲是认识的最终目的❌\n认识能力的提升是为了获得理性认识❌\n实践是认识的目的"
+    },
+    {
+      "id": "m072",
+      "no": 72,
+      "title": "生涩迷惑干扰项",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 生涩迷惑干扰项",
+      "text": "无产阶级政党是工人阶级全体成员的组织❌\n无产阶级政党是无产阶级的先锋队\n工会是工人阶级全体成员的组织\n马克思首次提出了劳动创造价值的观点❌\n在马克思之前，已经有人提出了劳动创造价值的观点\n整个物质世界的时空是客观的、有限的❌\n整个物质世界的时空是无限的\n事物经过否定之否定的过程向原来出发点回复❌\n否定之否定阶段仿佛是向原来出发点的“回复”，但这是在更高阶段的“回复”\n信息是独立于物质和意识的第三种存在状态❌2019-17A\n世界上的全部现象，都可以分为物质现象和精神现象，不存在独立于物质和意识的第三种存在状态\n探索未知世界的科学实验是人类最基本的实践活动❌\n物质生产实践是人类最基本的实践活动\n人与自然的和谐最终以恢复原始生态为归宿❌2004-2A"
+    },
+    {
+      "id": "m073",
+      "no": 73,
+      "title": "时政干扰项",
+      "group": "墓碑词",
+      "path": "墓碑词 › 其他 › 时政干扰项",
+      "text": "结盟/盟友/同盟/盟国❌\n中国结伴不结盟，对话不对抗\n要与周边国家破解南北对话的僵局❌\n“南北对话”强调发达国家与发展中国家之间的对话\n中美之间消除了分歧和摩擦❌\n中美两国国情不同，时而也会有摩擦很正常\n普世价值❌\n普世价值是西方把自己那套民主、自由包装成全世界都适用、超越历史和国情的价值观，本质是资产阶级意识形态，用来输出模式、搞霸权。\n全人类共同价值✅\n全人类共同价值是中国提出的\n中欧关系未来发展提出的主张是坚持亲诚惠容，深化睦邻友好合作❌\n亲诚惠容是我国的周边外交理念，用于邻国，中欧不是邻国，不能用亲诚惠容描述中欧关系，更谈不上睦邻"
+    }
+  ]
+}
