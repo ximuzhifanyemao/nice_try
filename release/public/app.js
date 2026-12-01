@@ -345,8 +345,9 @@ function updateVersionPreview() {
 function targetStatus(target) {
   const summary = state.checks && state.checks.byTarget ? state.checks.byTarget[target] : null;
   if (!summary) return { cls: '', label: '未检测' };
+  const action = isBuildOnly() ? '打包' : '发布';
   if (summary.blocking > 0) return { cls: 'bad', label: '需修复 ' + summary.blocking + ' 项' };
-  if (summary.warn > 0) return { cls: 'warn', label: '可发布 · ' + summary.warn + ' 项警告' };
+  if (summary.warn > 0) return { cls: 'warn', label: '可' + action + ' · ' + summary.warn + ' 项警告' };
   return { cls: 'good', label: '检查通过' };
 }
 
@@ -420,9 +421,15 @@ function updatePresets() {
   }
 }
 
+function isBuildOnly() {
+  const checkbox = $('opt-build-only');
+  return Boolean(checkbox && checkbox.checked);
+}
+
 function updateOptionsState() {
   const github = $('opt-github');
-  const needsGithub = state.targets.has('apk') || state.targets.has('desktop');
+  const buildOnly = isBuildOnly();
+  const needsGithub = !buildOnly && (state.targets.has('apk') || state.targets.has('desktop'));
   github.disabled = !needsGithub;
   const option = github.closest ? github.closest('.option') : null;
   if (option) option.style.opacity = needsGithub ? '1' : '0.45';
@@ -438,8 +445,15 @@ function updateStartState() {
   const value = normalizeVersion($('version-input').value);
   const tooLow = current && value && compareVersions(value, current) < 0;
   const disabled = running || !valid || tooLow || state.targets.size === 0 || state.startBusy;
+  const buildOnly = isBuildOnly();
   button.disabled = disabled;
-  button.textContent = running ? '发布进行中…' : state.startBusy ? '生成计划…' : '开始发布';
+  button.textContent = running
+    ? (buildOnly ? '打包进行中…' : '发布进行中…')
+    : state.startBusy
+      ? (buildOnly ? '生成打包计划…' : '生成计划…')
+      : buildOnly
+        ? '开始打包'
+        : '开始发布';
 }
 
 function toggleTarget(target) {
@@ -537,6 +551,7 @@ async function runChecksNow(options) {
       body: JSON.stringify({
         targets: TARGET_ORDER,
         githubRelease: $('opt-github').checked,
+        publish: !isBuildOnly(),
         allowDirty: $('opt-dirty').checked,
         version: normalizeVersion($('version-input').value) || null,
       }),
@@ -608,7 +623,7 @@ function updateLogMeta(run) {
   }
   if (!sub) return;
   if (!run) {
-    sub.textContent = '等待发布开始';
+    sub.textContent = isBuildOnly() ? '等待打包开始' : '等待发布开始';
     return;
   }
   const steps = run.steps || [];
@@ -636,14 +651,15 @@ function renderRunHeader() {
   const retryButton = $('btn-retry');
 
   if (!run) {
-    $('run-title').textContent = '发布流程';
     const preview = state.planPreview;
+    $('run-title').textContent = preview && preview.publish === false ? '打包流程' : '发布流程';
     const sub = $('run-sub');
     if (preview) {
       sub.textContent =
         '共 ' + preview.steps.length + ' 步 · 目标 ' +
         (preview.targets || []).map(targetLabel).join(' / ') +
-        (preview.dryRun ? ' · 演练' : '');
+        (preview.dryRun ? ' · 演练' : '') +
+        (preview.publish === false ? ' · 只打包' : '');
     } else if (state.planPreviewError) {
       sub.textContent = state.planPreviewError;
     } else if (state.planPreviewLoading) {
@@ -660,7 +676,9 @@ function renderRunHeader() {
   }
 
   updateLogMeta(run);
-  $('run-title').textContent = '发布 v' + run.version + (run.dryRun ? '（演练）' : '') + (run.retryOf ? '（重试）' : '');
+  $('run-title').textContent =
+    (run.publish === false ? '打包 v' : '发布 v') + run.version +
+    (run.dryRun ? '（演练）' : '') + (run.retryOf ? '（重试）' : '');
   const start = run.startedAt ? formatClock(run.startedAt) : '-';
   const duration = run.durationMs != null
     ? formatDuration(run.durationMs)
@@ -669,6 +687,7 @@ function renderRunHeader() {
       : '-';
   $('run-sub').textContent =
     '开始 ' + start + ' · 目标 ' + (run.targets || []).map(targetLabel).join(' / ') + ' · 耗时 ' + duration +
+    (run.publish === false ? ' · 只打包' : '') +
     (run.retryOf && run.retryFromTitle ? ' · 从「' + run.retryFromTitle + '」重试' : '');
   const statusClass =
     run.status === 'success' ? 'success' : run.status === 'failed' ? 'failed' : run.status === 'cancelled' ? 'cancelled' : 'running';
@@ -993,6 +1012,7 @@ async function refreshPlanPreview() {
   );
   params.set('github', $('opt-github').checked ? '1' : '0');
   params.set('dryRun', $('opt-dry').checked ? '1' : '0');
+  params.set('publish', isBuildOnly() ? '0' : '1');
   try {
     const data = await api('/api/plan?' + params.toString());
     if (seq !== state.planSeq) return;
@@ -1071,7 +1091,10 @@ function renderHistory() {
     return (
       '<tr>' +
       '<td class="h-time">' + escapeHtml(formatDateTime(entry.startedAt)) + '</td>' +
-      '<td class="h-version">v' + escapeHtml(entry.version) + (entry.dryRun ? ' <span class="badge dry">演练</span>' : '') + retryBadge + '</td>' +
+      '<td class="h-version">v' + escapeHtml(entry.version) +
+        (entry.dryRun ? ' <span class="badge dry">演练</span>' : '') +
+        (entry.publish === false ? ' <span class="badge">只打包</span>' : '') +
+        retryBadge + '</td>' +
       '<td>' + (targetBadges(entry.targets) || '<span class="badge">-</span>') + '</td>' +
       '<td>' + statusPill(entry.status, false) + '</td>' +
       '<td class="h-duration">' + escapeHtml(formatDuration(entry.durationMs)) + '</td>' +
@@ -1089,7 +1112,10 @@ function renderConfirm() {
   const plan = state.plan;
   if (!plan) return;
   const retry = state.retryMeta;
-  $('confirm-title').textContent = retry ? '确认重试 v' + plan.version : '确认发布 v' + plan.version;
+  const buildOnly = plan.publish === false;
+  $('confirm-title').textContent = retry
+    ? '确认重试 v' + plan.version
+    : (buildOnly ? '确认打包 v' : '确认发布 v') + plan.version;
   const checks = state.checks;
   const blocking = checks ? checks.summary.blocking : 0;
   const banner = $('confirm-banner');
@@ -1101,7 +1127,9 @@ function renderConfirm() {
   } else {
     bannerText = plan.dryRun
       ? '演练模式：不会修改版本文件、不会构建或上传，只按真实流程打印命令与产物。'
-      : '正式发布会修改版本文件、构建安装包并上传到 CloudBase / Supabase / GitHub，无法自动回滚。';
+      : buildOnly
+        ? '只打包模式：会修改版本文件并在本地构建产物，但不会部署网站、不上传 OTA，也不会创建 GitHub Release。'
+        : '正式发布会修改版本文件、构建安装包并上传到 CloudBase / Supabase / GitHub，无法自动回滚。';
     if (plan.githubRelease) {
       bannerText += ' GitHub Release 会按当前 HEAD 打 tag，而版本号改动要等发布后才提交；如需 tag 与源码一致，请先手动提交版本号再运行。';
     }
@@ -1115,7 +1143,13 @@ function renderConfirm() {
   $('confirm-summary').innerHTML =
     '<div class="confirm-cell"><span>版本</span><strong>v' + escapeHtml(plan.version) + '</strong></div>' +
     '<div class="confirm-cell"><span>模式</span><strong>' +
-      (retry ? '从第 ' + (retry.fromIndex + 1) + ' 步重试' : plan.dryRun ? '演练（不产生真实变更）' : '正式发布') +
+      (retry
+        ? '从第 ' + (retry.fromIndex + 1) + ' 步重试'
+        : plan.dryRun
+          ? '演练（不产生真实变更）'
+          : buildOnly
+            ? '只打包（不上传发布）'
+            : '正式发布') +
     '</strong></div>' +
     '<div class="confirm-cell"><span>发布目标</span><strong>' + escapeHtml(plan.targets.map(targetLabel).join('、')) + '</strong></div>' +
     '<div class="confirm-cell"><span>复用步骤</span><strong>' +
@@ -1138,7 +1172,7 @@ function renderConfirm() {
   }).join('');
 
   const confirmButton = $('btn-confirm-run');
-  confirmButton.textContent = retry ? '确认重试' : '确认并开始';
+  confirmButton.textContent = retry ? '确认重试' : buildOnly ? '确认并打包' : '确认并开始';
 }
 
 function openDialog(dialog) {
@@ -1170,6 +1204,7 @@ async function openConfirm() {
   params.set('targets', targets.join(','));
   params.set('github', $('opt-github').checked ? '1' : '0');
   params.set('dryRun', $('opt-dry').checked ? '1' : '0');
+  params.set('publish', isBuildOnly() ? '0' : '1');
 
   state.startBusy = true;
   state.retryMeta = null;
@@ -1222,8 +1257,9 @@ async function confirmStart() {
   if (!plan) return;
   const retry = state.retryMeta;
   const button = $('btn-confirm-run');
+  const retryButtonLabel = retry ? '确认重试' : plan.publish === false ? '确认并打包' : '确认并开始';
   button.disabled = true;
-  button.textContent = retry ? '重试中…' : '启动中…';
+  button.textContent = retry ? '重试中…' : plan.publish === false ? '打包中…' : '启动中…';
   try {
     const data = retry
       ? await api('/api/retry', {
@@ -1235,6 +1271,7 @@ async function confirmStart() {
           body: JSON.stringify({
             version: plan.version,
             targets: plan.targets,
+            publish: plan.publish !== false,
             dryRun: plan.dryRun,
             githubRelease: plan.githubRelease,
             allowDirty: $('opt-dirty').checked,
@@ -1244,12 +1281,19 @@ async function confirmStart() {
     state.run = data.run;
     renderRun();
     $('run-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    toast(retry ? '已开始重试：从「' + (retry.fromTitle || '失败步骤') + '」继续' : '发布任务已启动', 'success');
+    toast(
+      retry
+        ? '已开始重试：从「' + (retry.fromTitle || '失败步骤') + '」继续'
+        : plan.publish === false
+          ? '打包任务已启动'
+          : '发布任务已启动',
+      'success',
+    );
   } catch (error) {
-    toast((retry ? '启动重试失败：' : '启动发布失败：') + error.message, 'error');
+    toast((retry ? '启动重试失败：' : plan.publish === false ? '启动打包失败：' : '启动发布失败：') + error.message, 'error');
   } finally {
     button.disabled = false;
-    button.textContent = retry ? '确认重试' : '确认并开始';
+    button.textContent = retryButtonLabel;
   }
 }
 
@@ -1835,6 +1879,12 @@ function bindEvents() {
     schedulePlanPreview(250);
   });
   $('opt-dirty').addEventListener('change', updateOptionsState);
+  $('opt-build-only').addEventListener('change', function () {
+    updateOptionsState();
+    renderTargets();
+    schedulePlanPreview(250);
+    scheduleCheck(400);
+  });
   $('opt-dry').addEventListener('change', function () {
     updateStartState();
     schedulePlanPreview(250);

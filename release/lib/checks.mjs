@@ -28,6 +28,17 @@ export const CHECK_GROUPS = [
   'GitHub Release',
 ]
 
+// 只打包（不上传发布）时不需要的检查项
+const PUBLISH_ONLY_CHECKS = new Set([
+  'ota-env',
+  'cloudbase-ota',
+  'cloudbase-cli',
+  'cloudbase-version',
+  'cloudbase-login',
+  'cloudbase-config',
+  'web-site',
+])
+
 const WEBVIEW2_GUID = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
 
 function fullPath(root, ...parts) {
@@ -89,10 +100,12 @@ export async function runChecks(options = {}) {
       (target) => TARGET_IDS.includes(target),
     ),
   )
+  const publish = options.publish !== false
   const githubRelease =
-    options.githubRelease !== undefined
+    publish &&
+    (options.githubRelease !== undefined
       ? Boolean(options.githubRelease)
-      : Boolean(config.github?.enabled) && (selected.includes('apk') || selected.includes('desktop'))
+      : Boolean(config.github?.enabled) && (selected.includes('apk') || selected.includes('desktop')))
   const allowDirty =
     options.allowDirty !== undefined ? Boolean(options.allowDirty) : Boolean(config.options?.allowDirty)
   const version = options.version ? String(options.version).trim().replace(/^v/i, '') : null
@@ -102,6 +115,7 @@ export async function runChecks(options = {}) {
     runtime,
     selected,
     githubRelease,
+    publish,
     allowDirty,
     version,
     cache: new Map(),
@@ -797,8 +811,11 @@ export async function runChecks(options = {}) {
     )
   }
 
+  // 只打包模式不需要上传类检查，避免缺 CloudBase / OTA / Token 时被误判为阻塞
+  const activeChecks = publish ? checks : checks.filter((item) => !PUBLISH_ONLY_CHECKS.has(item.id))
+
   const results = await Promise.all(
-    checks.map(async (item) => {
+    activeChecks.map(async (item) => {
       const applies = item.appliesTo.some((target) => ctx.selected.includes(target))
       if (!applies) {
         return {
@@ -847,7 +864,7 @@ export async function runChecks(options = {}) {
   visible.sort((a, b) => {
     const groupDiff = (order.get(a.group) ?? 99) - (order.get(b.group) ?? 99)
     if (groupDiff !== 0) return groupDiff
-    return checks.findIndex((item) => item.id === a.id) - checks.findIndex((item) => item.id === b.id)
+    return activeChecks.findIndex((item) => item.id === a.id) - activeChecks.findIndex((item) => item.id === b.id)
   })
 
   const byTarget = {}
@@ -866,6 +883,7 @@ export async function runChecks(options = {}) {
     checkedAt: Date.now(),
     targets: ctx.selected,
     githubRelease: ctx.githubRelease,
+    publish: ctx.publish,
     version: ctx.version,
     checks: visible,
     summary: {

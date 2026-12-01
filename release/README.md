@@ -195,11 +195,15 @@ APK / 桌面端 OTA 依赖项目根目录 `.env.ota`：
         release.cmd --retry <runId>                     指定某条失败记录重试
         release.cmd --retry --dry-run                   只看重试会执行什么
         release.cmd 1.18.0 --targets web --dry-run      演练 Web 发布
+        release.cmd 1.18.0 --targets apk,desktop --build-only
+                                                        只打包不发布（产物留在本地）
         release.cmd 1.18.0 --targets apk,desktop --yes  跳过确认直接发布
 
 常用参数：
 
 - `--targets web,apk,desktop`：目标列表，默认全部
+- `--build-only`：只打包不发布，构建产物保存在本地，不部署网站、不上传 OTA、
+  不创建 GitHub Release（控制台里对应「只打包不发布」开关）
 - `--dry-run`：演练模式
 - `--yes` / `-y`：跳过交互确认
 - `--retry [runId]`：从失败步骤重试，不带 runId 时取最近一次失败记录

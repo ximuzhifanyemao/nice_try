@@ -54,8 +54,9 @@ export function buildPlan(options = {}) {
   if (targets.length === 0) {
     throw new Error('请至少选择一个发布目标（web / apk / desktop）')
   }
+  const publish = options.publish !== false
   const version = String(options.version || '').trim().replace(/^v/i, '')
-  if (targets.includes('web')) {
+  if (publish && targets.includes('web')) {
     if (!runtime.cli || !runtime.cli.path) {
       throw new Error('未找到 CloudBase CLI，请先在设置中配置路径')
     }
@@ -66,6 +67,7 @@ export function buildPlan(options = {}) {
   const versionPlan = computeVersionChanges(version, { root: runtime.root })
   const dryRun = Boolean(options.dryRun)
   const githubRelease =
+    publish &&
     options.githubRelease !== false &&
     Boolean(config.github?.enabled) &&
     (targets.includes('apk') || targets.includes('desktop'))
@@ -95,6 +97,7 @@ export function buildPlan(options = {}) {
     meta: {
       targets,
       githubRelease,
+      publish,
       allowDirty: Boolean(options.allowDirty ?? config.options?.allowDirty),
       version,
     },
@@ -178,7 +181,7 @@ export function buildPlan(options = {}) {
   }
 
   // 构建全部完成后再发布，避免构建失败时线上出现半成品
-  if (targets.includes('web')) {
+  if (publish && targets.includes('web')) {
     const args = [
       runtime.cli.path,
       'hosting',
@@ -199,7 +202,7 @@ export function buildPlan(options = {}) {
     })
   }
 
-  if (targets.includes('apk')) {
+  if (publish && targets.includes('apk')) {
     // OTA 上传目标：cloudbase（国内静态托管，快）或 supabase（原有通道）
     const otaHost = String(config.android?.otaHost || 'supabase').toLowerCase() === 'cloudbase'
       ? 'cloudbase'
@@ -221,7 +224,7 @@ export function buildPlan(options = {}) {
     })
   }
 
-  if (targets.includes('desktop')) {
+  if (publish && targets.includes('desktop')) {
     const desktopOtaHost = String(config.desktop?.otaHost || 'cloudbase').toLowerCase() === 'supabase'
       ? 'supabase'
       : 'cloudbase'
@@ -256,17 +259,18 @@ export function buildPlan(options = {}) {
 
   push({
     id: 'summary',
-    title: '汇总发布结果',
+    title: publish ? '汇总发布结果' : '汇总打包结果',
     group: '完成',
     action: 'summary',
-    description: '生成产物清单、访问地址与发布记录',
+    description: publish ? '生成产物清单、访问地址与发布记录' : '生成本地产物清单与打包记录',
     timeoutMs: 60000,
-    meta: { version, targets, githubRelease },
+    meta: { version, targets, publish, githubRelease },
   })
 
   return {
     version,
     targets,
+    publish,
     dryRun,
     githubRelease,
     versionChanges: versionPlan.changes,
@@ -381,13 +385,22 @@ function otaPublicUrl(options) {
 }
 
 function buildArtifacts(plan, config, runtime, stepResults) {
+  const publish = plan.publish !== false
   const artifacts = []
   if (plan.targets.includes('web')) {
-    artifacts.push({
-      type: 'web',
-      label: 'Web 网站',
-      url: config.cloudbase?.siteUrl || '',
-    })
+    artifacts.push(
+      publish
+        ? {
+            type: 'web',
+            label: 'Web 网站',
+            url: config.cloudbase?.siteUrl || '',
+          }
+        : {
+            type: 'web',
+            label: 'Web 构建产物',
+            path: join(runtime.root, 'dist'),
+          },
+    )
   }
   const apkResult = stepResults.get('android-collect')
   if (plan.targets.includes('apk') && apkResult) {
@@ -401,15 +414,17 @@ function buildArtifacts(plan, config, runtime, stepResults) {
       name: apkResult.name,
       size: apkResult.size,
       sha256: apkResult.sha256,
-      url: otaPublicUrl({
-        config,
-        runtime,
-        host: apkHost,
-        cloudbaseDir: config.android?.cloudbaseDir || 'downloads',
-        supabaseBucket: config.android?.supabaseBucket || 'ota-bundles',
-        fileName: 'DiveDeep.apk',
-      }),
-      host: apkHost,
+      url: publish
+        ? otaPublicUrl({
+            config,
+            runtime,
+            host: apkHost,
+            cloudbaseDir: config.android?.cloudbaseDir || 'downloads',
+            supabaseBucket: config.android?.supabaseBucket || 'ota-bundles',
+            fileName: 'DiveDeep.apk',
+          })
+        : '',
+      host: publish ? apkHost : null,
     })
   }
   if (plan.targets.includes('desktop')) {
@@ -424,15 +439,17 @@ function buildArtifacts(plan, config, runtime, stepResults) {
         name: bundle.name,
         path: bundle.path,
         size: bundle.size,
-        host: desktopHost,
-        url: otaPublicUrl({
-          config,
-          runtime,
-          host: desktopHost,
-          cloudbaseDir: config.desktop?.cloudbaseDir || 'downloads/desktop',
-          supabaseBucket: config.desktop?.supabaseBucket || 'desktop-bundles',
-          fileName: bundle.name,
-        }),
+        host: publish ? desktopHost : null,
+        url: publish
+          ? otaPublicUrl({
+              config,
+              runtime,
+              host: desktopHost,
+              cloudbaseDir: config.desktop?.cloudbaseDir || 'downloads/desktop',
+              supabaseBucket: config.desktop?.supabaseBucket || 'desktop-bundles',
+              fileName: bundle.name,
+            })
+          : '',
       })
     }
   }
@@ -501,6 +518,14 @@ export function planRetry(entry, plan) {
   if (entryTargets !== planTargets) {
     throw new Error(
       '发布目标与记录不一致（记录 ' + (entryTargets || '-') + '，当前 ' + (planTargets || '-') + '），请重新发布',
+    )
+  }
+  const entryPublish = entry.publish !== false
+  const planPublish = plan.publish !== false
+  if (entryPublish !== planPublish) {
+    throw new Error(
+      '发布模式与记录不一致（记录 ' + (entryPublish ? '发布' : '只打包') + '，当前 ' +
+        (planPublish ? '发布' : '只打包') + '），请重新执行',
     )
   }
 
@@ -645,6 +670,7 @@ export async function executePlan(context) {
           runtime,
           targets: step.meta.targets,
           githubRelease: step.meta.githubRelease,
+          publish: step.meta.publish,
           allowDirty: step.meta.allowDirty,
           version: step.meta.version,
         })
@@ -736,14 +762,15 @@ export async function executePlan(context) {
       } else if (step.action === 'summary') {
         const artifacts = buildArtifacts(plan, config, runtime, stepResults)
         step.result = { artifacts }
+        const buildOnly = plan.publish === false
         log('')
-        log('发布完成 v' + plan.version + (dryRun ? '（演练）' : ''), 'success')
-        log('发布目标：' + plan.targets.map((target) => TARGET_LABELS[target] || target).join('、'), 'info')
+        log((buildOnly ? '打包完成 v' : '发布完成 v') + plan.version + (dryRun ? '（演练）' : ''), 'success')
+        log((buildOnly ? '打包目标：' : '发布目标：') + plan.targets.map((target) => TARGET_LABELS[target] || target).join('、'), 'info')
         for (const artifact of artifacts) {
           const value = artifact.url || artifact.path || ''
           log('  - ' + artifact.label + '：' + value + (artifact.size ? '（' + formatBytes(artifact.size) + '）' : ''), 'info')
         }
-        if (plan.targets.includes('web') && config.cloudbase?.siteUrl) {
+        if (plan.publish !== false && plan.targets.includes('web') && config.cloudbase?.siteUrl) {
           log('网站地址：' + config.cloudbase.siteUrl, 'info')
         }
         if (plan.githubRelease) {
@@ -796,6 +823,7 @@ export function summarizePlan(plan) {
   return {
     version: plan.version,
     targets: plan.targets,
+    publish: plan.publish !== false,
     dryRun: plan.dryRun,
     githubRelease: plan.githubRelease,
     versionChanges: plan.versionChanges,

@@ -48,6 +48,7 @@ export function publicHistoryEntry(entry) {
     id: entry.id,
     version: entry.version,
     targets: entry.targets || [],
+    publish: entry.publish !== false,
     status: entry.status,
     dryRun: Boolean(entry.dryRun),
     startedAt: entry.startedAt,

@@ -140,6 +140,7 @@ function publicRun(run) {
     id: run.id,
     version: run.version,
     targets: run.targets,
+    publish: run.publish !== false,
     dryRun: run.dryRun,
     status: run.status,
     startedAt: run.startedAt,
@@ -297,6 +298,7 @@ function createRunRecord(plan, extra = {}) {
     id: makeRunId(plan.version),
     version: plan.version,
     targets: plan.targets,
+    publish: plan.publish !== false,
     dryRun: plan.dryRun,
     status: 'running',
     startedAt: Date.now(),
@@ -339,6 +341,7 @@ function buildPlanForRetry(entry) {
     version: entry.version,
     targets: entry.targets || [],
     dryRun: false,
+    publish: entry.publish !== false,
     githubRelease: (entry.steps || []).some((step) => step.id === 'github-release'),
     // 重试跳过预检，工作区可能有未提交改动也允许继续
     allowDirty: true,
@@ -359,6 +362,7 @@ async function startRelease(run, plan, runtime, retry = null) {
   appendRunLog(run, 'DiveDeep 发布控制台', 'system')
   appendRunLog(run, '版本：v' + plan.version + (plan.dryRun ? '（演练模式）' : ''), 'system')
   appendRunLog(run, '目标：' + plan.targets.join(' / '), 'system')
+  appendRunLog(run, '模式：' + (plan.publish === false ? '只打包不发布' : '正式发布'), 'system')
   appendRunLog(run, '开始时间：' + new Date(run.startedAt).toLocaleString('zh-CN'), 'system')
   if (retry) {
     appendRunLog(
@@ -411,7 +415,8 @@ async function startRelease(run, plan, runtime, retry = null) {
 
   const finalLine =
     result.status === 'success'
-      ? '发布完成 v' + run.version + (run.dryRun ? '（演练）' : '') + '，耗时 ' + formatDuration(run.durationMs)
+      ? (run.publish === false ? '打包完成' : '发布完成') +
+        ' v' + run.version + (run.dryRun ? '（演练）' : '') + '，耗时 ' + formatDuration(run.durationMs)
       : result.status === 'cancelled'
         ? '发布已取消，耗时 ' + formatDuration(run.durationMs)
         : '发布失败：' + (run.error || '未知错误')
@@ -430,6 +435,7 @@ async function startRelease(run, plan, runtime, retry = null) {
     id: run.id,
     version: run.version,
     targets: run.targets,
+    publish: run.publish !== false,
     status: run.status,
     dryRun: run.dryRun,
     startedAt: run.startedAt,
@@ -603,6 +609,7 @@ async function handleApi(req, res, url) {
     const targets = parseTargets(url.searchParams.get('targets') || '')
     const githubRelease = url.searchParams.get('github') !== '0'
     const dryRun = url.searchParams.get('dryRun') === '1'
+    const publish = url.searchParams.get('publish') !== '0'
     const runtime = getRuntime(config)
     let plan
     try {
@@ -612,6 +619,7 @@ async function handleApi(req, res, url) {
         version,
         targets,
         dryRun,
+        publish,
         githubRelease,
         allowDirty: config.options?.allowDirty,
       })
@@ -636,6 +644,7 @@ async function handleApi(req, res, url) {
       targets,
       githubRelease:
         body.githubRelease === undefined ? Boolean(config.github?.enabled) : Boolean(body.githubRelease),
+      publish: body.publish === undefined ? true : Boolean(body.publish),
       allowDirty:
         body.allowDirty === undefined ? Boolean(config.options?.allowDirty) : Boolean(body.allowDirty),
       version: body.version || null,
@@ -659,11 +668,12 @@ async function handleApi(req, res, url) {
       return
     }
     const dryRun = Boolean(body.dryRun)
+    const publish = body.publish === undefined ? true : Boolean(body.publish)
     const githubRelease =
       body.githubRelease === undefined ? Boolean(config.github?.enabled) : Boolean(body.githubRelease)
     const runtime = getRuntime(config)
 
-    if (targets.includes('web')) {
+    if (publish && targets.includes('web')) {
       if (!runtime.cli.path) {
         sendJson(res, 400, { error: '未找到 CloudBase CLI，请先在设置中配置路径' })
         return
@@ -682,6 +692,7 @@ async function handleApi(req, res, url) {
         version,
         targets,
         dryRun,
+        publish,
         githubRelease,
         allowDirty:
           body.allowDirty === undefined ? Boolean(config.options?.allowDirty) : Boolean(body.allowDirty),

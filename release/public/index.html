@@ -67,7 +67,7 @@
               <div class="version-hint" id="version-hint">正在读取当前版本…</div>
               <div class="version-preview" id="version-preview"></div>
               <button class="btn primary start-btn" id="btn-start" type="button">开始发布</button>
-              <p class="version-footnote">正式发布会修改版本文件、构建产物并上传；可勾选「演练模式」先看完整计划。</p>
+              <p class="version-footnote">正式发布会修改版本文件、构建产物并上传；可勾选「演练模式」先看完整计划，或勾选「只打包不发布」只在本地产出安装包。</p>
             </div>
 
             <div class="target-panel">
@@ -82,6 +82,13 @@
               <section class="target-grid" id="target-grid" aria-label="发布目标"></section>
 
               <section class="options-card" id="options-card">
+                <label class="option">
+                  <input type="checkbox" id="opt-build-only" />
+                  <span class="option-copy">
+                    <strong>只打包不发布</strong>
+                    <small>构建产物保存在本地，不部署网站、不上传 OTA、不创建 GitHub Release</small>
+                  </span>
+                </label>
                 <label class="option">
                   <input type="checkbox" id="opt-github" checked />
                   <span class="option-copy">

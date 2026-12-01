@@ -37,6 +37,8 @@ const HELP = [
   '  release.cmd --check                 只检查当前发布环境',
   '  release.cmd 1.18.0 --targets web,apk,desktop --dry-run',
   '                                      无界面发布（--dry-run 为演练）',
+  '  release.cmd 1.18.0 --targets apk,desktop --build-only',
+  '                                      只打包不发布：只构建产物到本地',
   '  release.cmd --retry                 从上次失败的那一步重试（跳过已成功步骤）',
   '  release.cmd --retry <runId>         指定某次失败记录重试',
   '',
@@ -45,6 +47,7 @@ const HELP = [
   '  --check                 只做发布前检查，不发布',
   '  --release <版本号>      指定版本号；也可以直接把版本号放在前面',
   '  --targets <列表>        web,apk,desktop（逗号分隔，默认全部）',
+  '  --build-only            只打包不发布：构建产物保存到本地，不部署/不上传/不建 Release',
   '  --dry-run               演练模式：只检查/打印，不写版本、不构建、不上传',
   '  --yes, -y               跳过交互确认（自动化/CI 用）',
   '  --retry [runId]         从失败步骤重试；不带 runId 时取最近一次失败记录',
@@ -58,6 +61,7 @@ const HELP = [
   '  release.cmd --check',
   '  release.cmd --retry',
   '  release.cmd 1.17.1 --targets web --dry-run',
+  '  release.cmd 1.18.0 --targets apk,desktop --build-only --yes',
   '  release.cmd --release 1.18.0 --targets apk,desktop --yes',
   '',
 ].join('\n')
@@ -70,6 +74,7 @@ function parseArgs(argv) {
     releaseRequested: false,
     targets: [],
     dryRun: false,
+    buildOnly: false,
     yes: false,
     github: true,
     retry: false,
@@ -101,6 +106,7 @@ function parseArgs(argv) {
         index += 1
       }
     } else if (arg === '--dry-run') options.dryRun = true
+    else if (arg === '--build-only' || arg === '--no-publish') options.buildOnly = true
     else if (arg === '--yes' || arg === '-y') options.yes = true
     else if (arg === '--no-github') options.github = false
     else if (arg === '--allow-dirty') options.allowDirty = true
@@ -160,9 +166,16 @@ function printChecks(result) {
 
 async function confirmRelease(plan) {
   console.log('')
-  console.log(bold('即将发布 v' + plan.version))
+  console.log(bold('即将' + (plan.publish === false ? '打包' : '发布') + ' v' + plan.version))
   console.log('目标：' + plan.targets.join('、'))
-  console.log('模式：' + (plan.dryRun ? yellow('演练（不写文件、不构建、不上传）') : red('正式发布')))
+  console.log(
+    '模式：' +
+      (plan.dryRun
+        ? yellow('演练（不写文件、不构建、不上传）')
+        : plan.publish === false
+          ? cyan('只打包（构建到本地，不部署/不上传/不建 Release）')
+          : red('正式发布')),
+  )
   console.log('GitHub Release：' + (plan.githubRelease ? '是' : '否'))
   console.log('')
   console.log(bold('版本变更：'))
@@ -201,6 +214,7 @@ async function runHeadless(options) {
       version: options.version,
       targets: options.targets,
       dryRun: options.dryRun,
+      publish: !options.buildOnly,
       githubRelease: options.github,
       allowDirty:
         options.allowDirty === null ? Boolean(config.options?.allowDirty) : Boolean(options.allowDirty),
@@ -256,6 +270,7 @@ async function runRetryHeadless(options) {
       version: entry.version,
       targets: entry.targets || [],
       dryRun: Boolean(options.dryRun),
+      publish: entry.publish !== false,
       githubRelease: (entry.steps || []).some((step) => step.id === 'github-release'),
       allowDirty: true,
     })
@@ -303,8 +318,9 @@ async function confirmRetry() {
 }
 
 async function executeAndReport({ config, runtime, plan, retry = null }, options) {
+  const buildOnly = plan.publish === false
   console.log('')
-  console.log(bold('开始发布 v' + plan.version + (plan.dryRun ? '（演练）' : '') + (retry ? '（重试）' : '')))
+  console.log(bold('开始' + (buildOnly ? '打包' : '发布') + ' v' + plan.version + (plan.dryRun ? '（演练）' : '') + (retry ? '（重试）' : '')))
   console.log('')
 
   const startedAt = Date.now()
@@ -321,6 +337,7 @@ async function executeAndReport({ config, runtime, plan, retry = null }, options
   writeLog('DiveDeep 发布控制台', 'system')
   writeLog('版本：v' + plan.version + (plan.dryRun ? '（演练）' : ''), 'system')
   writeLog('目标：' + plan.targets.join(' / '), 'system')
+  writeLog('模式：' + (buildOnly ? '只打包不发布' : '正式发布'), 'system')
   if (retry) {
     writeLog(
       '重试：从第 ' + (retry.fromIndex + 1) + '/' + retry.total + ' 步「' + retry.fromTitle +
@@ -384,6 +401,7 @@ async function executeAndReport({ config, runtime, plan, retry = null }, options
     id: runId,
     version: plan.version,
     targets: plan.targets,
+    publish: plan.publish !== false,
     status: result.status,
     dryRun: plan.dryRun,
     startedAt,
@@ -407,7 +425,14 @@ async function executeAndReport({ config, runtime, plan, retry = null }, options
 
   console.log('')
   if (result.status === 'success') {
-    console.log(green(bold('🎉 发布完成 v' + plan.version + (plan.dryRun ? '（演练）' : '') + (retry ? '（重试）' : ''))))
+    console.log(
+      green(
+        bold(
+          '🎉 ' + (buildOnly ? '打包' : '发布') + '完成 v' + plan.version +
+            (plan.dryRun ? '（演练）' : '') + (retry ? '（重试）' : ''),
+        ),
+      ),
+    )
     for (const artifact of result.artifacts || []) {
       console.log(
         '  - ' +
@@ -448,6 +473,7 @@ async function main() {
       config,
       targets: options.targets,
       githubRelease: options.github,
+      publish: !options.buildOnly,
       allowDirty:
         options.allowDirty === null ? Boolean(config.options?.allowDirty) : Boolean(options.allowDirty),
       version: options.version || null,
