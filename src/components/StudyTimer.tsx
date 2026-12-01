@@ -258,6 +258,16 @@ export default function StudyTimer() {
     setPomoRemainMs(next ? computePomoRemain(next, Date.now()) : 0)
   }, [])
 
+  /* 任务栏缩略图按钮等窗口外操作改了共享计时：立即重新读取，避免本页停在旧状态 */
+  useEffect(() => {
+    const sync = () => {
+      setRunning(loadRunningTimer())
+      setPomo(loadPomoState())
+    }
+    window.addEventListener('kaoyan-timer-external', sync)
+    return () => window.removeEventListener('kaoyan-timer-external', sync)
+  }, [])
+
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   /* ── BLE 计时器连接状态 ── */

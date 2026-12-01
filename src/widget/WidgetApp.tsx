@@ -6,6 +6,7 @@ import SubjectPicker from './SubjectPicker'
 import Sidebar, { desktopPageTitle } from '../components/Sidebar'
 import App from '../App'
 import { saveSharedTimer } from '../lib/timerSync'
+import { useTaskbarBridge } from './taskbarBridge'
 import { loadPomoFocusMin, savePomoState, startPomo, type TimerMode } from '../lib/pomodoro'
 import {
   getWidgetOrientation,
@@ -656,6 +657,9 @@ export default function WidgetApp() {
     localStorage.setItem(MODE_KEY, next ? 'full' : 'compact')
     applyMode(next)
   }, [fullMode, applyMode])
+
+  // Windows 任务栏缩略图按钮：暂停/继续、结束打卡、全部功能
+  useTaskbarBridge(fullMode, toggleMode)
 
   /**
    * 把精简窗口调整到目标高度（展开面板 / 科目下拉加高）：以胶囊条顶部为锚「向下展开」——
