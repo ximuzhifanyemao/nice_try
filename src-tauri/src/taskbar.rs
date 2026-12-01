@@ -1,5 +1,5 @@
-//! Windows 任务栏缩略图工具栏：把「暂停/继续」「结束打卡」「全部功能」挂到任务栏缩略图上，
-//! 与音乐软件的上一首/播放/下一首同一位置，不用展开窗口就能控制计时。
+//! Windows 任务栏缩略图工具栏：把「暂停/继续」「结束打卡」挂到任务栏缩略图上，
+//! 与音乐软件的播放/停止同一位置，不用展开窗口就能控制计时。
 //!
 //! 三块职责：
 //! 1. 用 ITaskbarList3 添加/更新缩略图按钮，图标由 GDI 手工栅格化（不引入二进制资源）；
@@ -24,10 +24,11 @@ pub fn setup(app: &AppHandle) {
 pub fn taskbar_set_state(app: AppHandle, state: String) {
   #[cfg(windows)]
   imp::set_state(&app, &state);
-  #[cfg(not(windows))]
-  {
-    let _ = (app, state);
-  }
+
+  // 托盘右键菜单里的「暂停/继续」「结束」跟着阶段一起更新（与任务栏按钮同一份状态）
+  let active = !matches!(state.as_str(), "idle" | "");
+  let paused = matches!(state.as_str(), "paused" | "pomo-paused");
+  crate::tray::apply_timer_state(&app, active, paused);
 }
 
 #[cfg(windows)]
@@ -55,10 +56,9 @@ mod imp {
   };
   use windows::core::IUnknown;
 
-  /// 三个按钮的 id（THBN_CLICKED 会原样带回来）
+  /// 两个按钮的 id（THBN_CLICKED 会原样带回来）
   const BTN_TOGGLE: u32 = 1;
   const BTN_STOP: u32 = 2;
-  const BTN_EXPAND: u32 = 3;
   /// SetWindowSubclass 的 subclass id（任意稳定值即可）
   const SUBCLASS_ID: usize = 0x4B59;
 
@@ -77,7 +77,6 @@ mod imp {
     icon_play: HICON,
     icon_pause: HICON,
     icon_stop: HICON,
-    icon_expand: HICON,
   }
 
   /// 子类化回调需要拿到 AppHandle 才能 emit 事件（Box::leak，生命周期与应用相同）
@@ -114,7 +113,6 @@ mod imp {
     let icon_play = make_icon(IconKind::Play)?;
     let icon_pause = make_icon(IconKind::Pause)?;
     let icon_stop = make_icon(IconKind::Stop)?;
-    let icon_expand = make_icon(IconKind::Expand)?;
 
     let runtime = Box::new(Runtime {
       hwnd,
@@ -122,7 +120,6 @@ mod imp {
       icon_play,
       icon_pause,
       icon_stop,
-      icon_expand,
     });
 
     runtime
@@ -139,7 +136,7 @@ mod imp {
     Ok(())
   }
 
-  /// 前端回写的阶段变化：主线程里更新三个按钮的图标/提示/可用状态
+  /// 前端回写的阶段变化：主线程里更新两个按钮的图标/提示/可用状态
   pub fn set_state(app: &AppHandle, state: &str) {
     let Some(&ptr) = RUNTIME.get() else {
       return;
@@ -164,7 +161,7 @@ mod imp {
     });
   }
 
-  fn buttons(runtime: &Runtime, phase: Phase) -> [THUMBBUTTON; 3] {
+  fn buttons(runtime: &Runtime, phase: Phase) -> [THUMBBUTTON; 2] {
     let (toggle_icon, toggle_tip, toggle_enabled) = match phase {
       Phase::Idle => (runtime.icon_play, "暂无进行中的计时", false),
       Phase::Running => (runtime.icon_pause, "暂停计时", true),
@@ -195,14 +192,6 @@ mod imp {
         } else {
           THBF_DISABLED
         },
-        ..Default::default()
-      },
-      THUMBBUTTON {
-        dwMask: THB_ICON | THB_TOOLTIP | THB_FLAGS,
-        iId: BTN_EXPAND,
-        hIcon: runtime.icon_expand,
-        szTip: tip("打开全部功能"),
-        dwFlags: THBF_ENABLED,
         ..Default::default()
       },
     ]
@@ -239,15 +228,6 @@ mod imp {
           BTN_STOP => {
             let _ = ctx.app.emit("taskbar:stop", ());
           }
-          BTN_EXPAND => {
-            // 最小化状态下先还原窗口，再交给前端决定「切到全部功能」还是保持当前模式
-            if let Some(window) = ctx.app.get_webview_window("main") {
-              let _ = window.unminimize();
-              let _ = window.show();
-              let _ = window.set_focus();
-            }
-            let _ = ctx.app.emit("taskbar:expand", ());
-          }
           _ => {}
         }
       }
@@ -255,14 +235,15 @@ mod imp {
     DefSubclassProc(hwnd, msg, wparam, lparam)
   }
 
-  /* ── 图标：32×32 手工栅格化，白色图形 + 透明底，深浅任务栏都清晰 ── */
+  /* ── 图标：32×32 手工栅格化 ──
+     白色图形 + 深色描边：Windows 11 浅色主题的缩略图工具条底色接近白色，
+     纯白图标会“消失”，加一圈深色描边后深浅主题都能看清。 */
 
   #[derive(Clone, Copy)]
   enum IconKind {
     Play,
     Pause,
     Stop,
-    Expand,
   }
 
   const ICON_SIZE: i32 = 32;
@@ -273,56 +254,44 @@ mod imp {
 
     match kind {
       IconKind::Play => {
-        // 右向三角形：左边 x=10，尖端 x≈24
-        for y in 8..24 {
-          let t = 1.0 - ((y as f32 + 0.5) - 16.0).abs() / 8.0;
-          let x_end = (10.0 + t * 14.0).round() as i32;
-          for x in 10..x_end {
+        // 右向三角形：左边 x=9，尖端 x≈26
+        for y in 6..26 {
+          let t = 1.0 - ((y as f32 + 0.5) - 16.0).abs() / 10.0;
+          let x_end = (9.0 + t * 17.0).round() as i32;
+          for x in 9..x_end {
             pixels[(y * ICON_SIZE + x) as usize] = white;
           }
         }
       }
       IconKind::Pause => {
-        for y in 8..24 {
-          for x in 9..14 {
+        for y in 6..26 {
+          for x in 8..14 {
             pixels[(y * ICON_SIZE + x) as usize] = white;
           }
-          for x in 18..23 {
+          for x in 18..24 {
             pixels[(y * ICON_SIZE + x) as usize] = white;
           }
         }
       }
       IconKind::Stop => {
-        // 圆角方块（圆角半径 2px）
-        for y in 9..23 {
-          for x in 9..23 {
-            let dx = if x < 11 {
-              11 - x
-            } else if x > 20 {
-              x - 20
+        // 圆角方块（圆角半径 3px）
+        for y in 7..25 {
+          for x in 7..25 {
+            let dx = if x < 10 {
+              10 - x
+            } else if x > 21 {
+              x - 21
             } else {
               0
             };
-            let dy = if y < 11 {
-              11 - y
-            } else if y > 20 {
-              y - 20
+            let dy = if y < 10 {
+              10 - y
+            } else if y > 21 {
+              y - 21
             } else {
               0
             };
-            if dx * dx + dy * dy <= 4 {
-              pixels[(y * ICON_SIZE + x) as usize] = white;
-            }
-          }
-        }
-      }
-      IconKind::Expand => {
-        // 窗口轮廓 + 标题栏：与全功能按钮的界面图标同语义
-        for y in 8..24 {
-          for x in 8..24 {
-            let border = x < 10 || x >= 22 || y < 10 || y >= 22;
-            let header = (12..14).contains(&y);
-            if border || header {
+            if dx * dx + dy * dy <= 9 {
               pixels[(y * ICON_SIZE + x) as usize] = white;
             }
           }
@@ -330,7 +299,36 @@ mod imp {
       }
     }
 
+    add_outline(&mut pixels, 2);
     unsafe { icon_from_pixels(&pixels) }
+  }
+
+  /// 在图形外缘扩两圈深色像素（32px 缩到任务栏 16px 后约 1px 描边）
+  fn add_outline(pixels: &mut [u32], passes: usize) {
+    let dark = 0xFF1F_2937u32;
+    for _ in 0..passes {
+      let snapshot = pixels.to_vec();
+      for y in 0..ICON_SIZE {
+        for x in 0..ICON_SIZE {
+          let idx = (y * ICON_SIZE + x) as usize;
+          if snapshot[idx] != 0 {
+            continue;
+          }
+          let adjacent = [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|&(dx, dy)| {
+            let nx = x + dx;
+            let ny = y + dy;
+            nx >= 0
+              && nx < ICON_SIZE
+              && ny >= 0
+              && ny < ICON_SIZE
+              && snapshot[(ny * ICON_SIZE + nx) as usize] != 0
+          });
+          if adjacent {
+            pixels[idx] = dark;
+          }
+        }
+      }
+    }
   }
 
   unsafe fn icon_from_pixels(pixels: &[u32]) -> Result<HICON, String> {

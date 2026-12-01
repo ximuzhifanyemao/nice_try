@@ -1,12 +1,14 @@
 import { Component, useState, useCallback, useEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getCurrentWindow, LogicalSize, PhysicalPosition, currentMonitor, type Window } from '@tauri-apps/api/window'
+import { invoke } from '@tauri-apps/api/core'
 import CapsuleStrip from './CapsuleStrip'
 import SubjectPicker from './SubjectPicker'
 import Sidebar, { desktopPageTitle } from '../components/Sidebar'
 import App from '../App'
 import { saveSharedTimer } from '../lib/timerSync'
 import { useTaskbarBridge } from './taskbarBridge'
+import { getCloseBehavior, subscribeCloseBehavior } from '../lib/desktopClose'
 import { loadPomoFocusMin, savePomoState, startPomo, type TimerMode } from '../lib/pomodoro'
 import {
   getWidgetOrientation,
@@ -447,6 +449,15 @@ export default function WidgetApp() {
     return subscribeWidgetOrientation(setOrientation)
   }, [])
 
+  // 关闭行为偏好同步给 Rust：点 ✕ 时由 Rust 决定直接退出还是隐藏到系统托盘
+  useEffect(() => {
+    const apply = () => {
+      void invoke('set_close_behavior', { hide: getCloseBehavior() === 'tray' }).catch(() => {})
+    }
+    apply()
+    return subscribeCloseBehavior(apply)
+  }, [])
+
   /* ── 科目下拉按内容自适应高度 ──
      窗口常态高度是 DROPDOWN_H_BASE；科目多到放不下时按需加高，
      上限由显示器可用高度决定（见下方 effect）——用户要求「科目一页看全、不要翻页」。
@@ -658,8 +669,8 @@ export default function WidgetApp() {
     applyMode(next)
   }, [fullMode, applyMode])
 
-  // Windows 任务栏缩略图按钮：暂停/继续、结束打卡、全部功能
-  useTaskbarBridge(fullMode, toggleMode)
+  // Windows 任务栏缩略图按钮：暂停/继续、结束打卡
+  useTaskbarBridge()
 
   /**
    * 把精简窗口调整到目标高度（展开面板 / 科目下拉加高）：以胶囊条顶部为锚「向下展开」——

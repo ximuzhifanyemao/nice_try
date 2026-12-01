@@ -65,19 +65,15 @@ async function stopTimer(user: User | null) {
 
 /**
  * 把 Windows 任务栏缩略图按钮接到计时状态上：
- * - Rust 侧点击按钮发 `taskbar:toggle|stop|expand` 事件，这里落到共享计时状态；
+ * - Rust 侧点击按钮发 `taskbar:toggle|stop` 事件，这里落到共享计时状态；
  * - 每秒把最新阶段回写给 Rust，切换「暂停/继续」图标与按钮可用状态。
  *
  * 只在 Tauri 桌面版挂载；预览台的假 invoke 会静默吞掉状态回写。
  */
-export function useTaskbarBridge(fullMode: boolean, onToggleMode: () => void) {
+export function useTaskbarBridge() {
   const { user } = useAuth()
   const userRef = useRef(user)
   userRef.current = user
-  const fullModeRef = useRef(fullMode)
-  fullModeRef.current = fullMode
-  const toggleModeRef = useRef(onToggleMode)
-  toggleModeRef.current = onToggleMode
 
   /** 只在阶段变化时跨 IPC 回写，避免每秒都打扰 Rust */
   const lastPhaseRef = useRef('')
@@ -105,10 +101,6 @@ export function useTaskbarBridge(fullMode: boolean, onToggleMode: () => void) {
 
     bind('taskbar:toggle', () => toggleTimer())
     bind('taskbar:stop', () => void stopTimer(userRef.current))
-    bind('taskbar:expand', () => {
-      // Rust 已经把窗口还原到前台；精简模式下再切到全部功能
-      if (!fullModeRef.current) toggleModeRef.current()
-    })
 
     return () => {
       disposed = true

@@ -11,6 +11,7 @@ import {
   subscribeWidgetOrientation,
   type WidgetOrientation,
 } from '../lib/widgetOrientation'
+import { getCloseBehavior, setCloseBehavior, type CloseBehavior } from '../lib/desktopClose'
 import TimerScale from '../components/TimerScale'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { Icon } from '../components/Icon'
@@ -122,6 +123,9 @@ export default function Settings() {
   const [orientation, setOrientationState] = useState<WidgetOrientation>(() => getWidgetOrientation())
 
   useEffect(() => subscribeWidgetOrientation(setOrientationState), [])
+
+  /* ── 关闭按钮行为（仅桌面端） ── */
+  const [closeBehavior, setCloseBehaviorState] = useState<CloseBehavior>(() => getCloseBehavior())
 
   /* ── 打卡提醒设置 ── */
   const [reminder, setReminder] = useState<ReminderConfig>(() => loadReminderConfig())
@@ -442,6 +446,44 @@ export default function Settings() {
             <p className="mt-2 text-[11px] text-gray-400 dark:text-slate-500">
               切换后回到简洁模式即按新方向显示；竖向宽度会按当前显示器左侧任务栏的厚度自动取值。
             </p>
+          </div>
+          )}
+
+          {/* 关闭按钮行为：仅桌面程序有意义 */}
+          {isDesktop && (
+          <div className="card p-4">
+            <p className="text-sm font-medium text-gray-800 dark:text-slate-100">关闭按钮行为</p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+              点窗口右上角 ✕ 时直接退出，还是隐藏到系统托盘继续计时；托盘图标单击恢复窗口，右键菜单可退出
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {(
+                [
+                  { key: 'exit', name: '直接退出', desc: '关闭窗口即结束程序，计时一并停止' },
+                  { key: 'tray', name: '隐藏到系统托盘', desc: '窗口隐藏、任务栏图标消失，计时继续运行' },
+                ] as const
+              ).map((o) => {
+                const active = closeBehavior === o.key
+                return (
+                  <button
+                    key={o.key}
+                    onClick={() => setCloseBehaviorState(setCloseBehavior(o.key))}
+                    aria-pressed={active}
+                    className={`flex cursor-pointer flex-col rounded-xl border p-2.5 text-left transition-colors ${
+                      active
+                        ? 'border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/10'
+                        : 'border-gray-200 hover:border-indigo-300 dark:border-slate-700 dark:hover:border-indigo-500/40'
+                    }`}
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-sm font-medium text-gray-800 dark:text-slate-100">{o.name}</span>
+                      {active && <span className="text-xs text-indigo-500 dark:text-indigo-300">✓</span>}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-gray-400 dark:text-slate-500">{o.desc}</span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
           )}
           </>

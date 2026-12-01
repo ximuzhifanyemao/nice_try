@@ -1,11 +1,14 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod taskbar;
+mod tray;
 use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
+    // 关闭行为偏好：点 ✕ 时直接退出还是隐藏到托盘（前端 localStorage 同步过来）
+    .manage(tray::CloseBehavior::default())
     // 系统通知（Windows 原生 Toast）：桌面端打卡提醒/番茄钟提醒走这条通道，
     // 不再依赖 WebView 内被拒绝授权的浏览器 Notification
     .plugin(tauri_plugin_notification::init())
@@ -22,8 +25,11 @@ pub fn run() {
       }
     }))
     .setup(|app| {
-      // Windows 任务栏缩略图按钮：悬停任务栏图标即可暂停/继续计时、结束打卡、打开全部功能
+      // Windows 任务栏缩略图按钮：悬停任务栏图标即可暂停/继续计时、结束打卡
       taskbar::setup(app.handle());
+      // 系统托盘 + 关闭按钮行为（退出 / 隐藏到托盘）
+      tray::setup(app.handle());
+      tray::setup_close_guard(app.handle());
 
       if cfg!(debug_assertions) {
         // 开发模式下把日志写到项目 target/dev-logs（沙箱/权限受限环境无法写系统 AppData 日志目录）
@@ -48,7 +54,8 @@ pub fn run() {
     })
     .invoke_handler(tauri::generate_handler![
       desktop_updater_open_browser,
-      taskbar::taskbar_set_state
+      taskbar::taskbar_set_state,
+      tray::set_close_behavior
     ])
     .run(tauri::generate_context!())
     .expect("error while running tauri application");
