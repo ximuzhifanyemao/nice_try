@@ -13,12 +13,18 @@ import { fetchLogsInRange, deleteLog, todayStr } from '../lib/dailyLogs'
 import { formatCategorySubjectName, getSubjectById } from '../lib/subjects'
 import { getSubjectHex } from '../lib/colors'
 import { getWeekStartStr } from '../lib/commitments'
-import { getRecordsChartStyle, setRecordsChartStyle, type RecordsChartStyle } from '../lib/recordsChart'
+import {
+  getRecordsChartStyle,
+  setRecordsChartStyle,
+  getRecordsTimelineEnabled,
+  setRecordsTimelineEnabled,
+  type RecordsChartStyle,
+} from '../lib/recordsChart'
 import type { ShareMode, ShareView } from '../lib/shareCard'
 import ShareDialog from '../components/ShareDialog'
 import { useWideLayout } from '../App'
 
-/** 图表类型切换：柱状 / 折线（左栏设置项与窄屏页头共用同一个控件） */
+/** 默认视图的图表类型切换：柱状 / 折线（左栏设置项与窄屏页头共用同一个控件） */
 function ChartStyleSwitch({
   value,
   onChange,
@@ -51,6 +57,71 @@ function ChartStyleSwitch({
   )
 }
 
+/** 「24 小时时间轴」开关（桌面左栏设置行用）：默认关闭 */
+function TimelineSwitch({
+  checked,
+  onChange,
+}: {
+  checked: boolean
+  onChange: (on: boolean) => void
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label="24 小时视图"
+      onClick={() => onChange(!checked)}
+      className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors ${
+        checked ? 'bg-indigo-600 dark:bg-indigo-500' : 'bg-gray-200 dark:bg-slate-700'
+      }`}
+    >
+      <span
+        className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all ${
+          checked ? 'left-[22px]' : 'left-0.5'
+        }`}
+      />
+    </button>
+  )
+}
+
+/** 窄屏页头用的紧凑开关：带「时间轴」文字，避免只看到一个小圆点 */
+function MiniTimelineSwitch({
+  checked,
+  onChange,
+}: {
+  checked: boolean
+  onChange: (on: boolean) => void
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label="24 小时视图"
+      onClick={() => onChange(!checked)}
+      className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2 text-[11px] font-medium transition-colors ${
+        checked
+          ? 'border-indigo-200 bg-indigo-50 text-indigo-600 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300'
+          : 'border-gray-200 bg-white text-gray-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
+      }`}
+    >
+      <span
+        className={`relative h-4 w-7 rounded-full transition-colors ${
+          checked ? 'bg-indigo-500' : 'bg-gray-200 dark:bg-slate-700'
+        }`}
+      >
+        <span
+          className={`absolute top-0.5 h-3 w-3 rounded-full bg-white shadow-sm transition-all ${
+            checked ? 'left-3.5' : 'left-0.5'
+          }`}
+        />
+      </span>
+      小时视图
+    </button>
+  )
+}
+
 /**
  * 记录页：只展示「一天一天」的打卡记录，范围限定在一周内。
  *
@@ -69,9 +140,11 @@ export default function MyRecords() {
   const [error, setError] = useState<string | null>(null)
   /** 当前查看的周起点（周一，yyyy-MM-dd）；初始为本周 */
   const [weekStart, setWeekStart] = useState<string>(() => getWeekStartStr())
-  /* 学习时长可视化图的类型（柱状 / 折线）：左栏设置一次，右栏各日卡片的图同步变化 */
+  /* 当日学习可视化：默认每小时图表（柱状 / 折线）；开启后改为 24 格小时卡 */
   const [chartStyle, setChartStyle] = useState<RecordsChartStyle>(() => getRecordsChartStyle())
   const changeChartStyle = (style: RecordsChartStyle) => setChartStyle(setRecordsChartStyle(style))
+  const [timelineOn, setTimelineOn] = useState(() => getRecordsTimelineEnabled())
+  const changeTimeline = (on: boolean) => setTimelineOn(setRecordsTimelineEnabled(on))
   /* 分享：不再要求「至少两条记录」，改为选日 / 周 / 月后再选总计、逐日或时间轴 */
   const [shareOpen, setShareOpen] = useState(false)
   const [shareInit, setShareInit] = useState<{ mode: ShareMode; date: string; view: ShareView }>({
@@ -325,14 +398,24 @@ export default function MyRecords() {
           {/* 左栏：本周汇总 + 今日总结状态 */}
           <div className="space-y-3">
             <SettingsSection title="本周概览" desc={rangeText}>
-              {/* 图表类型：左栏设置，右栏每日「每小时学习时长」图的画法 */}
+              {/* 小时视图开关：默认关闭，保持默认的每小时图表 */}
               <SettingRow
-                icon={<Icon name="chart" size={17} />}
-                tint={TINT.indigo}
-                label="图表类型"
-                desc="每日每小时学习时长图"
-                control={<ChartStyleSwitch value={chartStyle} onChange={changeChartStyle} />}
+                icon={<Icon name="clock" size={17} />}
+                tint={TINT.violet}
+                label="24 小时视图"
+                desc="按小时展示，点击看详情"
+                control={<TimelineSwitch checked={timelineOn} onChange={changeTimeline} />}
               />
+              {/* 默认视图的图表类型：开启时间轴后这行暂时收起 */}
+              {!timelineOn && (
+                <SettingRow
+                  icon={<Icon name="chart" size={17} />}
+                  tint={TINT.indigo}
+                  label="图表类型"
+                  desc="每小时学习时长"
+                  control={<ChartStyleSwitch value={chartStyle} onChange={changeChartStyle} />}
+                />
+              )}
               {/* 每日学习时长：7 根柱，今天高亮 —— 像手机「健康使用」的周视图 */}
               <div className="border-b border-gray-100 px-4 pb-3.5 pt-3.5 dark:border-slate-800">
                 <div className="mb-2 flex items-baseline justify-between">
@@ -452,10 +535,12 @@ export default function MyRecords() {
             <Icon name="share" size={12} />
             分享
           </button>
+          {/* 窄屏没有左栏概览列，小时视图开关收到页头（与左栏同一份偏好） */}
+          <MiniTimelineSwitch checked={timelineOn} onChange={changeTimeline} />
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {/* 窄屏没有左栏概览列，图表类型切换收到页头（与左栏同一份偏好） */}
-          <ChartStyleSwitch value={chartStyle} onChange={changeChartStyle} />
+          {/* 未开启时间轴时，默认图表的柱状 / 折线切换仍在页头 */}
+          {!timelineOn && <ChartStyleSwitch value={chartStyle} onChange={changeChartStyle} />}
           <Link
             to={hasTodayLog ? `/my-records/${todayLog?.id}/edit` : '/my-records/new'}
             className={`btn-primary px-4 py-2 text-xs ${

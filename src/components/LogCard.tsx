@@ -171,8 +171,8 @@ function LogCard({
         <p className="text-sm text-gray-400 dark:text-slate-500">暂无科目记录</p>
       )}
 
-      {/* 每小时学习时长：按真实时间段画的整点柱状图（手机「屏幕使用时间」那种） */}
-      <DayTimeline subjects={log.subjects ?? []} />
+      {/* 当日学习可视化：默认每小时图表；开启 24 小时视图后显示 24 格小时卡 */}
+      <DayTimeline subjects={log.subjects ?? []} date={log.date} />
 
       {log.summary && (
         <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap line-clamp-6">
