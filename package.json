@@ -1,7 +1,7 @@
 {
   "name": "kaoyan-tracker",
   "private": true,
-  "version": "1.17.13",
+  "version": "1.17.16",
   "type": "module",
   "scripts": {
     "dev": "vite",
